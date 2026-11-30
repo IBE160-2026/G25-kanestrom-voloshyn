@@ -23,7 +23,8 @@ logger = logging.getLogger(__name__)
 TOKEN_BYTES = 32
 VALID_FOR = timedelta(hours=24)
 # Automatic emails on sign-in (FR-1, resendable until verified) without nagging: at least a week
-# apart, at most three in all (decided by Cristoffer, 2026-11-16). Story 7.3's resend is not limited.
+# apart, at most three in all (decided by Cristoffer, 2026-11-16). Every link counts, resends too, so
+# three resends also end the automatic ones; Resend has its own limit (RESEND_GAP, RESEND_PER_DAY).
 REMINDER_GAP = timedelta(days=7)
 MAX_AUTOMATIC_EMAILS = 3
 # Longer input can't be a token; it is refused without hashing.
