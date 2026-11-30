@@ -2,7 +2,7 @@
 title: 'Story 3.1a: Set up and generate a Quiz'
 type: 'feature'
 created: '2026-11-18'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'b444b8c9c04f2a62c9e574ec9ce011e70d30df5a'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -78,14 +78,12 @@ context:
 | Removed meanwhile | a cited file removed before the save | nothing saved, job `cancelled` | N/A |
 | Read-only | archived Project | Quiz button disabled | `409 project_read_only` |
 
+## Decisions (Cristoffer, by phone during the build on 2026-11-19; recorded 2026-11-30)
+
+1. A finished Quiz showed a small "Quiz ready" panel with "← Back to chat", and the fewer-than-asked line when needed (option a). Story 3.2 then replaced it with the first question.
+2. A failed generation reads "We couldn't make the quiz." / "Vi fikk ikke laget quizen.", with the Inline error reassurance and "Try again". The copy is in EXPERIENCE.md › Strings by surface.
+
 </frozen-after-approval>
-
-## Open Questions
-
-1. **What shows when the Quiz is done, before Story 3.2 builds answering?** Options:
-   - (a) A small "Quiz ready" panel: "Your quiz is ready: {n} questions." / "Quizen din er klar: {n} spørsmål." When fewer than requested, it adds "Only {n} questions were possible from this material." / "Bare {n} spørsmål var mulig ut fra materialet." It also has "← Back to chat". Story 3.2 then replaces the panel with the first question.
-   - (b) Go straight back to setup, with no panel.
-2. **Copy for a failed generation** (EXPERIENCE.md has the reassurance and "Try again", but no message line). Proposed: "We couldn't make the quiz." / "Vi fikk ikke laget quizen." Approve, or change it?
 
 ## Code Map
 

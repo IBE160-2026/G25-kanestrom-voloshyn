@@ -2,7 +2,7 @@
 title: "Design: AI Study Buddy"
 status: final
 created: 2026-10-13
-updated: 2026-11-02
+updated: 2026-11-30
 sources:
   - ../../prds/prd-AI-StudyBuddy-2026-10-06/prd.md
   - ../../briefs/brief-AI-StudyBuddy-2026-09-16/brief.md
@@ -589,7 +589,7 @@ Visual identity for Study Buddy. Behavior lives in [EXPERIENCE.md](EXPERIENCE.md
 
 Study Buddy is a quiet place to study from your own material: "upload once, study many ways, review what you got wrong" (brief). The look is minimal, sleek, calm, and focused. Content comes first, whitespace is generous, and nothing competes with the question on screen.
 
-- **Dark theme only in V1.** A light theme is out of V1 scope (PRD §7.2); every color is a token, so one can follow later. A user-selectable theme color is deferred to V2.
+- **Themes.** Settings › Appearance offers Default (the dark palette here) / Light / Dark (near-black), and an accent colour: Default (the theme's own accent), Blue, Violet, or Cyan. Default + Default stays the choice for every Account until it picks another. Every color is a token; the theme and accent blocks in `tokens.css` override them (Dark: background `#07080A`, surface `#0E1014`; Light: background `#E8EBF0`, surface `#FFFFFF`, text `#1A1D24`; accents Blue `#4C9AFF`, Violet `#A78BFA`, Cyan `#22D3EE`, darker in Light). Green, amber, and red keep their meanings in every theme (approved by Cristoffer 2026-11-30).
 - **No gamification and no playful illustration.** No badges, streaks, points, confetti, or mascots. Warmth comes from the words (EXPERIENCE.md Voice and Tone), not from decoration.
 - **Wordmark:** the text "Study Buddy" in `{typography.wordmark}` (sidebar, phone page) or `{typography.wordmark-lg}` (login, create account, password reset). No logo. In-app text always says "Study Buddy"; "AI Study Buddy" stays in planning documents.
 - **Footer credit, verbatim:** `© 2026 Sherlock and Watson Inc. · All mysteries solved, all rights reserved.` "Sherlock and Watson" is the course-group label and does not affect the look. Small (11px) `{colors.text-muted}` text at the bottom of the sidebar and the bottom center of the login screen [ASSUMPTION: placement and size from mock], and at the bottom of the phone upload page (confirmed), below the countdown [ASSUMPTION: position from mock].
@@ -654,7 +654,7 @@ Inter for every role, falling back to the system sans-serif stack (`system-ui, -
 | Display | `display` | 44 / 600 | Quiz score number |
 | Card term | `card-term` | 32 / 600 | Flashcard front |
 | Large title | `title-lg` | 24 / 600 | Flashcard end screen, All cleared panel, Round done panel, phone "sent" screen |
-| Title | `title` | 22 / 600 | Project name and "Settings" in the top bar |
+| Title | `title` | 22 / 600 | Project name in the top bar; "Settings" heads the Settings overlay |
 | Question | `question` | 20 / 500, line height 1.45 | Quiz and Mistake Review questions, setup headings |
 | Small title | `title-sm` | 18 / 600 | Dialog titles, empty-state headings |
 | Card answer | `card-answer` | 17 / 400, line height 1.7 | Flashcard back |
@@ -718,7 +718,7 @@ Visual specs only. Behavior lives in EXPERIENCE.md Component Patterns, which use
 | Component | Visual spec |
 |---|---|
 | **Focus ring** | `{spacing.focus-ring-width}` `{colors.primary}` outline at `{spacing.focus-ring-offset}` offset. The offset keeps it visible on indigo buttons. |
-| **Button (primary)** *(visual only)* | `{colors.primary}` fill, `{colors.on-primary}` label. Disabled: opacity 0.38, never red; all disabled buttons and controls use this. [ASSUMPTION: opacity value from mock] |
+| **Button (primary)** *(visual only)* | `{colors.primary}` fill, `{colors.on-primary}` label. Hover: the `{colors.hover}` wash laid over the fill (as on Button (danger)) (approved by Cristoffer 2026-11-30). Disabled: opacity 0.38, never red; all disabled buttons and controls use this. [ASSUMPTION: opacity value from mock] |
 | **Button (ghost)** *(visual only)* | Transparent, `{colors.text}` label, 1px `{colors.border-strong}`. For secondary actions: "Start", "Stop for now", "Upload", "Upload from phone", "Not yet", "Cancel", "Close", "Try again". |
 | **Button (danger)** *(visual only)* | `{colors.error}` fill, dark `{colors.on-primary}` label. Only for the final irreversible button in the Confirm dialog (delete forever), Confirm dialog (delete account), and Remove file dialog (Color-role rule 3). Never in the Confirm dialog (delete project). |
 | **Overflow menu** | Trigger: "···" in `{colors.text-muted}`, `{spacing.touch-target-min}` square hit area. Menu: a `{colors.surface}` panel; items in `{colors.text}`, each at least `{spacing.touch-target-min}` tall, hover `{colors.hover}`. |
@@ -762,6 +762,7 @@ Visual specs only. Behavior lives in EXPERIENCE.md Component Patterns, which use
 | **Composer** | Surface box with muted placeholder and a primary Send inside. |
 | **Limit notice** | Caption text: small muted dot, `{colors.text}` label ("{n} messages left today"). At zero: `{colors.error}`. |
 | **Upload drop zone** | Dashed box filling the chat area of an empty project: centered heading "Upload your notes to start" at `{typography.title-sm}` scale, muted body with "browse" in `{colors.primary}`, supported-types caption, then "or" and a ghost "Upload from phone". |
+| **Drop overlay** | Full window over an active Project page while files are dragged in: the page dimmed and blurred under `{colors.scrim}`, a `{colors.primary}` frame inset from the edges at `{rounded.xl}`, a centred upload icon, "Drop files here" at `{typography.title-sm}` scale, and the allowed types in `{colors.text-muted}` (approved by Cristoffer 2026-11-30). |
 
 **Files panel**
 

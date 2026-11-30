@@ -582,12 +582,13 @@ Cutting an Extension removes its FR and every consequence that depends on it in 
 - Profile-photo upload for email-and-password Accounts.
 - Adding a password to an Account created with Google, and changing an Account's email address.
 - Interface languages beyond English and Norwegian (bokmål).
-- A light theme and user-chosen theme colors.
 - Pinning Projects or ordering them by hand in the Sidebar; V1 lists them newest first (added 2026-11-17).
 - A guided first-run tour of the features and the layout for new students; V1 must be usable without instruction (SM-5) (added 2026-11-17).
 - Web search in Ask AI: a button in the chat that lets Study Buddy answer a relevant question the student's material doesn't cover by looking it up on the web, with every web source named and judged critically (who published it, when, and how reliable it is), and web answers kept visibly apart from answers drawn from the material. Requested by Cristoffer for V2 (added 2026-11-30). [NOTE FOR PM] This conflicts with V1's grounding rules (§5.1 No fabrication and Sources, FR-16's "says so and makes no factual claim"), which must be amended for web answers before it is built; it also needs a cost limit (§5.2) and an architecture decision for the search provider, since all model calls go through the LLM gateway (AD-3).
 - Daily limits that survive Account deletion: in V1, deleting an Account and registering again with the same email starts the day's limits (§5.2) afresh, because FR-28 deletes everything. Post-V1, the server should remember usage per email (for example a hashed email with the day's counts) so the limits can't be reset this way (added 2026-11-30).
 - Multi-user or shared Projects; a mobile app or full mobile layout beyond the phone upload page (§6).
+
+Built ahead of V2 and no longer out of scope: Default / Light / Dark themes and an accent colour (the theme's own Default, or Blue, Violet, Cyan), saved to the Account (Cristoffer, 2026-11-20; recorded 2026-11-30).
 
 All items above are candidates for post-V1 versions per the brief's long-term Vision, not MVP requirements.
 
