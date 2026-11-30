@@ -93,6 +93,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-7-2b-delete-a-project-forever.md`
   summary: A Storage delete that fails after a purge (or a material removal) commits is logged and never retried, leaving orphaned objects under `{account_id}/{project_id}/`.
   evidence: `storage.delete_prefix` and `storage.delete` swallow failures by design (AD-16 orders Storage after the DB commit); a periodic orphan-prefix sweep in the hourly task would settle it.
+  resolved: 2026-11-30. `projects.sweep_orphaned_storage` runs with the hourly purge and deletes every `{account_id}/{project_id}/` folder whose Project row is gone.
 
 - source_spec: none
   summary: Story 7.3b — Settings › "Link Google account" (linkIdentity, backend removes an unverified link with email_not_verified, "already linked" error, cancelled consent) and "Verify your email first" + "Resend verification email" (new 24 h link, older ones invalidated, "We've sent a new link. It works for 24 hours.").

@@ -106,6 +106,25 @@ class Storage:
                 return names
             offset += LIST_PAGE
 
+    async def list_folders(self, prefix: str = "") -> list[str]:
+        """The names of the folders directly under `prefix` ("" for the bucket root), one level only."""
+        folders: list[str] = []
+        offset = 0
+        while True:
+            response = await self.http.post(
+                f"/storage/v1/object/list/{BUCKET}",
+                json={"prefix": prefix, "limit": LIST_PAGE, "offset": offset},
+                headers=supabase_auth.admin_headers(self.settings),
+                timeout=TIMEOUT_SECONDS,
+            )
+            if response.status_code != 200:
+                raise StorageError(f"HTTP {response.status_code}")
+            entries = response.json()
+            folders += [entry["name"] for entry in entries if entry.get("id") is None]
+            if len(entries) < LIST_PAGE:
+                return folders
+            offset += LIST_PAGE
+
     async def delete_prefix(self, prefix: str) -> None:
         """Delete every object under `prefix` (a Project's `{account_id}/{project_id}/`, FR-24), logging and
         swallowing any failure, like `delete`."""

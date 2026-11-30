@@ -152,6 +152,13 @@ async def delete_deleted(conn: AsyncConnection, account_id: UUID, project_id: UU
         return cur.rowcount > 0
 
 
+async def existing_ids(conn: AsyncConnection, project_ids: list[UUID]) -> set[UUID]:
+    """Which of `project_ids` still have a row, in any state (a deleted Project keeps its files)."""
+    async with conn.cursor() as cur:
+        await cur.execute("SELECT id FROM projects WHERE id = ANY(%s)", (project_ids,))
+        return {row[0] for row in await cur.fetchall()}
+
+
 async def expired_ids(conn: AsyncConnection) -> list[tuple[UUID, UUID]]:
     """(account_id, project_id) of every Project deleted more than 30 days ago, oldest first."""
     async with conn.cursor() as cur:
