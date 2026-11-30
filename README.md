@@ -4,6 +4,18 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
+## Om appen
+
+**AI Study Buddy** er en webapp der studenter laster opp eget studiemateriale (PDF, PowerPoint, Word, tekst og bilder av håndskrevne notater) og øver på det:
+
+- **Quiz** fra valgte emner, med umiddelbar tilbakemelding og kildehenvisning
+- **Treningskort** og **sammendrag** av en fil eller ett emne
+- **Chat** som svarer ut fra materialet og viser kilden, eller sier fra når svaret ikke står der
+- **Repetisjon av feil**: feil svar i quizen blir til nye øvingsspørsmål til feilen er ryddet
+- **Prosjekter** og **historikk** som lagres, opplasting fra mobilen via QR-kode, arkivering og sletting, og norsk og engelsk grensesnitt
+
+Appen er en webapp som kjøres lokalt i en Docker-container og brukes i nettleseren. Den er ikke publisert på nett (det er ikke et krav i emnet).
+
 ## Medlemmer
 
 - Cristoffer Mathias Kanestrøm
@@ -38,6 +50,45 @@ Etter at kontoen er opprettet, sender appen en e-post med en bekreftelseslenke s
 Har du glemt passordet, velg «Forgot password?» («Glemt passordet?» på norsk) på innloggingssiden. E-posten med lenken for å velge nytt passord havner også i Mailpit. Lenken gjelder i 1 time og bare én gang, og en ny lenke erstatter de eldre. Etter at du har lagret det nye passordet, blir du logget ut på alle andre enheter. En konto som bare logger inn med Google, får den samme meldingen om at lenken er sendt, men ingen e-post.
 
 `LLM_MODE` kan stå tom: i utvikling uten nøkkel blir den `mock`. SMTP-verdiene i `.env` kan stå tomme lokalt; standardverdiene sender til Mailpit. Google-innlogging er skjult til `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true` og begge Google-verdiene er satt.
+
+### API-nøkler
+
+Alle nøkler legges i `.env`, som aldri committes. `.env.example` viser alle variablene.
+
+| Nøkkel | Trengs for | Påkrevd? | Hvor du får den |
+| --- | --- | --- | --- |
+| `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | Innlogging, database og fillagring | **Ja** | Skrives ut av `npx supabase start` (lokal Supabase, gratis) |
+| `OPENROUTER_API_KEY` + `LLM_TEXT_MODEL` + `LLM_VISION_MODEL` | Ekte KI i stedet for testmodus | Nei | [openrouter.ai](https://openrouter.ai/) → Keys. Koster penger per kall |
+| `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`, `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` | «Logg inn med Google» | Nei | Google Cloud Console → OAuth-klient |
+| `SMTP_*` | E-post via en ekte e-posttjeneste | Nei | Lokalt fanger Mailpit all e-post uten oppsett |
+
+**Uten noen valgfrie nøkler** kjører hele appen i testmodus (`LLM_MODE=mock`): quiz, treningskort, sammendrag, chat og bildelesing gir ferdige svar fra `backend/app/llm/fixtures.py`, uten nettverkskall og uten kostnad.
+
+### Ekte KI (valgfritt)
+
+Sett i `.env` og start appen på nytt:
+
+```sh
+LLM_MODE=live
+OPENROUTER_API_KEY=<din nøkkel>
+LLM_TEXT_MODEL=openai/gpt-4o-mini
+LLM_VISION_MODEL=openai/gpt-4o-mini
+```
+
+Modellene må støtte strukturert utdata (JSON schema) og være tilgjengelige med «zero data retention» hos OpenRouter, slik at materialet ikke lagres hos leverandøren. Vi har testet med `openai/gpt-4o-mini` for både tekst og bilder. Daglige grenser (50 chatmeldinger og 25 bilder per konto) holder kostnaden nede.
+
+### Google-innlogging (valgfritt)
+
+1. Lag en OAuth-klient av typen «Web application» i Google Cloud Console.
+2. Legg til `http://127.0.0.1:54321/auth/v1/callback` som «Authorized redirect URI».
+3. Sett i `.env`: `SUPABASE_AUTH_EXTERNAL_GOOGLE_ENABLED=true` og de to Google-verdiene.
+4. Start Supabase på nytt (`npx supabase stop && npx supabase start`) og appen.
+
+### Feilsøking
+
+- **Supabase starter ikke, eller databasen svarer ikke på port 54322 (Windows):** Windows kan reservere et portområde som Supabase bruker. Sjekk med `netsh interface ipv4 show excludedportrange protocol=tcp`. Løsning: kjør `net stop winnat` og `net start winnat` i PowerShell som administrator, og start Supabase på nytt.
+- **Supabase CLI:** bruk versjonen som `npm install` henter (låst til 2.122.0). Versjon 3.x endrer hvordan migreringer kjøres.
+- **Frontend-testene feiler fra Git Bash på Windows** («failed to find the runner»): kjør `npm test` fra PowerShell.
 
 ### Mobil på lokalnettet (opplasting fra telefon)
 
@@ -94,3 +145,25 @@ Frontend-testene (Vitest i jsdom) trenger verken backend, Supabase eller nettver
 cd frontend
 npm test
 ```
+
+## KI i utviklingen og kvalitetssikring
+
+Appen er utviklet med Claude Code og BMAD-metoden (v6). Gruppen tok rollen som kunde og beslutningstaker, mens KI-agenter tok rollene som analytiker, produktsjef, UX-designer, arkitekt, utvikler og kvalitetssikrer.
+
+| Hva | Hvor |
+| --- | --- |
+| Planlegging: product brief, PRD, UX og arkitektur | `_bmad-output/planning-artifacts/` |
+| Beslutninger og hvem som tok dem | `.memlog.md` i hver mappe over |
+| Epics, stories og sprintstatus | `_bmad-output/planning-artifacts/epics.md`, `_bmad-output/implementation-artifacts/sprint-status.yaml` |
+| Spec for hver story, med akseptkriterier og kodegjennomgang | `_bmad-output/implementation-artifacts/spec-*.md` (seksjonen «Review Triage Log») |
+| Sesjonslogger: oppgave, plan, resultat og åpne punkter for hver arbeidsøkt | `.logs/crikan01/`, `.logs/ihvol100/` |
+| Regler for KI-agentene i repoet | `AGENTS.md` |
+
+**Slik ble koden kvalitetssikret:**
+
+1. Hver story startet med en spec som en av oss godkjente før koding.
+2. Koden ble skrevet med tester: pytest mot ekte lokal Supabase (backend) og Vitest (frontend). Alle KI-kall testes i mock-modus.
+3. Tre uavhengige reviewer-agenter gikk gjennom hver endring (feil, kanttilfeller og utestet oppførsel). Hvert funn er logget med vurdering og utfall i specen: rundt 750 funn i 38 specs, hvorav omtrent 355 ble rettet.
+4. Vi testet manuelt i nettleseren før hver story ble merget fra en `feature/`-gren til `main`.
+5. Hver commit laget med KI er merket `Co-Authored-By: Claude`.
+
