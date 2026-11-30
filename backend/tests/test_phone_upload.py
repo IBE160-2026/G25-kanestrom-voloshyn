@@ -868,4 +868,20 @@ def test_a_removal_before_a_photos_call_starts_gives_its_unit_back(client, stude
 def test_the_phone_page_is_served_with_no_referrer(client):
     response = client.get("/u/some-token-value-1234567890", headers={"accept": "text/html"})
     assert response.headers["referrer-policy"] == "no-referrer"
-    assert "referrer-policy" not in {k.lower() for k in client.get("/api/config").headers}
+    # Every other response keeps the origin only (security-headers audit, 2026-11-30).
+    assert client.get("/api/config").headers["referrer-policy"] == "strict-origin-when-cross-origin"
+
+
+def test_every_page_and_api_response_carries_the_security_headers(client):
+    # Security-headers audit, 2026-11-30 (OWASP API8): clickjacking, MIME sniffing, referrer leaks and a CSP.
+    for path in ("/", "/api/health-does-not-exist", "/u/sometoken"):
+        headers = client.get(path).headers
+        assert headers["x-content-type-options"] == "nosniff"
+        assert headers["x-frame-options"] == "DENY"
+        csp = headers["content-security-policy"]
+        assert "script-src 'self'" in csp and "frame-ancestors 'none'" in csp and "object-src 'none'" in csp
+        assert "camera=()" in headers["permissions-policy"]
+    assert client.get("/").headers["referrer-policy"] == "strict-origin-when-cross-origin"
+    assert client.get("/u/sometoken").headers["referrer-policy"] == "no-referrer"
+    # The API docs load their scripts from a CDN, so they keep no CSP.
+    assert "content-security-policy" not in client.get("/api/docs").headers

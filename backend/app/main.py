@@ -116,6 +116,27 @@ async def _sweep_until_done(pool, kinds: dict[str, jobs.JobKind]) -> None:
             await asyncio.sleep(SWEEP_RETRY_SECONDS)
 
 
+def _content_security_policy(settings: Settings) -> str:
+    """Only what the SPA uses: its own scripts and styles (React sets a few inline style attributes),
+    Supabase Auth from the browser (AD-1), Google profile pictures over https, and blob:/data: images
+    for photo previews and the QR code."""
+    supabase = settings.supabase_public_url.rstrip("/")
+    return "; ".join(
+        [
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' https: data: blob:",
+            "font-src 'self'",
+            f"connect-src 'self' {supabase}",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "object-src 'none'",
+        ]
+    )
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
 
@@ -180,12 +201,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     install_error_handlers(app)
 
+    csp = _content_security_policy(settings)
+
     @app.middleware("http")
-    async def _no_referrer_on_phone_page(request, call_next):
-        """The phone page's URL holds the link token: never send it on as a Referer (AD-24)."""
+    async def _security_headers(request, call_next):
+        """Browser hardening on every response (OWASP API8, security-headers audit 2026-11-30). The
+        phone page's URL holds the link token, so it never goes on as a Referer (AD-24)."""
         response = await call_next(request)
-        if request.url.path.startswith("/u/"):
-            response.headers["Referrer-Policy"] = "no-referrer"
+        path = request.url.path
+        headers = response.headers
+        headers.setdefault("X-Content-Type-Options", "nosniff")
+        headers.setdefault("X-Frame-Options", "DENY")
+        headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
+        headers["Referrer-Policy"] = "no-referrer" if path.startswith("/u/") else "strict-origin-when-cross-origin"
+        # FastAPI's /api/docs pages load their scripts from a CDN; everything else gets the strict policy.
+        if not path.startswith(("/api/docs", "/api/redoc")):
+            headers.setdefault("Content-Security-Policy", csp)
         return response
     app.include_router(_api_router())
 
