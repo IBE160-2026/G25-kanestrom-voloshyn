@@ -7,7 +7,8 @@
 - `GET /api/auth/verify?token=`: the emailed link; redirects to the SPA's result screen.
 - `POST /api/auth/password-reset`: always the same `202`; the reset email goes out in a detached task.
 - `POST /api/auth/after-password-reset`: the SPA calls it after a completed reset; ends every
-  other session of the Account.
+  other session of the Account. When the caller's session came from the emailed reset link (`amr`
+  method `otp`), the reset also verifies the email, since the student proved they read that inbox.
 """
 
 from typing import Annotated, Literal
@@ -18,7 +19,8 @@ from pydantic import BaseModel, StringConstraints
 
 from app.api.conn import Conn
 from app.api.me import Me, to_me
-from app.auth import UserAuth
+from app.auth import UserAuth, sign_in_methods
+from app.db import profiles
 from app.services import identity, password_reset, verification
 
 router = APIRouter(prefix="/auth")
@@ -98,6 +100,8 @@ async def request_password_reset(body: PasswordResetRequest, request: Request) -
 
 
 @router.post("/after-password-reset", status_code=204)
-async def after_password_reset(user: UserAuth, conn: Conn) -> Response:
+async def after_password_reset(request: Request, user: UserAuth, conn: Conn) -> Response:
     await password_reset.end_other_sessions(conn, user.account_id, user.session_id)
+    if "otp" in sign_in_methods(request):  # the session came from the emailed reset link
+        await profiles.mark_email_verified(conn, user.account_id)
     return Response(status_code=204)

@@ -40,7 +40,7 @@
 - [ ] 2026-11-19 [story-1-5-password-reset](982-2026-11-19-12-49-53-story-1-5-password-reset.md) — Avgjør med Ihor om en fullført tilbakestilling også bekrefter e-posten.
 - [x] 2026-11-19 [story-1-5-password-reset](982-2026-11-19-12-49-53-story-1-5-password-reset.md) — Story 1.6: lag Google OAuth-klient og legg nøklene i `.env`. (løst 2026-11-19)
 - [ ] 2026-11-19 [story-1-6-google-sign-in](981-2026-11-19-16-37-17-story-1-6-google-sign-in.md) — Avgjør med Ihor hva som skjer med prosjekter laget før en Google-overtakelse.
-- [ ] 2026-11-19 [story-1-6-google-sign-in](981-2026-11-19-16-37-17-story-1-6-google-sign-in.md) — Avtal med Ihor hvem som tar hvilke stories fremover.
+- [x] 2026-11-19 [story-1-6-google-sign-in](981-2026-11-19-16-37-17-story-1-6-google-sign-in.md) — Avtal med Ihor hvem som tar hvilke stories fremover. (løst 2026-11-30: alle 32 stories er ferdige)
 - [x] 2026-11-19 [epic-6-phone-upload](980-2026-11-19-21-24-20-epic-6-phone-upload.md) — Teksten for en mobilbunke der ingen bilder kunne leses (entallsform «image») trenger godkjenning. (løst 2026-11-30: godkjent av Cristoffer i Story 7.5)
 - [x] 2026-11-19 [epic-6-phone-upload](980-2026-11-19-21-24-20-epic-6-phone-upload.md) — «Send photos» / «Send bilder» på mobilsiden: den norske teksten trenger godkjenning i EXPERIENCE.md. (løst 2026-11-30: godkjent og ført inn i EXPERIENCE.md (Story 7.5))
 - [ ] 2026-11-19 [story-7-1-archive](979-2026-11-19-22-32-26-story-7-1-archive.md) — Hover-stilen på Gjenopprett-knappen i arkiv-banneret er ikke fra DESIGN.md (agentens valg).
@@ -48,7 +48,7 @@
 - [ ] 2026-11-19 [story-7-2-delete-project](978-2026-11-19-23-41-45-story-7-2-delete-project.md) — Fet skrift og innfelt boks i «Slett for godt»-dialogen er agentens valg; sjekk mot DESIGN.md.
 - [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Velg passordløsning for 7.3a: beholde sjekk-og-updateUser, eller la serveren sette passordet og logge ut andre enheter.
 - [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Godkjenn ny tekst og beslutningene i 7.3a og 7.4 (merket «pending» i specene). (delvis løst 2026-11-30: tekstene er godkjent (Story 7.5); beslutningene i specene står fortsatt)
-- [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Story 7.3b: Koble til Google-konto og Send bekreftelseslenken på nytt; fornavnet settes fra Google ved kobling.
+- [x] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Story 7.3b: Koble til Google-konto og Send bekreftelseslenken på nytt; fornavnet settes fra Google ved kobling. (løst: bygget og merget (Story 7.3b, sprint-status 7-3 done))
 - [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Supabase-innlogginger fra serverens ene IP deler én felles grense for alle (deferred-work.md).
 - [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Sletting av kontoen og ny registrering med samme e-post nullstiller dagens grenser (vurder).
 - [ ] 2026-11-20 [story-7-3-7-4](977-2026-11-20-02-48-31-story-7-3-7-4-settings-and-delete-account.md) — Oppdater EXPERIENCE.md L75 og DESIGN.md L657: Settings er nå et overlegg, ikke en side (forslaget til tekst står i spec-7-3a › Amendments).
@@ -62,7 +62,7 @@
 - [ ] 2026-11-20 [tema-og-aksentfarger](972-2026-11-20-14-56-27-tema-og-aksentfarger.md) — Godkjenn tekstene i «Utseende», og før temaendringen inn i PRD §7.2, DESIGN.md, spine og EXPERIENCE.md (forslag i spec-theme-options › Implementation Notes).
 - [x] 2026-11-20 [tema-og-aksentfarger](972-2026-11-20-14-56-27-tema-og-aksentfarger.md) — Sjekk lyst tema og hver aksentfarge manuelt i appen: quiz-tilbakemelding, feillinjer, sidepanel og dialoger. (løst 2026-11-20)
 - [ ] 2026-11-20 [rename-klikk-utenfor](971-2026-11-20-15-23-21-rename-klikk-utenfor.md) — Legg til «a click elsewhere cancels» for gi nytt navn i EXPERIENCE.md L327 og L331.
-- [ ] 2026-11-30 [epic-4-5-godkjenning](970-2026-11-30-12-58-07-epic-4-5-godkjenning.md) — Story 7.5 (fullfør det tospråklige grensesnittet, FR-29) gjenstår; siste story i sprinten.
+- [x] 2026-11-30 [epic-4-5-godkjenning](970-2026-11-30-12-58-07-epic-4-5-godkjenning.md) — Story 7.5 (fullfør det tospråklige grensesnittet, FR-29) gjenstår; siste story i sprinten. (løst 2026-11-30: merget til main, 56272ac)
 - [x] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Ihor krysser av Story 7.5-raden i `norwegian-strings-signoff.md` (de nye tekstene har bare Cristoffers godkjenning). (løst 2026-11-30: Cristoffer godkjenner norsk alene, Ihor trengs ikke)
 - [x] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Manuell sjekk av appen på norsk (alle skjermer, arkivert og slettet prosjekt), deretter merge av `feature/7-5-bilingual` til `main`. (delvis løst 2026-11-30: Cristoffer sjekket appen på norsk, alt virket) (løst 2026-11-30: merget til main, 56272ac)
-- [ ] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Tastehintet «Space» på treningskortene står på engelsk også i norsk grensesnitt; vurder «Mellomrom».
+- [x] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Tastehintet «Space» på treningskortene står på engelsk også i norsk grensesnitt; vurder «Mellomrom». (løst 2026-11-30: «Mellomrom» på norsk, bdaf466)

@@ -46,6 +46,18 @@ def _bearer_token(request: Request) -> str:
     return token
 
 
+def sign_in_methods(request: Request) -> set[str]:
+    """The `amr` methods of the request's bearer token, e.g. {"password"}; {"otp"} for a session
+    opened from an emailed link (the password-reset link). Empty when the claim is missing.
+    Call only after `user_auth` has validated the token."""
+    try:
+        payload = _bearer_token(request).split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        return {entry["method"] for entry in claims.get("amr") or [] if isinstance(entry, dict) and "method" in entry}
+    except (IndexError, ValueError, TypeError, binascii.Error, AppError):
+        return set()
+
+
 def _session_id(token: str) -> UUID:
     """Read the `session_id` claim. Supabase Auth has already validated the token (step 1)."""
     try:
