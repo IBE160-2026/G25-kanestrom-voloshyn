@@ -64,5 +64,5 @@
 - [ ] 2026-11-20 [rename-klikk-utenfor](971-2026-11-20-15-23-21-rename-klikk-utenfor.md) — Legg til «a click elsewhere cancels» for gi nytt navn i EXPERIENCE.md L327 og L331.
 - [ ] 2026-11-30 [epic-4-5-godkjenning](970-2026-11-30-12-58-07-epic-4-5-godkjenning.md) — Story 7.5 (fullfør det tospråklige grensesnittet, FR-29) gjenstår; siste story i sprinten.
 - [x] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Ihor krysser av Story 7.5-raden i `norwegian-strings-signoff.md` (de nye tekstene har bare Cristoffers godkjenning). (løst 2026-11-30: Cristoffer godkjenner norsk alene, Ihor trengs ikke)
-- [ ] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Manuell sjekk av appen på norsk (alle skjermer, arkivert og slettet prosjekt), deretter merge av `feature/7-5-bilingual` til `main`.
+- [ ] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Manuell sjekk av appen på norsk (alle skjermer, arkivert og slettet prosjekt), deretter merge av `feature/7-5-bilingual` til `main`. (delvis løst 2026-11-30: Cristoffer sjekket appen på norsk, alt virket; merge gjenstår)
 - [ ] 2026-11-30 [story-7-5-tospraklig](969-2026-11-30-15-35-00-story-7-5-tospraklig.md) — Tastehintet «Space» på treningskortene står på engelsk også i norsk grensesnitt; vurder «Mellomrom».
