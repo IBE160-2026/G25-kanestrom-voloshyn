@@ -28,6 +28,21 @@ async def sent_history(conn: AsyncConnection, account_id: UUID, within: timedelt
     return count, recent
 
 
+async def issued_within(conn: AsyncConnection, account_id: UUID, short: timedelta, long: timedelta) -> tuple[int, int]:
+    """How many links the Account was sent within `short` and within `long` (a failed send's row is
+    deleted, so it doesn't count)."""
+    cur = await conn.execute(
+        """
+        SELECT count(*) FILTER (WHERE created_at > now() - %s), count(*) FILTER (WHERE created_at > now() - %s)
+        FROM email_verifications
+        WHERE account_id = %s
+        """,
+        (short, long, account_id),
+    )
+    in_short, in_long = await cur.fetchone()
+    return in_short, in_long
+
+
 async def delete_unsent(conn: AsyncConnection, token_hash: str) -> None:
     """Remove a link whose email failed to send, so it counts as neither sent nor live."""
     await conn.execute(

@@ -153,7 +153,7 @@ async def check_password(body: PasswordCheck, user: ReleasedUserAuth, request: R
 async def resend_verification(user: UserAuth, conn: Conn, request: Request, background: BackgroundTasks) -> Response:
     """Settings › Resend verification email (FR-1, FR-27): a new 24 h link that invalidates older ones,
     emailed after the commit (AD-18). `409 already_verified` once verified, `409 no_password` without an
-    email identity. Not rate-limited. Account bookkeeping, on the AD-22 route-guard allowlist.
+    email identity, `429 too_many_attempts` within a minute or after five a day. Account bookkeeping, on the AD-22 route-guard allowlist.
     """
     token, replaced = await verification.resend(
         conn, user.account_id, "email" in user.providers and bool(user.email)

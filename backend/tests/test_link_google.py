@@ -325,12 +325,20 @@ def test_google_link_needs_a_session(client):
 # --- POST /api/me/verification ---
 
 
+def age_links(db, account_id, by="2 minutes") -> None:
+    """Move the Account's links back in time, past the one-a-minute resend gap."""
+    db.execute(
+        "UPDATE email_verifications SET created_at = created_at - %s::interval WHERE account_id = %s", (by, account_id)
+    )
+
+
 def test_resend_sends_a_new_link_and_invalidates_the_older_one(client, gotrue, db, created, mailpit):
     signed_up = sign_up(gotrue, created)
     email, account_id = signed_up["user"]["email"], signed_up["user"]["id"]
     mailpit.addresses.append(email)
     greet(client, signed_up, "Emma")  # the first email
     [first] = messages_to(mailpit, email, expect=1)
+    age_links(db, account_id)
 
     response = client.post("/api/me/verification", headers=bearer(signed_up["access_token"]))
 
@@ -352,6 +360,7 @@ def test_a_resend_whose_send_fails_leaves_the_older_link_working(settings, clien
     mailpit.addresses.append(email)
     greet(client, signed_up, "Emma")
     [first] = messages_to(mailpit, email, expect=1)
+    age_links(db, account_id)
 
     # Nothing listens on port 1, so the resend's send fails after the commit.
     down = create_app(settings.model_copy(update={"smtp_port": 1}))
@@ -374,6 +383,7 @@ def test_a_resend_arrives_in_the_account_language(client, gotrue, db, created, m
         json={"first_name": "Emma", "language": "nb"},
     )
     messages_to(mailpit, email, expect=1)
+    age_links(db, signed_up["user"]["id"])
 
     assert client.post("/api/me/verification", headers=bearer(signed_up["access_token"])).status_code == 204
 
@@ -384,19 +394,28 @@ def test_a_resend_arrives_in_the_account_language(client, gotrue, db, created, m
         assert "Hei Emma," in message["Text"]
 
 
-def test_resend_is_not_rate_limited(client, gotrue, db, created, mailpit):
+def test_resend_allows_one_link_a_minute_and_five_a_day(client, gotrue, db, created, mailpit):
     signed_up = sign_up(gotrue, created)
     email, account_id = signed_up["user"]["email"], signed_up["user"]["id"]
     mailpit.addresses.append(email)
+    resend = lambda: client.post("/api/me/verification", headers=bearer(signed_up["access_token"]))  # noqa: E731
+
+    assert resend().status_code == 204
+    assert_error(resend(), 429, "too_many_attempts")  # within a minute of the last link
     for _ in range(4):
-        assert client.post("/api/me/verification", headers=bearer(signed_up["access_token"])).status_code == 204
-    assert len(messages_to(mailpit, email, expect=4)) == 4
+        age_links(db, account_id)
+        assert resend().status_code == 204
+    age_links(db, account_id)
+    assert_error(resend(), 429, "too_many_attempts")  # the sixth in a day
+    assert len(messages_to(mailpit, email, expect=5)) == 5
     unused = db.execute(
         "SELECT count(*) FROM email_verifications WHERE account_id = %s AND used_at IS NULL AND invalidated_at IS NULL",
         (account_id,),
     ).fetchone()[0]
     assert unused == 1
 
+    age_links(db, account_id, "25 hours")
+    assert resend().status_code == 204  # a new day
 
 def test_resend_for_a_verified_account_is_409(client, gotrue, db, created, mailpit):
     signed_up = sign_up(gotrue, created)
