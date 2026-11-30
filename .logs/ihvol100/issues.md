@@ -35,20 +35,20 @@
 - [x] 2026-11-23 [epic-4-start-story-4-1-spec](991-2026-11-19-23-53-04-epic-4-start-story-4-1-spec.md) — Add the Story 4.1 Norwegian strings to `norwegian-strings-signoff.md`. (løst 2026-11-23)
 - [ ] 2026-11-23 [epic-4-start-story-4-1-spec](991-2026-11-19-23-53-04-epic-4-start-story-4-1-spec.md) — Watch the flashcard progress steps in the running app with `LLM_MOCK_DELAY_MS=1500`.
 - [ ] 2026-11-23 [epic-4-start-story-4-1-spec](991-2026-11-19-23-53-04-epic-4-start-story-4-1-spec.md) — Review and approve Cristoffer's pending final-doc amendments and strings (`.logs/crikan01/issues.md`).
-- [ ] 2026-11-23 [story-4-2-study-a-flashcard-set](990-2026-11-23-17-41-40-story-4-2-study-a-flashcard-set.md) — Cristoffer ticks the Story 4.1 and 4.2 rows in `norwegian-strings-signoff.md`.
+- [x] 2026-11-23 [story-4-2-study-a-flashcard-set](990-2026-11-23-17-41-40-story-4-2-study-a-flashcard-set.md) — Cristoffer ticks the Story 4.1 and 4.2 rows in `norwegian-strings-signoff.md`. (løst 2026-11-30: Cristoffer signed)
 - [ ] 2026-11-23 [story-4-2-study-a-flashcard-set](990-2026-11-23-17-41-40-story-4-2-study-a-flashcard-set.md) — Manual check of the flashcard session in the running app (flip, keys, Not yet coming back, end screen, screen reader announces the answer).
 - [ ] 2026-11-23 [story-4-2-study-a-flashcard-set](990-2026-11-23-17-41-40-story-4-2-study-a-flashcard-set.md) — Concurrency test for two simultaneous final "Got it" marks (deferred-work.md).
-- [ ] 2026-11-25 [story-4-3-summaries](989-2026-11-25-19-37-51-story-4-3-summaries.md) — Cristoffer ticks the Story 4.3 row in `norwegian-strings-signoff.md`.
+- [x] 2026-11-25 [story-4-3-summaries](989-2026-11-25-19-37-51-story-4-3-summaries.md) — Cristoffer ticks the Story 4.3 row in `norwegian-strings-signoff.md`. (løst 2026-11-30: Cristoffer signed)
 - [ ] 2026-11-25 [story-4-3-summaries](989-2026-11-25-19-37-51-story-4-3-summaries.md) — Manual check of Summarize in the running app (setup, progress, view, notice).
 - [ ] 2026-11-25 [story-4-3-summaries](989-2026-11-25-19-37-51-story-4-3-summaries.md) — Quiz/Flashcards setup don't restore the chosen topics when a running job is resumed (deferred-work.md).
-- [ ] 2026-11-25 [story-4-4-ask-ai](988-2026-11-25-21-11-22-story-4-4-ask-ai.md) — Cristoffer ticks the Story 4.4 row in `norwegian-strings-signoff.md`.
+- [x] 2026-11-25 [story-4-4-ask-ai](988-2026-11-25-21-11-22-story-4-4-ask-ai.md) — Cristoffer ticks the Story 4.4 row in `norwegian-strings-signoff.md`. (løst 2026-11-30: Cristoffer signed)
 - [ ] 2026-11-25 [story-4-4-ask-ai](988-2026-11-25-21-11-22-story-4-4-ask-ai.md) — Manual check of the chat in the running app (streaming over the Vite proxy, a real browser disconnect, "not covered", the limit notice) and in live mode against OpenRouter.
 - [ ] 2026-11-25 [story-4-4-ask-ai](988-2026-11-25-21-11-22-story-4-4-ask-ai.md) — Frontend timeout flakes under full-parallel load now hit more files; raise `testTimeout` or cap `maxWorkers` (deferred-work.md).
 - [ ] 2026-11-25 [story-4-5-several-chats](987-2026-11-25-21-36-17-story-4-5-several-chats.md) — Manual check of New chat and reopening the last chat in the running app.
-- [ ] 2026-11-25 [story-4-5-several-chats](987-2026-11-25-21-36-17-story-4-5-several-chats.md) — Epic 4 retrospective (optional in sprint-status) once 4.5 is merged.
+- [x] 2026-11-25 [story-4-5-several-chats](987-2026-11-25-21-36-17-story-4-5-several-chats.md) — Epic 4 retrospective (optional in sprint-status) once 4.5 is merged. (løst 2026-11-30: skipped by Cristoffer's decision; epic-4 set to done)
 - [ ] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — History kan ikke nås fra UI i et Project uten Ready-fil; plassering må avklares i de endelige UX-dokumentene (deferred-work.md).
-- [ ] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Ta stilling til entallsformene «1 card»/«1 kort» og «1 message»/«1 melding», som ikke er godkjent.
-- [ ] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Cristoffer krysser av Story 5.1-raden i `norwegian-strings-signoff.md`.
+- [x] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Ta stilling til entallsformene «1 card»/«1 kort» og «1 message»/«1 melding», som ikke er godkjent. (løst 2026-11-30: godkjent av Cristoffer, ført inn i EXPERIENCE.md)
+- [x] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Cristoffer krysser av Story 5.1-raden i `norwegian-strings-signoff.md`. (løst 2026-11-30: Cristoffer signerte)
 - [ ] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Manuell sjekk av History i appen (lenke, filter, Vis flere, gjenåpning av hver type, arkivert Project).
 - [ ] 2026-11-26 [story-5-2-do-it-again](985-2026-11-26-18-33-01-story-5-2-do-it-again.md) — Manuell sjekk av «Gjør det igjen» i appen (quiz og sett, fjernet fil, arkivert Project, fremdrift med `LLM_MOCK_DELAY_MS=1500`).
-- [ ] 2026-11-26 [story-5-2-do-it-again](985-2026-11-26-18-33-01-story-5-2-do-it-again.md) — Epic 5-retrospektiv (valgfri) når 5.2 er merget.
+- [x] 2026-11-26 [story-5-2-do-it-again](985-2026-11-26-18-33-01-story-5-2-do-it-again.md) — Epic 5-retrospektiv (valgfri) når 5.2 er merget. (løst 2026-11-30: droppet etter Cristoffers beslutning; epic-5 satt til done)
