@@ -166,4 +166,3 @@ def test_default_paths_point_at_the_repo_root():
     assert REPO_ROOT == repo
     assert Settings.model_fields["frontend_dist"].default == repo / "frontend" / "dist"
     assert Path(Settings.model_config["env_file"]) == repo / ".env"
-
