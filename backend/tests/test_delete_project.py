@@ -168,7 +168,9 @@ def test_mutations_while_deleted_are_refused_and_work_again_after_restore(client
     assert_error(upload(client, token, project_id, "photosynthesis-notes.md"), 409, "project_read_only")
     assert_error(client.patch(f"/api/projects/{project_id}", headers=bearer(token), json={"name": "X"}), 409,
                  "project_read_only")
-    assert_error(rename_topic(client, token, project_id, topic_ids[0], "Nope"), 409, "project_read_only")
+    refused = rename_topic(client, token, project_id, topic_ids[0], "Nope")
+    assert_error(refused, 409, "project_read_only")
+    assert refused.json()["error"]["params"] == {"state": "deleted"}  # the SPA says "deleted" (Story 7.5)
 
     ok(restore(client, token, project_id))
 

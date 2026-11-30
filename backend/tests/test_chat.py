@@ -754,7 +754,9 @@ def test_a_project_deleted_mid_stream_saves_nothing_but_an_archived_one_still_sa
 
     Capture(monkeypatch, replace=replaced(then_read_only))
 
-    assert ask(client, student["token"], chat_id, COVERED)[-1] == ("error", {"code": "project_read_only"})
+    assert ask(client, student["token"], chat_id, COVERED)[-1] == (
+        "error", {"code": "project_read_only", "params": {"state": "deleted"}}
+    )
     assert_nothing_kept(db, student, chat_id)
 
     db.execute("UPDATE projects SET deleted_at = NULL WHERE id = %s", (project,))

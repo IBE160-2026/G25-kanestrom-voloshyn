@@ -1,7 +1,7 @@
 {
   "_meta": {
     "status": "signed",
-    "note": "Signed off by Ihor and Cristoffer on 2026-11-16 (norwegian-strings-signoff.md, UX-DR17). A new string follows the glossary in EXPERIENCE.md › Voice and Tone and needs both reviewers' approval."
+    "note": "Signed off by Ihor and Cristoffer on 2026-11-16 (norwegian-strings-signoff.md, UX-DR17). A new string follows the glossary in EXPERIENCE.md › Voice and Tone and needs Cristoffer's approval (from 2026-11-30 he alone approves the Norwegian wording)."
   },
   "login": {
     "wordmark": "Study Buddy",
@@ -279,22 +279,22 @@
     "cancel": "Avbryt",
     "step": "Steg {{n}} av {{total}} · {{label}}",
     "lines": [
-      "Analyserer…",
-      "Kobler sammen ideer…",
-      "Utforsker muligheter…",
-      "Samler innsikt…",
-      "Tenker gjennom…",
-      "Finner mønstre…",
-      "Sorterer informasjon…",
-      "Sjekker detaljene…",
-      "Veier alternativene…",
-      "Finpusser resultatene…",
-      "Setter ting sammen…",
-      "Utforsker ulike vinkler…",
-      "Knytter sammenhenger…",
-      "Finjusterer…",
-      "Nesten ferdig…",
-      "Legger siste hånd på verket…"
+      "Analyserer …",
+      "Kobler sammen ideer …",
+      "Utforsker muligheter …",
+      "Samler innsikt …",
+      "Tenker gjennom …",
+      "Finner mønstre …",
+      "Sorterer informasjon …",
+      "Sjekker detaljene …",
+      "Veier alternativene …",
+      "Finpusser resultatene …",
+      "Setter ting sammen …",
+      "Utforsker ulike vinkler …",
+      "Knytter sammenhenger …",
+      "Finjusterer …",
+      "Nesten ferdig …",
+      "Legger siste hånd på verket …"
     ]
   },
   "files": {
@@ -476,6 +476,8 @@
     "auth_unavailable": "Noe gikk galt.",
     "invalid_name": "Gi prosjektet et navn.",
     "project_read_only": "Dette prosjektet kan bare leses.",
+    "project_read_only_archived": "Prosjektet er arkivert. Gjenopprett det for å gjøre endringer.",
+    "project_read_only_deleted": "Prosjektet er slettet. Gjenopprett det for å gjøre endringer.",
     "project_not_deleted": "Prosjektet ligger ikke i Slettede prosjekter.",
     "unsupported_file_type": "Denne filtypen støttes ikke. Bruk PDF, Word (.docx), PowerPoint (.pptx), .txt, .md, JPG, PNG eller HEIC.",
     "material_limit_reached": "Et prosjekt kan ha 10 filer. Fjern en for å legge til en ny.",

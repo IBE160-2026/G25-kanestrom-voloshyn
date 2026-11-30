@@ -21,6 +21,18 @@ describe('errorText', () => {
     expect(errorText(t, envelope)).toBe("We couldn't find that.")
   })
 
+  it.each([
+    ['en', 'archived', 'This project is archived. Restore it to make changes.'],
+    ['en', 'deleted', 'This project is deleted. Restore it to make changes.'],
+    ['en', undefined, 'This project is read-only.'],
+    ['en', 'unknown_state', 'This project is read-only.'],
+    ['nb', 'archived', 'Prosjektet er arkivert. Gjenopprett det for å gjøre endringer.'],
+    ['nb', 'deleted', 'Prosjektet er slettet. Gjenopprett det for å gjøre endringer.'],
+  ])('%s: project_read_only with state %s reads "%s"', async (lng, state, expected) => {
+    await i18n.changeLanguage(lng)
+    expect(errorText(t, { code: 'project_read_only', params: state ? { state } : {} })).toBe(expected)
+  })
+
   it('falls back to the generic text for an unknown code', () => {
     expect(errorText(t, { code: 'brand_new_code', message: 'secret detail' })).toBe('Something went wrong.')
   })

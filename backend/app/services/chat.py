@@ -310,8 +310,11 @@ async def _save(pool: AsyncConnectionPool, pending: PendingSend, text: str, cite
     async with pool.connection() as conn:
         async with conn.transaction():
             project = await projects_repo.get_for_update(conn, pending.account_id, pending.project_id)
-            if project is None or project["deleted_at"] is not None:
-                return "error", {"code": ProjectReadOnly().code}
+            if project is None:  # purged meanwhile: nothing to restore
+                return "error", {"code": "not_found"}
+            if project["deleted_at"] is not None:
+                refusal = ProjectReadOnly(project)
+                return "error", {"code": refusal.code, "params": refusal.params}
             if await repo.get_for_update(conn, pending.account_id, pending.chat_id) is None:
                 return "error", {"code": "not_found"}
             message_id = await repo.insert_turn(
