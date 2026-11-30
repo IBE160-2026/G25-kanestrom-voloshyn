@@ -114,7 +114,7 @@ Microcopy. Brand posture lives in DESIGN.md Brand & Style. Warm and encouraging,
 | Language labels | "English" and "Norsk", each in its own name, in every UI language |
 | Login toggle | EN \| NO |
 
-**Strings by surface.** English labels marked [ASSUMPTION] are not yet confirmed; the Norwegian strings are signed off (2026-11-16, [norwegian-strings-signoff.md](norwegian-strings-signoff.md)); a new string follows the glossary and needs both reviewers' approval. Counts with `{n}` need singular and plural forms in both languages (the sign-off checklist lists them). The app copies this table into `frontend/src/i18n/en.json` and `nb.json` (architecture AD-26).
+**Strings by surface.** English labels marked [ASSUMPTION] are not yet confirmed; the Norwegian strings are signed off (2026-11-16, [norwegian-strings-signoff.md](norwegian-strings-signoff.md)); a new string follows the glossary and needs Cristoffer's approval (from 2026-11-30 he alone approves the Norwegian wording, as the native speaker). Counts with `{n}` need singular and plural forms in both languages (the sign-off checklist lists them). The app copies this table into `frontend/src/i18n/en.json` and `nb.json` (architecture AD-26).
 
 | Surface | English | Norwegian (bokmål) |
 |---|---|---|
