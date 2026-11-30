@@ -167,3 +167,5 @@ Appen er utviklet med Claude Code og BMAD-metoden (v6). Gruppen tok rollen som k
 4. Vi testet manuelt i nettleseren før hver story ble merget fra en `feature/`-gren til `main`.
 5. Hver commit laget med KI er merket `Co-Authored-By: Claude`.
 
+
+**Sikkerhet:** en sikkerhetsgjennomgang etter OWASP API Top 10 ligger i [docs/sikkerhetsgjennomgang.md](docs/sikkerhetsgjennomgang.md).
