@@ -208,7 +208,7 @@ def test_the_jobs_list_shows_the_finished_review_round_with_its_round(client, db
 def test_with_no_outstanding_mistakes_nothing_is_queued(client, db, student, project):
     response = start(client, student["token"], project)
 
-    assert_error(response, 422, "insufficient_material")
+    assert_error(response, 422, "no_mistakes_left")
     assert db.execute("SELECT count(*) FROM generation_jobs WHERE project_id = %s", (project,)).fetchone()[0] == 0
     assert db.execute("SELECT count(*) FROM review_rounds WHERE project_id = %s", (project,)).fetchone()[0] == 0
 
@@ -745,7 +745,7 @@ def test_every_mistake_withdrawn_during_generation_fails_the_job(client, db, stu
     job_id, round_id = started(start(client, student["token"], project))
 
     assert wait_for_job(db, job_id) == "failed"
-    assert job_row(db, job_id)[2] == "insufficient_material"
+    assert job_row(db, job_id)[2] == "no_mistakes_left"
     assert items_in(db, round_id) == 0
 
 

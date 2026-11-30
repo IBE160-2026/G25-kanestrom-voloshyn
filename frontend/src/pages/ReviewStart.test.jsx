@@ -125,11 +125,11 @@ describe('Mistake Review start', () => {
     await startFromCard(state)
     await screen.findByText(STEP(1, 'reading'))
 
-    failJob(state, 'rv-1', 'insufficient_material')
+    failJob(state, 'rv-1', 'no_mistakes_left')
     await poll()
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(en.errors.insufficient_material)
+    expect(alert).toHaveTextContent(en.review.allCleared)
     expect(within(alert).queryByRole('button')).not.toBeInTheDocument()
   })
 
@@ -138,7 +138,7 @@ describe('Mistake Review start', () => {
     renderRoute('/projects/a/review')
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(en.errors.insufficient_material)
+    expect(alert).toHaveTextContent(en.review.allCleared)
     expect(within(alert).queryByRole('button')).not.toBeInTheDocument()
   })
 

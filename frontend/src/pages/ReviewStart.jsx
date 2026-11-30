@@ -26,7 +26,7 @@ export const POLL_MS = 2000
 const STEPS = ['reading', 'writing']
 const KIND = 'review_round'
 const ACTIVE = new Set(['queued', 'running'])
-const RULES = new Set(['project_read_only', 'insufficient_material', 'not_found', 'invalid_request'])
+const RULES = new Set(['project_read_only', 'insufficient_material', 'no_mistakes_left', 'not_found', 'invalid_request'])
 
 export default function ReviewStart() {
   const { t } = useTranslation()
@@ -99,7 +99,7 @@ export default function ReviewStart() {
           return
         } else {
           // Failed, or no longer listed: the Inline error, with the count unchanged. A rule
-          // (`insufficient_material`: nothing left to review) shows its message without "Try again".
+          // (`no_mistakes_left`: nothing left to review, shown as "All cleared") shows its message without "Try again".
           if (found) seen()
           const rule = RULES.has(found?.error_code)
           setFailure({ code: rule ? found.error_code : null, retry: !rule })

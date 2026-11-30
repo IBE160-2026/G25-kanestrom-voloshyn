@@ -58,6 +58,8 @@ ROUND_MAX = PRACTICE_MAX
 LLM_UNAVAILABLE = "llm_unavailable"
 LLM_OUTPUT_INVALID = "llm_output_invalid"
 INSUFFICIENT_MATERIAL = "insufficient_material"
+# Nothing outstanding to review: the SPA shows the approved "All cleared" text (decided 2026-11-30).
+NO_MISTAKES_LEFT = "no_mistakes_left"
 ONE_ACTIVE_INDEX = "generation_jobs_one_review_round_idx"
 # Each Section's text in a practice prompt is cut to this, and a target's Sections together stay within it.
 TARGET_TEXT_CHARS = 4_000
@@ -91,7 +93,7 @@ async def request(conn: AsyncConnection, account_id: UUID, project_id: UUID) -> 
     submits the job after the commit."""
     await projects.require_active(conn, account_id, project_id)
     if await mistakes.outstanding_count(conn, account_id, project_id) == 0:
-        raise AppError(422, INSUFFICIENT_MATERIAL, "No outstanding Mistakes to review")
+        raise AppError(422, NO_MISTAKES_LEFT, "No outstanding Mistakes to review")
     round_id = uuid4()
     try:
         job = await jobs.enqueue(conn, account_id, project_id, KIND, params={"round_id": str(round_id)})
@@ -361,7 +363,7 @@ def review_kind(pool: AsyncConnectionPool, llm: Gateway, budget_tokens: int) -> 
             wanted = list(dict.fromkeys(i for m in fresh for i in snapshot_sections(m["question_snapshot"])))
             rows = await section_repo.load_sections(conn, wanted)
         if not picked:
-            raise jobs.JobFailed(INSUFFICIENT_MATERIAL)
+            raise jobs.JobFailed(NO_MISTAKES_LEFT)
         loaded = {
             row["id"]: _Section(row["id"], row["material_id"], row["label"], row["text"][:TARGET_TEXT_CHARS])
             for row in rows
@@ -409,8 +411,8 @@ def review_kind(pool: AsyncConnectionPool, llm: Gateway, budget_tokens: int) -> 
                 item = (None if gone else generated.get(m["id"])) or originals[m["id"]]
                 if item is not None:
                     items.append(item)
-            if not items:
-                raise jobs.JobFailed(INSUFFICIENT_MATERIAL)
+            if not items:  # every picked Mistake was cleared or withdrawn meanwhile
+                raise jobs.JobFailed(NO_MISTAKES_LEFT)
             await repo.insert_items(conn, account_id, round_id, items)
 
         return jobs.SavePlan(apply=save, result_ref=round_id)

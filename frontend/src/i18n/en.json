@@ -489,6 +489,7 @@
     "quota_exceeded": "You've used today's {{limit}} images. Try again tomorrow.",
     "scope_too_large": "That's a lot of material. Pick fewer topics or one file.",
     "insufficient_material": "There isn't enough ready material for this yet.",
+    "no_mistakes_left": "All cleared! Nice work.",
     "material_removed": "The file this came from was removed.",
     "link_expired": "This link has expired. Scan a new code on your computer.",
     "wrong_password": "That's not your current password.",
