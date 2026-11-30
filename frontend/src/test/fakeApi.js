@@ -862,8 +862,8 @@ function chatStreamResponse(state, chat, question, signal, answer) {
       push(sse('done', { message_id: messageId, sources }))
       close()
     },
-    error(code = 'llm_unavailable') {
-      push(sse('error', { code }))
+    error(code = 'llm_unavailable', params) {
+      push(sse('error', params ? { code, params } : { code }))
       close()
     },
   }
@@ -891,7 +891,7 @@ function chatStreamResponse(state, chat, question, signal, answer) {
     const scripted = answer(question, state)
     if (scripted.error) {
       for (const part of scripted.deltas ?? []) controller.delta(part)
-      controller.error(scripted.error)
+      controller.error(scripted.error, scripted.errorParams)
     } else {
       for (const part of scripted.deltas) controller.delta(part)
       controller.done(scripted.sources ?? [])

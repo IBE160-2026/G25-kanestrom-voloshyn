@@ -155,7 +155,9 @@ def test_mutations_while_archived_are_refused_and_work_again_after_restore(clien
                  "project_read_only")
     assert_error(client.patch(f"/api/projects/{project_id}", headers=bearer(token), json={"name": "X"}), 409,
                  "project_read_only")
-    assert_error(rename_topic(client, token, project_id, topic_ids[0], "Nope"), 409, "project_read_only")
+    refused = rename_topic(client, token, project_id, topic_ids[0], "Nope")
+    assert_error(refused, 409, "project_read_only")
+    assert refused.json()["error"]["params"] == {"state": "archived"}  # the SPA says "archived" (Story 7.5)
     assert_error(answer(client, token, project_id, quiz_id, question_ids[0], "b"), 409, "project_read_only")
 
     ok(restore(client, token, project_id))

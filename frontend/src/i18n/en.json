@@ -475,6 +475,8 @@
     "auth_unavailable": "Something went wrong.",
     "invalid_name": "Give the project a name.",
     "project_read_only": "This project is read-only.",
+    "project_read_only_archived": "This project is archived. Restore it to make changes.",
+    "project_read_only_deleted": "This project is deleted. Restore it to make changes.",
     "project_not_deleted": "This project isn't in Deleted projects.",
     "unsupported_file_type": "This file type isn't supported. Use PDF, Word (.docx), PowerPoint (.pptx), .txt, .md, JPG, PNG, or HEIC.",
     "material_limit_reached": "A project can hold 10 files. Remove one to add another.",

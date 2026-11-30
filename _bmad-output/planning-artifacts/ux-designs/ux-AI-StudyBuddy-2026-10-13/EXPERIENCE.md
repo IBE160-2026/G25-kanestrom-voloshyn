@@ -2,7 +2,7 @@
 title: "Experience: AI Study Buddy"
 status: final
 created: 2026-10-13
-updated: 2026-11-19
+updated: 2026-11-30
 sources:
   - ../../prds/prd-AI-StudyBuddy-2026-10-06/prd.md
   - ../../briefs/brief-AI-StudyBuddy-2026-09-16/brief.md
@@ -270,7 +270,7 @@ Microcopy. Brand posture lives in DESIGN.md Brand & Style. Warm and encouraging,
 | Feedback, correct | "Correct" [ASSUMPTION: copy] | Riktig |
 | Score summary | "{correct} of {total} correct" · "Missed questions stay in your review." · "New quiz" [ASSUMPTION: copy] | {correct} av {total} riktige · Spørsmål du bommet på, ligger i repetisjonen din. · Ny quiz |
 | Progress steps, cancel | "Cancel" | Avbryt |
-| Progress status lines (rotating, random; the last two only during the final step) | "Analyzing…" · "Connecting ideas…" · "Exploring possibilities…" · "Gathering insights…" · "Thinking it through…" · "Finding patterns…" · "Sorting information…" · "Checking the details…" · "Weighing the options…" · "Refining the results…" · "Putting things together…" · "Exploring different angles…" · "Making connections…" · "Fine-tuning…" · "Almost there…" · "Putting on the finishing touches…" [ASSUMPTION: copy, approved 2026-11-19 by Cristoffer] | Analyserer… · Kobler sammen ideer… · Utforsker muligheter… · Samler innsikt… · Tenker gjennom… · Finner mønstre… · Sorterer informasjon… · Sjekker detaljene… · Veier alternativene… · Finpusser resultatene… · Setter ting sammen… · Utforsker ulike vinkler… · Knytter sammenhenger… · Finjusterer… · Nesten ferdig… · Legger siste hånd på verket… |
+| Progress status lines (rotating, random; the last two only during the final step) | "Analyzing…" · "Connecting ideas…" · "Exploring possibilities…" · "Gathering insights…" · "Thinking it through…" · "Finding patterns…" · "Sorting information…" · "Checking the details…" · "Weighing the options…" · "Refining the results…" · "Putting things together…" · "Exploring different angles…" · "Making connections…" · "Fine-tuning…" · "Almost there…" · "Putting on the finishing touches…" [ASSUMPTION: copy, approved 2026-11-19 by Cristoffer] | Analyserer … · Kobler sammen ideer … · Utforsker muligheter … · Samler innsikt … · Tenker gjennom … · Finner mønstre … · Sorterer informasjon … · Sjekker detaljene … · Veier alternativene … · Finpusser resultatene … · Setter ting sammen … · Utforsker ulike vinkler … · Knytter sammenhenger … · Finjusterer … · Nesten ferdig … · Legger siste hånd på verket … |
 | Progress step line | "Step {n} of {total} · {label}" [ASSUMPTION: copy, approved 2026-11-19 by Cristoffer] | Steg {n} av {total} · {label} |
 | Generation cancelled | "Cancelled. Your choices are kept." [ASSUMPTION: copy] | Avbrutt. Valgene dine er lagret. |
 | Flashcards, actions | "Got it" · "Not yet" · "Stop for now" | Kan det · Ikke ennå · Stopp for nå |
@@ -312,7 +312,25 @@ Microcopy. Brand posture lives in DESIGN.md Brand & Style. Warm and encouraging,
 | API error, privacy notice not accepted (`privacy_notice_required`) | "Accept the note on how your files are used before your first upload." [ASSUMPTION: copy, approved 2026-11-17 with Story 2.3] | Godta merknaden om hvordan filene dine brukes før du laster opp første gang. |
 | API error, no ready material in scope (`insufficient_material`) | "There isn't enough ready material for this yet." [ASSUMPTION: copy, approved 2026-11-19 with Story 3.1a] | Det er ikke nok ferdig materiale til dette ennå. |
 | Too much material | "That's a lot of material. Pick fewer topics or one file." [ASSUMPTION: copy] | Det er mye materiale. Velg færre emner eller én fil. |
-| Read-only project, blocked action | "This project is archived. Restore it to make changes." · deleted: "This project is deleted. Restore it to make changes." [ASSUMPTION: copy] | Prosjektet er arkivert. Gjenopprett det for å gjøre endringer. · Prosjektet er slettet. Gjenopprett det for å gjøre endringer. |
+| Read-only project, blocked action | "This project is archived. Restore it to make changes." · deleted: "This project is deleted. Restore it to make changes." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5; the server sends `project_read_only` with `params.state`] | Prosjektet er arkivert. Gjenopprett det for å gjøre endringer. · Prosjektet er slettet. Gjenopprett det for å gjøre endringer. |
+| Password field, show and hide (accessible name) | "Show password" · "Hide password" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Vis passordet · Skjul passordet |
+| Password field, Caps Lock warning | "Caps Lock is on." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Caps Lock er på. |
+| Create account, repeat password | "Repeat password" · "The passwords don't match." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Gjenta passordet · Passordene er ikke like. |
+| Quiz, generation failed | "We couldn't make the quiz." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Vi fikk ikke laget quizen. |
+| Quiz, fewer than asked | "Only {count} questions were possible from this material." · "Only {count} question was possible from this material." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Bare {count} spørsmål var mulig ut fra materialet. · Bare {count} spørsmål var mulig ut fra materialet. |
+| Files, drop overlay | "Drop files here" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Slipp filene her |
+| Settings, Account lead | "Your name and how you sign in." · "Your name, email and picture come from your Google account." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Navnet ditt og hvordan du logger inn. · Navnet, e-postadressen og bildet ditt kommer fra Google-kontoen din. |
+| Settings, sign-in method (both) | "Signs in with Email and Google" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Logger inn med e-post og Google |
+| Settings, email verified | "Email verified" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | E-postadressen er bekreftet |
+| Settings, change password form | "Current password" · "Repeat new password" · "The passwords don't match." · "Enter your current password." · "The new password must be different from the current one." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Nåværende passord · Gjenta nytt passord · Passordene er ikke like. · Skriv inn det nåværende passordet ditt. · Det nye passordet må være forskjellig fra det nåværende. |
+| Settings, Language lead | "The language of buttons and messages. Your study material stays in the language of your files." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Språket på knapper og meldinger. Studiematerialet ditt beholder språket i filene dine. |
+| Settings, Appearance | "Appearance" · "How Study Buddy looks on this and your other devices." · "Theme" · "Accent colour" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Utseende · Hvordan Study Buddy ser ut på denne og de andre enhetene dine. · Tema · Aksentfarge |
+| Settings, Appearance, theme names | "Default" · "Light" · "Dark" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Standard · Lyst · Mørkt |
+| Settings, Appearance, accent names | "Default" · "Blue" · "Violet" · "Cyan" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Standard · Blå · Fiolett · Cyan |
+| Settings, Your data lead | "A deleted project can be restored for 30 days." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Et slettet prosjekt kan gjenopprettes i 30 dager. |
+| Phone page, Send with no photos chosen | "Send photos" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Send bilder |
+| API errors, account and settings | "That's not your current password." · "Your name comes from your Google account." · "This account signs in with Google and has no password." · "Too many tries. Wait a few minutes and try again." · "Verify your email before linking Google." [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Det er ikke det nåværende passordet ditt. · Navnet ditt kommer fra Google-kontoen din. · Denne kontoen logger inn med Google og har ikke passord. · For mange forsøk. Vent noen minutter og prøv igjen. · Bekreft e-postadressen din før du kobler til Google. |
+| API errors, projects | "This project isn't in Deleted projects." · "This project is read-only." (fallback when no state is sent) [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer with Story 7.5] | Prosjektet ligger ikke i Slettede prosjekter. · Dette prosjektet kan bare leses. |
 
 ## Component Patterns
 

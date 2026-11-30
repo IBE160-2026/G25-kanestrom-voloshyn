@@ -94,7 +94,7 @@ export function useChat(projectId, { enabled }) {
             } else if (name === 'done') {
               heard.outcome = { done: data }
             } else if (name === 'error') {
-              heard.outcome = { error: { code: data?.code ?? 'llm_unavailable', params: {} } }
+              heard.outcome = { error: { code: data?.code ?? 'llm_unavailable', params: data?.params ?? {} } }
             }
           },
         })

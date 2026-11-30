@@ -219,6 +219,17 @@ describe('The chat', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('a Project deleted while the answer streams says so, with the signed deleted wording (Story 7.5)', async () => {
+    const user = userEvent.setup()
+    open({
+      chatAnswer: () => ({ deltas: ['Half an '], error: 'project_read_only', errorParams: { state: 'deleted' } }),
+    })
+
+    await ask(user, 'What is chlorophyll?')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(en.errors.project_read_only_deleted)
+  })
+
   it('a failed stream removes the pending answer, puts the question back, and "Try again" resends it', async () => {
     const user = userEvent.setup()
     let calls = 0

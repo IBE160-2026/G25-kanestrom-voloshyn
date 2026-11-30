@@ -4,7 +4,7 @@
 
 ## Goal
 
-Give the student control over their own data and interface: archive and restore Projects (read-only while archived), delete Projects into a 30-day Deleted projects area with restore, "Delete forever", and automatic purge, manage the Account in one Settings page (name, password, Google linking, language, data), delete the Account permanently, and finish the bilingual EN/NB interface so every surface built in Epics 1–7 reads naturally in both languages. It realizes the product's "the student controls their own data" promise and closes FR-29, whose Norwegian wording was signed off by Ihor and Cristoffer on 2026-11-16 and is now binding.
+Give the student control over their own data and interface: archive and restore Projects (read-only while archived), delete Projects into a 30-day Deleted projects area with restore, "Delete forever", and automatic purge, manage the Account in one Settings page (name, password, Google linking, language, data), delete the Account permanently, and finish the bilingual EN/NB interface so every surface built in Epics 1–7 reads naturally in both languages. It realizes the product's "the student controls their own data" promise and closes FR-29, whose Norwegian wording was signed off by Ihor and Cristoffer on 2026-11-16 and is now binding. The later additions from Stories 4.1, 4.2, 4.3, 4.4 and 5.1 were signed by both on 2026-11-30, along with the History singular forms "1 card" / "1 kort" and "1 message" / "1 melding". The strings that were still pending from Epics 6–7 were approved by Cristoffer with Story 7.5 on 2026-11-30; Ihor still has to tick the Story 7.5 row in the sign-off file.
 
 ## Stories
 

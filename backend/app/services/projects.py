@@ -42,8 +42,11 @@ class ProjectNotFound(AppError):
 
 
 class ProjectReadOnly(AppError):
-    def __init__(self) -> None:
-        super().__init__(409, "project_read_only", "The Project is archived or deleted")
+    """`params.state` is "archived" or "deleted", so the SPA can say which and how to undo it."""
+
+    def __init__(self, project: dict[str, Any]) -> None:
+        state = "deleted" if project["deleted_at"] is not None else "archived"
+        super().__init__(409, "project_read_only", "The Project is archived or deleted", {"state": state})
 
 
 class ProjectNotDeleted(AppError):
@@ -93,7 +96,7 @@ async def check_active(conn: AsyncConnection, account_id: UUID, project_id: UUID
     """
     project = await get(conn, account_id, project_id)
     if not is_active(project):
-        raise ProjectReadOnly()
+        raise ProjectReadOnly(project)
     return project
 
 
@@ -109,7 +112,7 @@ async def require_active(conn: AsyncConnection, account_id: UUID, project_id: UU
     if project is None:
         raise ProjectNotFound()
     if not is_active(project):
-        raise ProjectReadOnly()
+        raise ProjectReadOnly(project)
     return project
 
 
@@ -136,7 +139,7 @@ async def _lock_not_deleted(conn: AsyncConnection, account_id: UUID, project_id:
     if project is None:
         raise ProjectNotFound()
     if project["deleted_at"] is not None:
-        raise ProjectReadOnly()
+        raise ProjectReadOnly(project)
     return project
 
 
