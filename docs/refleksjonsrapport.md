@@ -130,6 +130,11 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 - *Løsning:* Testene ble strammet inn og fikk egne «selvtester» som viser at de faktisk fanger feilen. Tidsavbruddene er kjent og står som åpent punkt.
 - *KI sin rolle:* Både problem og løsning. KI skrev testene som var for snevre, og KI-reviewerne fant det.
 
+**Utfordring 4: Sikkerhetshull som ingen hadde spurt etter**
+- *Problem:* Helt til slutt gjorde vi en egen sikkerhetsgjennomgang. Vi brukte sjekklistene i biblioteket *Anthropic Cybersecurity Skills* (OWASP API Top 10, sikkerhetsheadere, prompt injection og hemmelighetsskanning) mot koden og den lokale appen. Den fant at appen manglet alle vanlige sikkerhetsheadere: ingen Content-Security-Policy, ingen beskyttelse mot at siden rammes inn av en annen side (clickjacking), ingen `nosniff` og ingen `Referrer-Policy`. Ingen av de 32 storyene eller de rundt 750 review-funnene hadde fanget dette.
+- *Løsning:* Alle svar fra serveren får nå disse headerne. CSP-en tillater bare det appen faktisk bruker. Vi la til en test og sjekket i nettleseren at innlogging, registrering og prosjektsidene virker uten feil. Resten av gjennomgangen var ren: tilgang til andres data er blokkert og testet, ingen nøkler i Git-historikken, 0 sårbarheter i `npm audit`, og ingen steder der KI-svar kan kjøre som kode. Rapporten ligger i `docs/sikkerhetsgjennomgang.md`.
+- *KI sin rolle:* KI bygget det vi ba om, og reviewerne sjekket det vi hadde beskrevet. Det ingen hadde beskrevet, ble heller ikke sjekket. Sikkerhet må være et eget krav, ikke noe man forventer at KI tar med av seg selv.
+
 ### 3.2 Samarbeidsutfordringer
 
 - **Dobbeltarbeid:** I november bygget vi begge Story 1.5 (passordtilbakestilling) og 1.6 (Google-innlogging) samtidig, fordi vi ikke hadde avtalt hvem som tok hva etter Epic 1. Vi ble enige om å beholde Cristoffers versjon og merge Ihors historikk uten koden hans. Etterpå avtalte vi tydelig fordeling: Cristoffer tok Epic 6–7, Ihor Epic 4–5.
@@ -252,7 +257,21 @@ Det BMAD kaller agentroller, er i praksis de samme rollene som et utviklingsteam
 - Studentens materiale sendes til en ekstern KI-tjeneste (OpenRouter). Derfor viser appen et personvernvarsel før første opplasting og bruker bare leverandører som ikke lagrer dataene (AD-3).
 - Studenten kan slette prosjekter og hele kontoen sin, inkludert filer (FR-24, FR-28).
 
-Vi lærte at sikkerhet med KI handler like mye om hva man *gir* modellen, som om koden den skriver.
+**Sikkerhetshull som ble funnet og rettet underveis:**
+
+| Hull | Hvordan det ble funnet | Rettet med |
+| --- | --- | --- |
+| Ingen sikkerhetsheadere eller CSP | Egen sikkerhetsgjennomgang 30.11 | Headere og CSP på alle svar, med test |
+| En Google-konto koblet for hånd med *annen* e-post kunne utløse overtakelse og «bekrefte» e-posten | Uavhengig arkitektur-reviewer | Vakten kjører i innloggingssjekken før overtakelsen |
+| «Send bekreftelseslenken på nytt» kunne brukes til å sende mange e-poster til en annen persons innboks | Egen gjennomgang av åpne punkter | Maks én per minutt og fem per døgn |
+| Ubegrenset antall e-poster for passordtilbakestilling til hvilken som helst adresse | Kodegjennomgang (Story 1.5) | Ventetid på 60 sekunder per adresse |
+| Å avbryte en passordtilbakestilling halvveis etterlot en full innlogging | Kodegjennomgang (Story 1.5) | Rettet i samme story, med en test for tilfellet |
+| Utlogging kunne la den lokale økten ligge igjen | Kodegjennomgang (Story 1.4) | Rettet i samme story |
+| Filer ble liggende i lagringen hvis slettingen feilet etter «Slett for godt» eller kontosletting | Kodegjennomgang (Story 7.2 og 7.4) | Timevis opprydding av mapper uten prosjekt |
+
+To ting står igjen: Python-avhengighetene er ikke skannet for kjente sårbarheter. Og den som sletter kontoen og registrerer seg på nytt med samme e-post, får nye daglige grenser. Det siste er lagt inn som et V2-punkt.
+
+Vi lærte at sikkerhet med KI handler like mye om hva man *gir* modellen, som om koden den skriver. Og at KI bare sikrer det man ber den om.
 
 ---
 
@@ -294,9 +313,10 @@ Våre anbefalinger:
 
 1. **Planlegging lønner seg mer med KI, ikke mindre.** PRD, UX og arkitektur gjorde at agentene bygget det samme produktet uke etter uke, selv når vi jobbet parallelt.
 2. **KI må sjekkes av noe annet enn seg selv.** Uavhengige reviewere og tester mot ekte database fant hundrevis av feil som så riktige ut.
-3. **Skriv ned det du bestemmer.** Logger og beslutningslogger var hukommelsen som overlevde lange samtaler og gjorde samarbeidet mulig.
-4. **Omfang er den største risikoen.** Det er lett å legge til funksjoner med KI, men hver funksjon koster tester, godkjenninger og vedlikehold.
-5. **Testmodus fra dag én.** Bårds råd om en mock-modus for KI-kallene gjorde at både sensor og testene våre kan kjøre alt gratis og forutsigbart.
+3. **Sikkerhet må bestilles.** Ingen av storyene eller reviewene fanget de manglende sikkerhetsheaderne. Det gjorde først en egen sikkerhetsgjennomgang helt på slutten. Den burde vært et eget steg fra starten.
+4. **Skriv ned det du bestemmer.** Logger og beslutningslogger var hukommelsen som overlevde lange samtaler og gjorde samarbeidet mulig.
+5. **Omfang er den største risikoen.** Det er lett å legge til funksjoner med KI, men hver funksjon koster tester, godkjenninger og vedlikehold.
+6. **Testmodus fra dag én.** Bårds råd om en mock-modus for KI-kallene gjorde at både sensor og testene våre kan kjøre alt gratis og forutsigbart.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
@@ -339,6 +359,7 @@ Våre anbefalinger:
 - Planleggingsdokumenter: `_bmad-output/planning-artifacts/` (brief, PRD, UX og arkitektur)
 - Specs med kodegjennomganger: `_bmad-output/implementation-artifacts/`
 - Sesjonslogger med prompter og resultater: `.logs/crikan01/` og `.logs/ihvol100/`
+- Sikkerhetsgjennomgang: `docs/sikkerhetsgjennomgang.md`
 - Kjøring av appen: `README.md`
 - [Skjermbilder av applikasjonen]
 
