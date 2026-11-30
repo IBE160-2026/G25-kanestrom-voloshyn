@@ -7,7 +7,7 @@ paradigm: 'layered modular monolith (single deployable: async FastAPI API + in-p
 scope: 'Whole V1 system: PRD §7.1 (FR-1 to FR-30), desktop web plus the FR-21 phone upload page'
 status: final
 created: '2026-10-13'
-updated: '2026-11-16'
+updated: 2026-11-30
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, SM-4]
 sources:
   - _bmad-output/planning-artifacts/prds/prd-AI-StudyBuddy-2026-10-06/prd.md
@@ -119,6 +119,7 @@ Arrows are the only allowed dependency directions. Adapters never import service
     - the startup sweep and the job runner, scoped by the job row (AD-20)
     - the stale phone-batch cleanup (AD-24)
     - token-hash lookups for phone links and email verification
+    - the orphaned-Storage sweep, which looks up Project ids found in Storage folder names (AD-16)
   - **Supabase Auth settings** live in `supabase/config.toml`, and the Cloud project is set to the same values:
     - `enable_confirmations = false`, because with confirmations on, unverified users can't log in (FR-1); verification is app-level (AD-19)
     - `minimum_password_length = 8`
@@ -362,7 +363,7 @@ Arrows are the only allowed dependency directions. Adapters never import service
     - ≤ 20 flashcards
     - ≤ 20 practice questions per round
     - ≤ 100 Topics per Material
-  - No other daily limit exists. Topic detection and naming are unmetered.
+  - No other daily limit exists. Topic detection and naming are unmetered. (The Resend-verification limit in AD-19 is a rate limit on `email_verifications` rows, not a usage quota.)
 
 ### AD-13 — REPLACED by AD-20 (2026-11-02)
 
@@ -399,7 +400,7 @@ Arrows are the only allowed dependency directions. Adapters never import service
     - `{account_id}/{project_id}/{material_id}/…` for Materials
     - `{account_id}/{project_id}/phone/{batch_id}/…` for unfinalized phone photos
 
-    Storage objects are deleted only after the matching DB change commits.
+    Storage objects are deleted only after the matching DB change commits, and a Project's row is committed before any object is stored under `{account_id}/{project_id}/`. Because a Storage delete is logged and swallowed, the hourly purge task (AD-22) also runs `projects.sweep_orphaned_storage`, which deletes every `{account_id}/{project_id}/` folder whose Project row is gone, in any state (amended 2026-11-30).
 
 ### AD-17 — One origin, one image, one instance: FastAPI serves `/api/*` and the built SPA [ADOPTED]
 
@@ -430,7 +431,7 @@ Arrows are the only allowed dependency directions. Adapters never import service
     2. Stream with no connection held.
     3. Insert the messages in transaction 2.
   - **No LLM call inside an open write transaction.** Quota `reserve` is the only write allowed before one.
-  - **No external side effect inside an open write transaction.** No Supabase admin call (`supabase_auth.py`) and no SMTP send (`mailer.py`) runs while a write transaction is open:
+  - **No external side effect inside an open write transaction.** No Supabase Auth call through `supabase_auth.py` (admin, or with the student's token) and no SMTP send (`mailer.py`) runs while a write transaction is open:
     - Emails go out after the commit. A send failure is logged and never changes the response.
     - The Google takeover (AD-19) commits in its own transaction inside `user_auth`, before the route handler runs, so a later rollback can't undo the session deletes.
 
@@ -443,7 +444,7 @@ Arrows are the only allowed dependency directions. Adapters never import service
     - `first_name`, `language`
     - `email_verified_at`
     - `google_takeover_at`, `notice_google_takeover`
-    - `ui_prefs jsonb` (panel and sidebar collapse state)
+    - `ui_prefs jsonb`, a closed key list: `sidebar_collapsed`, `files_collapsed` (per Project id), `theme` (`default` | `light` | `dark`), `accent` (`default` | `blue` | `violet` | `cyan`). `PATCH /api/me/prefs` merges the keys it is sent and refuses unknown keys or values with 422 (amended 2026-11-30)
     - `last_project_id`
     - `privacy_notice_ack_at`
 
@@ -455,22 +456,25 @@ Arrows are the only allowed dependency directions. Adapters never import service
   - **Verification (FR-1):**
     - The backend issues a single-use token, stored hashed in `email_verifications` and valid 24 h, and emails the link through `mailer.py`.
     - `GET /api/auth/verify?token=` sets `email_verified_at`. Resend issues a new token and invalidates older ones.
+    - Every verification email, automatic or resent, is one `email_verifications` row; a row whose send failed is deleted and doesn't count. Counted under the profile lock: automatic emails stop at 3 rows, at least a week apart; Resend is refused with `429 too_many_attempts` while a row is under 1 minute old or 5 rows are under 24 hours old (amended 2026-11-30).
+    - `email_verified_at` is set only by `profiles.mark_email_verified`, which keeps the first time (`coalesce`). The proofs that set it are a closed list: the verification link, a Google sign-in or takeover, and a password reset completed from the emailed link.
     - Verification never gates normal use, only Google linking.
   - **Google (FR-19):**
     - **Verified email Account:** Supabase's automatic identity linking is accepted, so the student is signed in and linked (PRD FR-19 as amended 2026-11-02).
     - **Unverified email Account — takeover, enforced by `user_auth`.** On any request where the Account has a Google identity, `email_verified_at IS NULL`, and `google_takeover_at IS NULL`, it runs once: set a random password through the admin API (which ends every session, the caller's included; the student signs in with Google again), and set `google_takeover_at`, `notice_google_takeover`, and `email_verified_at`. A Google-created Account is marked verified on its first sign-in (amended 2026-11-19, approved by Cristoffer).
     - A Google identity already linked elsewhere → `google_identity_in_use`.
-    - Settings' "Link Google" (`linkIdentity`) is offered only while `email_verified_at` is set. The backend re-checks after linking: a link made without verification is removed through the admin API (`email_not_verified`).
+    - Settings' "Link Google" (`linkIdentity`) is offered only while `email_verified_at` is set. Manual-link guard, inside `user_auth` before the takeover step: a Google identity linked by hand to an unverified Account whose email differs (case-insensitive) or is missing is unlinked with the student's own token (Supabase Auth has no admin call for it; a 404 counts as done), and the request answers `409 email_not_verified` with no takeover and no profile write. A hand-made link with the same email still means takeover (amended 2026-11-30, approved by Cristoffer).
     - EXPERIENCE.md shows this flow: a verified Account is signed in and linked at once, with no password step (updated 2026-11-02).
   - **Password reset (FR-3):**
     - `POST /api/auth/password-reset` always answers the same way.
     - Only for an Account with an email identity does it call Supabase admin `generate_link` (type recovery, 1 h, no Supabase email) and email the link through `mailer.py`.
-    - After the browser completes the reset, `POST /api/auth/after-password-reset` deletes every other `auth.sessions` row.
+    - After the browser completes the reset, `POST /api/auth/after-password-reset` deletes every other `auth.sessions` row. When the caller's session came from the emailed link (JWT `amr` method `otp` from the SPA's `verifyOtp` with the recovery `token_hash`, or `recovery`), `password_reset.finish_reset` also sets `email_verified_at`; a password session never does. Only the auth module (`app/auth.py`) reads the JWT's claims (amended 2026-11-30).
   - **Auth emails** are sent only by `mailer.py` over SMTP with `aiosmtplib` (Mailpit locally), in `profiles.language`, falling back to the pre-sign-in language the SPA sends.
   - **Account deletion (FR-28):** `DELETE /api/me` runs, in this order:
     1. `jobs.cancel_for_account` and wait
     2. delete the Storage prefix `{account_id}/`
     3. the admin delete-user call through `supabase_auth.py` (app tables cascade, AD-16)
+    4. delete the Storage prefix again, for anything a late upload stored meanwhile; the orphaned-Storage sweep (AD-16) is the backstop
 
     The SPA then signs out.
 
@@ -626,8 +630,8 @@ Arrows are the only allowed dependency directions. Adapters never import service
 - **Prevents:** Hard-coded colours drifting from DESIGN.md; a component library's look fighting the UX; inaccessible dialogs and menus.
 - **Rule:**
   - **Source of truth.** The look comes from Cristoffer's UX: DESIGN.md tokens and components, with `ux-designs/ux-AI-StudyBuddy-2026-10-13/mockups/*.html` as composition reference. DESIGN.md wins on conflict with a mock.
-  - **Tokens.** `frontend/src/styles/tokens.css` holds CSS custom properties copied from DESIGN.md's frontmatter tokens. Components use only `var(--…)` for colour, type, spacing, and radius.
-  - **Styling.** One CSS Module per component. Dark theme only, with no theme switch. No Tailwind and no component library.
+  - **Tokens.** `frontend/src/styles/tokens.css` holds CSS custom properties copied from DESIGN.md's frontmatter tokens, plus the theme and accent blocks from DESIGN.md › Themes. Components use only `var(--…)` for colour, type, spacing, and radius.
+  - **Styling.** One CSS Module per component. No Tailwind and no component library. Every Account starts on the Default theme (DESIGN.md's dark palette) with the Default accent; the Light and Dark (near-black) themes and the accent colours are set as `data-theme` / `data-accent` on `<html>` by `src/theme/` and override colour tokens in `tokens.css`; the choice lives in `profiles.ui_prefs` (`theme`, `accent`) and is cached in `localStorage` for the first paint; signed-out pages and the phone page always use Default, and sign-out clears the cache (amended 2026-11-30, built 2026-11-20).
   - **Libraries:**
     - Radix primitives (`radix-ui`), unstyled, only for focus-managed widgets: Dialog, DropdownMenu, Checkbox, and similar
     - `react-router` (imports from `react-router` and `react-router/dom`)

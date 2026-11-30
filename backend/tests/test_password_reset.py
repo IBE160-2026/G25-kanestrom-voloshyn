@@ -349,6 +349,9 @@ def test_full_reset_changes_the_password_and_ends_other_sessions(client, gotrue,
     assert_error(client.get("/api/me", headers=bearer(elsewhere)), 401, "unauthorized")
     # The same link again is refused.
     assert verify_recovery(gotrue, token_hash).status_code == 403
+    # The reset link proved the student reads that inbox, so the email now counts as verified (A1, 2026-11-30).
+    verified_at = db.execute("SELECT email_verified_at FROM profiles WHERE account_id = %s", (account_id,)).fetchone()[0]
+    assert verified_at is not None
 
 
 def test_after_password_reset_ends_every_other_session_but_the_callers(client, gotrue, db, created):
@@ -368,6 +371,9 @@ def test_after_password_reset_ends_every_other_session_but_the_callers(client, g
     assert db.execute("SELECT count(*) FROM auth.sessions WHERE user_id = %s", (account_id,)).fetchone()[0] == 1
     # Another Account's sessions are untouched.
     assert client.get("/api/me", headers=bearer(other_account["access_token"])).status_code == 200
+    # A password session proves nothing about the inbox, so it doesn't verify the email.
+    verified_at = db.execute("SELECT email_verified_at FROM profiles WHERE account_id = %s", (account_id,)).fetchone()
+    assert verified_at is None or verified_at[0] is None
 
 
 def test_after_password_reset_needs_a_session(client):

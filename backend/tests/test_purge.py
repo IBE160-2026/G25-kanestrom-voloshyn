@@ -379,3 +379,24 @@ def test_a_failing_purge_is_logged_and_the_next_project_still_goes(client, stude
     monkeypatch.setattr(projects, "purge", real_purge)
     client.portal.call(projects.purge_expired, state.pool, state.storage, state.runner)
     assert not project_exists(db, first)
+
+
+def test_the_sweep_deletes_files_left_by_a_failed_storage_delete_and_keeps_the_rest(client, student, db):
+    token = student["token"]
+    purged = create_project(client, token)
+    deleted = create_project(client, token)
+    active = create_project(client, token)
+    for project_id in (purged, deleted, active):
+        storage_put(client, f"{student['id']}/{project_id}/m/original")
+    ok(delete(client, token, deleted))
+    # A purge whose Storage delete failed: the row is gone, the files stay.
+    db.execute("DELETE FROM projects WHERE id = %s", (purged,))
+    state = client.app.state
+
+    swept = client.portal.call(projects.sweep_orphaned_storage, state.pool, state.storage)
+
+    assert swept >= 1
+    wait_for(lambda: objects_under(db, student["id"], purged) == 0)
+    # A deleted Project (restorable for 30 days) and an active one keep their files.
+    assert objects_under(db, student["id"], deleted) == 1
+    assert objects_under(db, student["id"], active) == 1

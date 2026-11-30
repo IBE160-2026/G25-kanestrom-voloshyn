@@ -19,7 +19,7 @@ from psycopg_pool import AsyncConnectionPool
 
 from app import mailer, supabase_auth
 from app.config import Settings
-from app.db import accounts, sessions
+from app.db import accounts, profiles, sessions
 
 logger = logging.getLogger(__name__)
 
@@ -152,6 +152,17 @@ async def send_reset_email(
         logger.warning("Password reset email could not be sent: %s", type(exc).__name__)
 
 
-async def end_other_sessions(conn: AsyncConnection, account_id: UUID, keep_session_id: UUID) -> int:
-    """After a completed reset, end every session of the Account but the caller's (FR-3, AD-19)."""
-    return await sessions.delete_others(conn, account_id, keep_session_id)
+# `amr` methods of a session opened from an emailed link: `otp` for the SPA's verifyOtp with the
+# recovery token_hash, `recovery` for the older redirect flow. A password session has neither.
+LINK_METHODS = frozenset({"otp", "recovery"})
+
+
+async def finish_reset(
+    conn: AsyncConnection, account_id: UUID, keep_session_id: UUID, sign_in_methods: set[str]
+) -> None:
+    """After a completed reset (FR-3, AD-19): end every session of the Account but the caller's, and,
+    when the caller's session came from the emailed link, count the email as verified, since the
+    student proved they read that inbox (decided by Cristoffer, 2026-11-30)."""
+    await sessions.delete_others(conn, account_id, keep_session_id)
+    if sign_in_methods & LINK_METHODS:
+        await profiles.mark_email_verified(conn, account_id)

@@ -23,7 +23,8 @@ logger = logging.getLogger(__name__)
 TOKEN_BYTES = 32
 VALID_FOR = timedelta(hours=24)
 # Automatic emails on sign-in (FR-1, resendable until verified) without nagging: at least a week
-# apart, at most three in all (decided by Cristoffer, 2026-11-16). Story 7.3's resend is not limited.
+# apart, at most three in all (decided by Cristoffer, 2026-11-16). Every link counts, resends too, so
+# three resends also end the automatic ones; Resend has its own limit (RESEND_GAP, RESEND_PER_DAY).
 REMINDER_GAP = timedelta(days=7)
 MAX_AUTOMATIC_EMAILS = 3
 # Longer input can't be a token; it is refused without hashing.
@@ -65,6 +66,17 @@ async def issue_first(conn: AsyncConnection, account_id: UUID, has_email_identit
     return await issue(conn, account_id)
 
 
+# Settings › Resend verification email: at most one link a minute and five a day, so the button
+# can't fill someone else's inbox from an unverified Account (decided by Cristoffer, 2026-11-30).
+RESEND_GAP = timedelta(minutes=1)
+RESEND_PER_DAY = 5
+
+
+class ResendTooSoon(AppError):
+    def __init__(self) -> None:
+        super().__init__(429, "too_many_attempts", "Too many verification emails; wait and try again")
+
+
 class AlreadyVerified(AppError):
     def __init__(self) -> None:
         super().__init__(409, "already_verified", "The email is already verified")
@@ -77,9 +89,10 @@ class NoPassword(AppError):
 
 async def resend(conn: AsyncConnection, account_id: UUID, has_email_identity: bool) -> tuple[str, list[UUID]]:
     """Issue a new link for Settings › Resend verification email (FR-1, FR-27): a fresh 24 h token that
-    invalidates every older one. Not rate-limited (decided 2026-11-16). `no_password` without an email
-    identity; `already_verified` once the email is verified (a Google takeover counts). The profile row
-    is locked, so concurrent resends leave one valid link.
+    invalidates every older one. `no_password` without an email identity; `already_verified` once the
+    email is verified (a Google takeover counts); `429 too_many_attempts` within a minute of the last
+    link or after five in a day. The profile row is locked, so concurrent resends leave one valid link
+    and can't both pass the limit.
 
     Returns the token and the ids of the links it replaced: pass them to `send_verification_email`
     as `restore`, so a failed send makes the older link live again instead of leaving none.
@@ -89,6 +102,9 @@ async def resend(conn: AsyncConnection, account_id: UUID, has_email_identity: bo
     found, verified_at = await profiles.lock_email_verified_at(conn, account_id)
     if not found or verified_at is not None:
         raise AlreadyVerified()
+    in_gap, in_day = await verifications.issued_within(conn, account_id, RESEND_GAP, timedelta(days=1))
+    if in_gap or in_day >= RESEND_PER_DAY:
+        raise ResendTooSoon()
     replaced = await verifications.invalidate_unused(conn, account_id)
     token = secrets.token_urlsafe(TOKEN_BYTES)
     await verifications.insert(conn, account_id, hash_token(token), VALID_FOR)

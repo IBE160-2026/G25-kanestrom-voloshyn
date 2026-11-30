@@ -288,6 +288,39 @@ async def purge_expired(pool: AsyncConnectionPool, storage: Storage, runner: "Ru
     return purged
 
 
+def _uuid(name: str) -> UUID | None:
+    try:
+        return UUID(name)
+    except ValueError:
+        return None
+
+
+async def sweep_orphaned_storage(pool: AsyncConnectionPool, storage: Storage) -> int:
+    """Delete the Storage folder `{account_id}/{project_id}/` of every Project whose row is gone.
+
+    Storage is deleted only after the database commit (AD-16, AD-18), and a failed delete is logged and
+    swallowed, so a purge, an Account deletion or a Storage outage can leave files behind. This sweep, run
+    with the hourly purge, removes them. A Project's row exists before anything is stored under it, so a
+    folder without a row is always an orphan. Returns how many folders were deleted.
+    """
+    swept = 0
+    for account_name in await storage.list_folders():
+        if _uuid(account_name) is None:
+            continue
+        folders = {project_id: name for name in await storage.list_folders(account_name) if (project_id := _uuid(name))}
+        if not folders:
+            continue
+        async with pool.connection() as conn:
+            existing = await repo.existing_ids(conn, list(folders))
+        for project_id, name in folders.items():
+            if project_id not in existing:
+                await storage.delete_prefix(f"{account_name}/{name}/")
+                swept += 1
+    if swept:
+        logger.info("Storage sweep: %d orphaned Project folder(s) deleted", swept)
+    return swept
+
+
 async def purge_expired_forever(
     pool: AsyncConnectionPool, storage: Storage, runner: "Runner", interval: float = PURGE_INTERVAL_SECONDS
 ) -> None:
@@ -297,6 +330,10 @@ async def purge_expired_forever(
             await purge_expired(pool, storage, runner)
         except Exception as exc:  # noqa: BLE001 -- retried on the next round
             logger.warning("Purge task failed: %s", type(exc).__name__)
+        try:
+            await sweep_orphaned_storage(pool, storage)
+        except Exception as exc:  # noqa: BLE001 -- retried on the next round
+            logger.warning("Storage sweep failed: %s", type(exc).__name__)
         await asyncio.sleep(interval)
 
 

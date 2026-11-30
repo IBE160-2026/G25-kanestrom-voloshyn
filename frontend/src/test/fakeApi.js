@@ -609,7 +609,7 @@ export function fakeApi({
       }
       if (!roundId && method === 'POST') {
         if (owner.archived_at || owner.deleted_at) throw rule('project_read_only')
-        if (outstandingOf(state, id).length === 0) throw rule('insufficient_material')
+        if (outstandingOf(state, id).length === 0) throw rule('no_mistakes_left')
         const busy = state.jobs.some(
           (j) => j.project_id === id && j.kind === 'review_round' && ['queued', 'running'].includes(j.status),
         )

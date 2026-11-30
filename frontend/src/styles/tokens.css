@@ -1,9 +1,9 @@
 /* Design tokens: every DESIGN.md frontmatter token (colors, typography, rounded, spacing)
    as a CSS custom property. Components use only var(--...) (AD-28). The :root block is DESIGN.md's
    dark theme with the indigo accent: the Default theme. The darker Dark palette, the Light palette,
-   and the other accents at the end of this file are not in DESIGN.md yet: they come from
-   _bmad-output/implementation-artifacts/spec-theme-options.md (Settings › Appearance; set on <html>
-   as data-theme / data-accent by src/theme/), pending a DESIGN.md amendment.
+   and the other accents at the end of this file are DESIGN.md › Themes (amended 2026-11-30; full
+   values from _bmad-output/implementation-artifacts/spec-theme-options.md), set on <html> as
+   data-theme / data-accent by src/theme/ (Settings › Appearance).
    Source: _bmad-output/planning-artifacts/ux-designs/ux-AI-StudyBuddy-2026-10-13/DESIGN.md */
 
 :root {

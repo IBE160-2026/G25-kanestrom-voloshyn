@@ -18,7 +18,7 @@ Each rule is stated once, in the section that owns it; other sections point to i
 
 - **Form factor:** desktop web app, plus one phone surface: the phone upload page, reached by QR code. No full mobile layout. "Mobile" in these specs means a narrow desktop window (see Responsive & Platform).
 - **UI system:** none named. Components are specified in DESIGN.md Components and below.
-- **Visual reference:** DESIGN.md. Dark theme only in V1; a light theme is out of V1 scope (PRD §7.2), and keeping every color a token keeps it possible later.
+- **Visual reference:** DESIGN.md. The Default (dark) theme by default; Light and Dark (near-black) themes and an accent colour (the theme's own Default, Blue, Violet, Cyan) are chosen in Settings › Appearance and saved to the Account (built 2026-11-20, approved by Cristoffer 2026-11-30)
 - **Languages:** UI in English and Norwegian (bokmål), switchable (FR-29, §5.6). The default follows the browser language and is saved once the student chooses. Generated study content follows the main language of the selected material, not the UI language.
 - **Posture:** calm and focused, no gamification. Warmth lives in microcopy.
 - **Sample data:** names, project titles, file names, and counts in the mocks are sample data; in the app they come from the account.
@@ -72,11 +72,12 @@ Each rule is stated once, in the section that owns it; other sections point to i
 - **Sidebar project "···" menu:** Rename · Archive · Delete project. Archived Project: Restore · Delete project. Deleted Project: Restore · Delete forever.
 - **File row "···" menu:** Remove.
 
-**Settings: one page, three sections (FR-27).**
+**Settings: an overlay over the current page, four sections (FR-27).** A click outside, Esc, or Close returns to that page unchanged, and focus goes back to the Account menu (approved by Cristoffer 2026-11-30).
 
 1. **Account:** name, email, picture, Log out. Google accounts show the Google name, email, and picture read-only. Email accounts show initials, can edit their name in place, and offer "Change password" and "Link Google account". "Change password" is always available, verified or not. Until the email is verified, "Link Google account" shows "Verify your email first" instead, with a "Resend verification email" action (State Patterns › Account).
 2. **Language:** English / Norsk (FR-29).
-3. **Your data:** "Delete a project" lists the Projects, each with a Delete action that opens the Confirm dialog (delete project), which moves it to Deleted projects (FR-24); "Delete my account and all my files" opens the Confirm dialog (delete account) (FR-28).
+3. **Appearance:** theme (Default, Light, Dark) and accent colour (Default, Blue, Violet, Cyan), applied at once and saved to the Account (approved by Cristoffer 2026-11-30).
+4. **Your data:** "Delete a project" lists the Projects, each with a Delete action that opens the Confirm dialog (delete project), which moves it to Deleted projects (FR-24); "Delete my account and all my files" opens the Confirm dialog (delete account) (FR-28).
 
 **Selection Scope:** Quiz and Flashcards scope by AI-detected topics or all topics (FR-10, FR-13, FR-22). Summarize: pick a file, then optionally narrow to one of its topics (FR-15). Every topic picker reuses the Topic list's grouping and collapse rules. Chat: all materials (default) or one file (FR-16).
 
@@ -275,7 +276,7 @@ Microcopy. Brand posture lives in DESIGN.md Brand & Style. Warm and encouraging,
 | Generation cancelled | "Cancelled. Your choices are kept." [ASSUMPTION: copy] | Avbrutt. Valgene dine er lagret. |
 | Flashcards, actions | "Got it" · "Not yet" · "Stop for now" | Kan det · Ikke ennå · Stopp for nå |
 | Flashcards, progress | "{n} of {total}" | {n} av {total} |
-| Flashcard, front | Overline "Term" · "Click to flip" with the Space key hint (DESIGN.md › Flashcard) [ASSUMPTION: copy, approved 2026-11-23 by Ihor with Story 4.2] | Begrep · Klikk for å snu |
+| Flashcard, front | Overline "Term" · "Click to flip" with the Space key hint (DESIGN.md › Flashcard) [ASSUMPTION: copy, approved 2026-11-23 by Ihor with Story 4.2; the key hint "Space" / "Mellomrom" approved 2026-11-30 by Cristoffer] | Begrep · Klikk for å snu · Mellomrom |
 | Flashcard end screen | "{n} cards done. {m} needed a second try" ("1 card done") · "Make more cards" | {n} treningskort ferdige. {m} trengte et nytt forsøk ("1 treningskort ferdig") · Lag flere treningskort |
 | Activity header, every activity | "← Back to chat" | ← Tilbake til samtalen |
 | Mistake Review, progress | "{n} of {m} cleared" | {n} av {m} repetert |
@@ -285,7 +286,7 @@ Microcopy. Brand posture lives in DESIGN.md Brand & Style. Warm and encouraging,
 | Account menu, accessible name without a first name | "Account menu" [ASSUMPTION: copy, added 2026-11-16 with Story 1.4] | Kontomeny |
 | Settings, sections | "Account" · "Language" · "Your data" | Konto · Språk · Dataene dine |
 | Settings, account actions | "Change password" · "Link Google account" | Endre passord · Koble til Google-konto |
-| Settings, sign-in method | "Signs in with Google" · "Signs in with email" [ASSUMPTION: copy] | Logger inn med Google · Logger inn med e-post |
+| Settings, sign-in method | "Signs in with Google" · "Signs in with Email" [ASSUMPTION: copy, approved 2026-11-30 by Cristoffer] | Logger inn med Google · Logger inn med e-post |
 | Settings, password changed | "Your password is changed." [ASSUMPTION: copy] | Passordet er endret. |
 | Settings, delete account entry | "Delete my account and all my files" | Slett kontoen min og alle filene mine |
 | Confirm dialog (delete account) | "Delete your account?" · "Your projects, including those in Deleted projects, and their files, mistakes, and generated material are deleted now. This can't be undone." · "Type DELETE to confirm" · "Cancel" · "Delete account" [ASSUMPTION: wording; meaning confirmed] | Vil du slette kontoen din? · Prosjektene dine, også de i Slettede prosjekter, med filer, feil og generert innhold, slettes nå. Dette kan ikke angres. · Skriv SLETT for å bekrefte · Avbryt · Slett kontoen |
@@ -361,7 +362,7 @@ Behavioral. Visual specs live in DESIGN.md Components, which uses the same compo
 | Sidebar strip | Left edge, Sidebar collapsed | `{spacing.sidebar-collapsed-width}` wide (about 56px) [ASSUMPTION: logged as assumption]. "Show projects" expand button and a "+ New project" icon button (as in the Sidebar), each with a tooltip on hover and keyboard focus. Below them, the active Projects show as initials squares (up to two letters from the first two words of the name), newest first; each opens that Project, the open one is highlighted, and the full name is the accessible name and shows in a tooltip on hover and keyboard focus; the list scrolls when it doesn't fit [decided by Cristoffer 2026-11-17]. The Archived group and Deleted projects group stay hidden until expanded. "+ New project" here also expands the Sidebar, so the new Project shows at the top of the list; this isn't saved as the collapse choice [decided by Cristoffer 2026-11-17]. |
 | Archived group | Sidebar bottom, above the Deleted projects group | "Archived (n)", collapsed by default; selecting it expands the list. An archived Project opens read-only with the Archived banner. Absent when nothing is archived [ASSUMPTION]. |
 | Deleted projects group | Sidebar bottom, below the Archived group | "Deleted projects (n)", collapsed by default; selecting it expands the list. Each deleted Project shows "Deleted · {n} days left" and opens read-only with the Deleted banner (State Patterns › Deleted project). Its "···" menu: Restore · Delete forever. Absent when nothing is deleted [ASSUMPTION: mirrors the Archived group]. |
-| Top bar | Every signed-in desktop page | Click the Project name to rename inline; Enter saves, Esc cancels (FR-5). Not while archived or deleted. |
+| Top bar | Every signed-in desktop page | Click the Project name to rename inline; Enter saves, Esc or a click elsewhere cancels (FR-5) (approved by Cristoffer 2026-11-30). Not while archived or deleted. |
 | Archived banner | Top of the chat column, archived Project | "Archived · Restore"; Restore is the primary button (State Patterns › Archived project). |
 | Deleted banner | Top of the chat column, deleted Project | "Deleted · {n} days left", with Restore (primary) and "Delete forever", which opens the Confirm dialog (delete forever) (State Patterns › Deleted project). [ASSUMPTION: banner mirrors the Archived banner] |
 | Account menu | Top right | Opens from the avatar or "Welcome, [first name]". Log out is immediate, with no confirmation. |
@@ -382,6 +383,7 @@ Behavioral. Visual specs live in DESIGN.md Components, which uses the same compo
 | Composer | Bottom of the chat | Type and send. Disabled until a file is Ready, while an answer is pending or streaming (until it completes), and while archived or deleted. Shows the Limit notice. |
 | Limit notice | Composer; image uploads; phone page | State Patterns › Daily limits. |
 | Upload drop zone | Empty Project chat area | Drag and drop or browse; includes "Upload from phone". Replaced by the chat once a file is Ready. |
+| Drop overlay | Any active Project page | Dragging files into the window shows a full-window overlay: dimmed, blurred page, a primary-colour frame, an upload icon, "Drop files here" and the allowed file types. A drop anywhere uploads to the Project; the overlay leaves when the drag leaves the window, ends, or drops. Dragged text or links don't show it, nor do archived or deleted Projects (approved by Cristoffer 2026-11-30). |
 
 **Files panel**
 
@@ -435,7 +437,7 @@ Behavioral. Visual specs live in DESIGN.md Components, which uses the same compo
 | Text input | Every text field, including the composer and inline renames | Keyboard shortcuts are disabled while focus is in a text input. |
 | Language toggle (login) | Login, Create account, Password reset | The Language switch, before sign-in. |
 | Error line | Login, Create account | Above the buttons after failure or cancel; buttons stay active, the typed email stays, and focus returns to the form [ASSUMPTION: kept email and focus return from mock]. Announced to assistive technology. |
-| Create account screen | Login, "Create account" | First name, email, password (at least 8 characters), or "Sign in with Google". Success lands on the Projects page (empty). Errors: State Patterns › Account. |
+| Create account screen | Login, "Create account" | First name, email, password (at least 8 characters). "Sign in with Google" is only on the Login screen (approved by Cristoffer 2026-11-30). Success lands on the Projects page (empty). Errors: State Patterns › Account. |
 | Password reset screens | Login, "Forgot password?" | Email request, then the emailed link opens a new-password screen (FR-3). States: State Patterns › Account. |
 | Settings section | Settings | Layout: IA › Settings (FR-27). "Link Google account" works only for an email account with a verified email; otherwise it shows "Verify your email first" with "Resend verification email", and does not start Google consent. Verification gates only Google linking: "Change password" is never disabled. After linking Google, both sign-in methods work; verification and link states in State Patterns › Account. Log out is immediate, with no confirmation. |
 | Confirm dialog (delete project) | Sidebar "···" menu; Settings › Your data | Names the Project (FR-24) and says it moves to Deleted projects and is permanently deleted after 30 days, and that it can be restored until then. Final "Delete project" is Button (primary), not red. [ASSUMPTION: soft delete no longer irreversible, so not red] No typed DELETE. Confirming cancels any generation in that Project. Landing: State Patterns › Destructive actions. |
@@ -647,7 +649,7 @@ Behavioral. Visual specs live in DESIGN.md Components, which uses the same compo
 | Flashcards | Space | Flip |
 | Flashcards | → | Got it |
 | Flashcards | ← | Not yet |
-| Top bar title, sidebar rename | Enter / Esc | Save / cancel rename |
+| Top bar title, sidebar rename | Enter / Esc (or a click elsewhere) | Save / cancel rename |
 | Overflow menu ("···") | Enter or Space / Esc | Open / close |
 | Sidebar collapse and expand buttons, Files strip buttons | Enter or Space | Collapse / expand |
 | Topic list group row | Enter or Space | Expand / collapse the group |
@@ -692,7 +694,7 @@ Behavioral. Visual contrast lives in DESIGN.md Colors (all text colors pass WCAG
 
 Emma, university biology student, first visit.
 
-1. On the Login screen, Emma selects "Create account" and enters her first name, email, and password (or uses "Sign in with Google", which takes her name from the profile).
+1. On the Login screen, Emma selects "Create account" and enters her first name, email, and password ("Sign in with Google", on the Login screen, takes her name from the profile instead).
 2. She lands on the Projects page (empty) and selects "Create your first project".
 3. The empty Project shows "Upload your notes to start". She drops her lecture slides on it; because this is her first upload, the Privacy notice explains that her files go to an external AI service to make her study material, and she selects "Got it, upload". The file shows "Reading…", then "Ready".
 4. The Project name generates from the material, topics appear, and the composer and tool buttons enable.
@@ -861,7 +863,6 @@ Every scope change this spine made against the original PRD is now absorbed into
 | Bilingual UI: English and Norwegian (bokmål) | FR-29, §5.6 |
 | Account menu with avatar and "Welcome, [first name]" | **UI only** (entry point to FR-27, FR-29) |
 | Editable AI-detected topics as the Selection Scope unit; topic pickers reuse the Topic list's grouping | FR-22, FR-10, FR-13, FR-15, Glossary (Topic, Selection Scope); picker grouping is **UI only** |
-| Light theme | Out of V1 scope (PRD §7.2); every color stays a token so it remains possible |
 
 ## Notes for Architecture
 
