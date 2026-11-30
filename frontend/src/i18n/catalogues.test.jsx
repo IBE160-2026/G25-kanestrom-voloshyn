@@ -37,7 +37,6 @@ const SAME_IN_BOTH = new Set([
   'chat.send', // "Send" is Norwegian too
   'mistakes.start', // "Start" is Norwegian too
   'settings.appearance.accentName.cyan', // colour name, the same word in Norwegian
-  'flashcards.session.spaceKey', // the key's printed name
   'language.toggle.en', // EN | NO toggle, glossary
   'language.toggle.nb',
   'language.name.en', // each language names itself
