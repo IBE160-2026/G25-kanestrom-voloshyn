@@ -69,6 +69,8 @@
 - [x] 2026-11-30 [apne-punkter](968-2026-11-30-17-30-00-apne-punkter.md) — Se over og merge `fix/open-items` til `main` (Mellomrom, V2-punkter, A1–A6, Storage-opprydding, dokumenter og spine). (løst 2026-11-30: merget til main, 72840d6, og pushet)
 - [x] 2026-11-30 [readme-og-sikkerhet](966-2026-11-30-20-00-00-readme-og-sikkerhet.md) — Merge `docs/readme-and-security` og `docs/refleksjonsrapport` til `main` (lukk da README-punktet fra refleksjonsrapport-økten). (løst 2026-11-30: merget og pushet)
 - [ ] 2026-11-30 [readme-og-sikkerhet](966-2026-11-30-20-00-00-readme-og-sikkerhet.md) — Skann Python-avhengighetene med `pip-audit` (ikke installert).
-- [ ] 2026-11-30 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Spør Bård på Teams om fristen for refleksjonsrapporten.
+- [x] 2026-11-30 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Spør Bård på Teams om fristen for refleksjonsrapporten. (løst 2026-12-11: fristen er 15. desember; rapporten leveres som .md i WISEflow, og repoet tagges automatisk samme dag)
 - [ ] 2026-11-30 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Les gjennom utkastet `docs/refleksjonsrapport.md`, rett det, og skriv hver sin personlige refleksjon (7.4).
 - [x] 2026-11-30 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Sjekk at README.md beskriver kjøring og API-nøkler (OpenRouter, Supabase, Google), som Bård krever. (løst 2026-11-30: README utvidet, 8e44d62)
+- [ ] 2026-12-11 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Skriv refleksjonsrapporten om med egne ord før 15.12 (Bård: den er personlig, og KI er dårlig på det). Bruk utkastet som faktagrunnlag, og lever den som .md i WISEflow.
+- [ ] 2026-12-11 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Test appen fra en ren klone med egne nøkler i live-modus før 15.12, siden Bård lager sine egne API-nøkler og følger README.

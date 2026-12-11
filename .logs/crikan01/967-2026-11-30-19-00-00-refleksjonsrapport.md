@@ -18,3 +18,5 @@ Svare på om appen må være et installerbart program, finne kravene til refleks
 - Spør Bård på Teams om fristen for refleksjonsrapporten.
 - Cristoffer og Ihor leser gjennom utkastet, retter og skriver hver sin personlige refleksjon (7.4).
 - Sjekk at README.md beskriver kjøring og API-nøkler (OpenRouter, Supabase, Google), som Bård krever.
+
+**Tillegg 2026-12-11:** Bård har bekreftet at fristen er 15. desember. Refleksjonsrapporten leveres som .md i WISEflow, og repoet tagges automatisk samme dag. Rapporten skal være skrevet med egne ord. Bård lager egne API-nøkler og følger README.
