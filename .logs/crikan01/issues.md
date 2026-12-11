@@ -74,3 +74,4 @@
 - [x] 2026-11-30 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Sjekk at README.md beskriver kjøring og API-nøkler (OpenRouter, Supabase, Google), som Bård krever. (løst 2026-11-30: README utvidet, 8e44d62)
 - [ ] 2026-12-11 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Skriv refleksjonsrapporten om med egne ord før 15.12 (Bård: den er personlig, og KI er dårlig på det). Bruk utkastet som faktagrunnlag, og lever den som .md i WISEflow.
 - [ ] 2026-12-11 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Test appen fra en ren klone med egne nøkler i live-modus før 15.12, siden Bård lager sine egne API-nøkler og følger README.
+- [ ] 2026-12-11 [prd-mot-resultat](965-2026-12-11-12-00-00-prd-mot-resultat.md) — Merge `docs/prd-matches-build` til `main` før 15.12.

@@ -2,7 +2,7 @@
 title: "PRD: AI Study Buddy"
 status: final
 created: 2026-10-06
-updated: 2026-11-30
+updated: 2026-12-11
 sources:
   - ../../briefs/brief-AI-StudyBuddy-2026-09-16/brief.md
   - ../../ux-designs/ux-AI-StudyBuddy-2026-10-13/EXPERIENCE.md
@@ -119,7 +119,7 @@ Post-V1 direction (performance tracking, adaptive difficulty, cross-Project know
 - **Mistake Review** — A student-initiated practice session built from a Project's outstanding Mistakes (FR-17, FR-18).
 - **Phone upload link** — A one-time, upload-only, short-lived link, shown on the computer as a QR code, that lets a phone send photos into one Project without logging in (FR-21).
 - **Interface language** — English or Norwegian (bokmål) for the app's own text. It does not change the language of generated content (FR-29).
-- **Settings** — The page where a student manages their Account, interface language, and data (FR-27).
+- **Settings** — The panel, opened over the current page, where a student manages their Account, interface language, appearance, and data (FR-27).
 
 ## 4. Features
 
@@ -137,8 +137,8 @@ A visitor can create an Account with a first name, an email, and a password. Rea
 - A password shorter than 8 characters is refused, and no Account is created until a valid one is entered.
 - Passwords are never stored or logged in plain text.
 - An email-and-password Account can verify its email through an emailed link valid for 24 hours; an expired link does not verify the email.
-- Until the email is verified, the student can request a new verification email at any time (FR-27); each new link is valid for 24 hours.
-- Verification is not required to use the Account. It gates only linking Google (FR-19); it never gates changing or resetting the password (FR-3, FR-27).
+- Until the email is verified, the student can request a new verification email (FR-27), at most one a minute and five a day, so the request can't be used to flood someone else's inbox; each new link is valid for 24 hours and replaces the older ones.
+- Verification is not required to use the Account. It gates only linking Google (FR-19); it never gates changing or resetting the password (FR-3, FR-27). A password reset completed from the emailed link also counts as verification (FR-3).
 
 #### FR-2: Login
 A registered student can log in with their Account's email and password, or with Google (FR-19), and reach their Projects. Realizes UJ-2.
@@ -158,7 +158,9 @@ A student who has forgotten their password can request a reset link, emailed to 
 - A reset request succeeds whether or not the Account's email is verified (FR-1).
 - A reset link is valid for 1 hour and works once. Requesting a newer reset link invalidates every earlier one.
 - An expired, used, or replaced link does not reset the password, and the student can request a new link.
-- After a successful reset, the old password no longer works; the student logs in with the new one.
+- After a successful reset, the old password no longer works, every other session of the Account ends, and the student logs in with the new one.
+- A reset completed from the emailed link verifies the Account's email, since the student has shown they read that inbox (FR-1).
+- Reset emails to the same address are at least 60 seconds apart.
 
 #### FR-19: Sign in with Google
 A visitor can create an Account, or log in to one, with a Google account as an alternative to email and password. Realizes UJ-1.
@@ -187,7 +189,7 @@ A logged-in student can create a Project. Once the student's first Study Materia
 - The generated name is derived from the extracted content, not a static placeholder like "Project 1"; the naming step runs only after extraction succeeds.
 
 #### FR-5: Project renaming
-A student can rename an active Project at any time to any text. Realizes UJ-1 and gives the student final control over the auto-name.
+A student can rename an active Project at any time to any text of up to 100 characters. Realizes UJ-1 and gives the student final control over the auto-name.
 
 **Consequences (testable):**
 - A rename takes effect immediately and persists across sessions.
@@ -248,7 +250,7 @@ From an active Project on the computer, a student can create a one-time Phone up
 
 **Consequences (testable):**
 - The link can only add Study Material to that one Project. The only data it can read is the Project's name, which the phone page shows so the student can confirm the destination, and whether a batch still fits the daily image limit and the Project's 10-file limit; it cannot list the Project's files.
-- The link expires about 10 minutes after creation, when the student closes it on the computer, or when the Project is archived or deleted, whichever comes first; an expired link cannot send. `[ASSUMPTION: "about 10 minutes" is a round-number lifetime, not a measured requirement.]`
+- The link expires about 10 minutes after creation, when the student closes it on the computer, or when the Project is archived or deleted, whichever comes first; an expired link cannot send. The lifetime is a setting (`PHONE_LINK_TTL_SECONDS`, default 600).
 - All photos sent together become one Study Material, which uses one of the Project's 10 slots (FR-6). There is no maximum number of photos per batch.
 - A photo over 50 MB, or past the Account's 25 images per day (FR-7), is declined individually with a clear message, and the rest of the batch goes through. If no photo goes through, no Study Material is created and no slot is used.
 - Before sending, the phone warns when the batch would exceed the daily image limit or the Project's 10-file limit. The server re-checks both on receipt (FR-6).
@@ -286,7 +288,7 @@ A student can delete a Project, active or archived. A deleted Project moves to D
 - Before deletion, the student confirms and is told that the Project can be restored for 30 days and is then permanently deleted.
 - A Project in Deleted projects is read-only on the same terms as an Archived Project (FR-23).
 - Each Project in Deleted projects shows how many days remain before permanent deletion.
-- Restoring a Project from Deleted projects returns it, with everything in it, to the active list. `[ASSUMPTION: restore always returns the Project to the active list, even if it was archived before it was deleted.]`
+- Restoring a Project from Deleted projects returns it, with everything in it, to the active list, even if it was archived before it was deleted.
 - A student can delete a Project forever from Deleted projects after a confirmation stating that this cannot be undone; the Project is then permanently deleted at once.
 - Permanent deletion, automatic or forever, removes everything in the Project (§5.4).
 - Deleting a Project cancels its running generation (FR-26) and revokes its Phone upload link (FR-21).
@@ -459,7 +461,7 @@ A logged-in student can view their Account's email and manage their first name, 
 - An Account with an unverified email can request a new verification email until the email is verified (FR-1).
 - An email-and-password Account with a verified email can link a Google account (FR-19).
 - A Google Account's name and picture follow the Google profile and cannot be edited in the app.
-- From Settings, the student can set the interface language (FR-29), delete a Project (FR-24), and delete the Account (FR-28).
+- From Settings, the student can set the interface language (FR-29), choose the theme (Default, Light, Dark) and an accent colour, saved to the Account, delete a Project (FR-24), and delete the Account (FR-28).
 
 #### FR-28: Account deletion
 A student can permanently delete their Account and everything in it after an explicit, deliberate confirmation (stronger than a single click) that names what is lost and states that it cannot be undone. Supports §1 Vision (the student controls their own data).
@@ -467,13 +469,13 @@ A student can permanently delete their Account and everything in it after an exp
 **Consequences (testable):**
 - Deletion is immediate and permanent: every Project, including those in Deleted projects, and everything in them, including Mistake history, is deleted (§5.4).
 - The session ends and the student sees confirmation that the Account was deleted.
-- The email can then be used to register again. `[ASSUMPTION: account deletion frees the email address for a new Account.]`
+- The email can then be used to register again, as a fresh, empty Account.
 
 #### FR-29: Interface language
 The interface is available in English and Norwegian (bokmål), including errors and limit messages. The student can switch language at any time, including before signing in. Realizes UJ-1.
 
 **Consequences (testable):**
-- With no saved choice, the interface follows the browser language. `[ASSUMPTION: the interface falls back to English when the browser language is neither English nor Norwegian.]`
+- With no saved choice, the interface follows the browser language, and falls back to English when the browser language is neither English nor Norwegian.
 - A chosen language is saved to the Account and persists across sessions.
 - Every interface string, including errors and limit messages, exists in both languages.
 - Generated Study Content, Mistake Review practice, and chat answers follow the main language of the selected material, whatever the interface language.
@@ -499,11 +501,11 @@ The interface is available in English and Norwegian (bokmål), including errors 
 | File size | 50 MB per file and per phone photo (FR-6, FR-21) | Each uploaded file or photo; no maximum photos per batch | Bounds upload and extraction cost per item. |
 | Topics | Ceiling of 100 per Study Material (FR-22) | Calculated by the server | 100 Topics covers about 500 pages, a full textbook; extra content is grouped, never dropped. |
 
-No other daily limit exists. The server enforces every limit, and reaching one shows a clear message in the interface language rather than failing silently.
+No other daily limit exists. Separately, to stop abuse rather than to bound cost, a new verification email is limited to one a minute and five a day (FR-1), and reset emails to one address to one per 60 seconds (FR-3). The server enforces every limit, and reaching one shows a clear message in the interface language rather than failing silently.
 
 ### 5.3 Data Use
 
-Uploaded Study Material is used only to generate that student's own Study Content, chat answers, and Mistake Review practice. It is not shared with other Accounts. Generation sends it to an external AI service; the student is told so once, before their first upload (FR-6), in wording that claims no more than the architecture guarantees. `[ASSUMPTION: the team can honor this promise with the chosen AI provider; architecture must confirm.]`
+Uploaded Study Material is used only to generate that student's own Study Content, chat answers, and Mistake Review practice. It is not shared with other Accounts. Generation sends it to an external AI service; the student is told so once, before their first upload (FR-6), in wording that claims no more than the architecture guarantees. Architecture AD-3 confirms it: every request goes to providers with zero data retention, so the provider keeps no copy.
 
 ### 5.4 Data Lifecycle and Deletion
 
@@ -523,7 +525,7 @@ Account security rules are owned by their FRs:
 
 - One Account per email address, whatever the sign-in method (FR-1, FR-19).
 - Passwords of at least 8 characters, never stored or logged in plain text (FR-1).
-- Email verification by a 24-hour link, resendable until verified, gating only Google linking (FR-1).
+- Email verification by a 24-hour link, resendable until verified (at most one a minute and five a day), gating only Google linking; a reset completed from the emailed link also verifies (FR-1, FR-3).
 - Google linking only after verification, and takeover of an unverified Account by a matching Google sign-in, which together close the pre-registration hole (FR-19).
 - Login errors and reset replies that never reveal whether an email is registered (FR-2, FR-3).
 - Single-use, 1-hour reset links, invalidated by any newer link (FR-3).
@@ -612,18 +614,15 @@ All items above are candidates for post-V1 versions per the brief's long-term Vi
 No product decision is outstanding. These items remain open for other owners:
 
 1. **Content Integrity thresholds (architecture).** **Resolved:** architecture AD-6 sets the thresholds behind the three outcomes (accept, warn and continue, reject) for every format (§5.1, FR-7).
-2. **AI provider data handling (architecture).** Confirm that the chosen AI provider lets the team honor the data-use promise (§5.3) and that permanent deletion (§5.4) reaches any copies the provider keeps.
+2. **AI provider data handling (architecture).** Confirm that the chosen AI provider lets the team honor the data-use promise (§5.3) and that permanent deletion (§5.4) reaches any copies the provider keeps. **Resolved:** architecture AD-3 sends every request with zero data retention, so the provider keeps no copies to delete.
 3. **Norwegian strings (dependency for FR-29).** FR-29 is complete only once the team signs off the Norwegian strings proposed in EXPERIENCE.md › Voice and Tone; that sign-off is a UX action, not a PRD decision, tracked in `ux-designs/ux-AI-StudyBuddy-2026-10-13/norwegian-strings-signoff.md`. **Resolved 2026-11-16:** Ihor and Cristoffer signed off the strings.
 
 §10 lists the inferences made while applying product decisions.
 
 ## 10. Assumptions Index
 
-- §4.2 (FR-21) — The Phone upload link's "about 10 minutes" lifetime is a round number, not a measured requirement.
-- §4.2 (FR-24) — Restoring a Project from Deleted projects always returns it to the active list, even if it was archived before deletion.
+The assumptions on the Phone upload link's lifetime (FR-21), restore from Deleted projects (FR-24), reusing an email after Account deletion (FR-28), the English fallback (FR-29), and the AI provider's data handling (§5.3) were confirmed by the built V1 and its architecture and became requirements (2026-12-11). These remain:
+
 - §4.8 (FR-26 NFR) — 60 seconds end-to-end per generation (Quiz, Flashcards, Summary, Mistake Review) is a round-number target standing in for the brief's qualitative "a few minutes," not a measured baseline.
-- §4.9 (FR-28) — Account deletion frees the email address for a new Account.
-- §4.9 (FR-29) — The interface falls back to English when the browser language is neither English nor Norwegian.
-- §5.3 — The data-use promise can be honored with the chosen AI provider; architecture must confirm.
 - §8 (SM-1) — A demo cohort of 5 test users is a round-number target for a course-project demo, not a measured requirement.
 - §8 (SM-5) — As a gating condition, SM-5 requires every user in the SM-1 demo cohort to complete UJ-1 without instruction.
