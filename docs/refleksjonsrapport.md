@@ -41,22 +41,22 @@ Appen kjører lokalt i en Docker-container, i tråd med Bårds avklaring om at p
 
 ### 2.2 Arbeidsmetodikk
 
-**Oppgavefordeling.** Vi fordelte arbeidet etter faser og deretter etter epics:
-- **Planlegging:** Cristoffer laget product brief (16. september), PRD (6.–14. oktober) og UX-dokumentene (13.–14. oktober). Ihor laget arkitekturen («architecture spine», 27. oktober–2. november) og brøt kravene ned i epics og stories (5. november).
-- **Implementering:** Ihor tok grunnmuren i Epic 1 (app-skjelett, språkbytte, konto, innlogging) og senere Epic 4 og 5 (treningskort, sammendrag, chat og historikk). Cristoffer tok Epic 2 og 3 (prosjekter, opplasting, emner, quiz og Mistake Review) og Epic 6 og 7 (mobilopplasting, arkivering, sletting, innstillinger og tospråklighet).
-- **Omfang:** fra 5. november til 30. november ble det 192 commits fra Cristoffer og 83 fra Ihor.
+**Hvordan vi startet.** I begynnelsen var vi veldig usikre på hvordan BMAD-rammeverket fungerte og hvordan vi skulle jobbe med det. Vi hadde heller ikke vært så mye borti GitHub før, så det var ganske mye nytt. Derfor bestemte vi oss for å gjøre det sammen. Vi satt på en Discord-samtale, og prosjektet lå i en mappe på Cristoffers PC, med Claude Code åpen i VS Code. Det var mest praktisk, fordi vi der kunne følge med på tokenforbruket og hadde enkel tilgang til Git gjennom utvidelsen i VS Code. Ihor brukte ofte ChatGPT til å formulere prompter på sin side, og ga dem til Cristoffer, som limte dem inn i Claude. Ellers skrev vi direkte til Claude.
 
-**Samarbeidsverktøy.**
-- **Git og GitHub:** hver story ble bygget på en egen `feature/`-gren og merget til `main` først etter tester og gjennomgang.
-- **Teams:** brukt til avklaringer.
-- **Sesjonslogger:** begge førte logg per økt i `.logs/<bruker>/` med oppgave, plan, resultat og åpne punkter, og en felles liste over åpne punkter (`issues.md`). Loggene ble viktigere enn vi trodde. De var det vi leste først når vi skulle fortsette på hverandres arbeid, og de er grunnlaget for denne rapporten.
+Før vi startet med selve prosjektet, satte vi oss ned og fant ut hva vi skulle lage. Vi tegnet layouten omtrent slik vi ville ha den i Paint, og argumenterte for og imot forskjellige løsninger, til vi hadde samme visjon for hvordan appen skulle være. Først da begynte vi å svare på spørsmålene Claude stilte for de forskjellige dokumentene i BMAD.
 
-**Bruk av KI i prosessen.** Nesten alt arbeid gikk gjennom Claude Code med BMAD-rammeverket (v6). Hver BMAD-rolle ble kjørt som en egen «agent»-arbeidsflyt:
-- product brief (`bmad-product-brief`), PRD (`bmad-prd`), UX (`bmad-ux`) og arkitektur (`bmad-architecture`);
-- epics og stories (`bmad-create-epics-and-stories`);
-- implementering (`bmad-build`).
+**Hvordan vi fordelte arbeidet.** Vi begynte med product brief og gikk videre til PRD-en sammen. Men det var vanskelig å finne tid der vi begge kunne samtidig, så vi fant ofte én dag i uka der vi satt sammen og fullførte én og én ting. Vi ble ikke helt ferdige med PRD-en på den måten, og fant ut at det gikk for tregt. Derfor delte vi arbeidsflyten mellom oss:
 
-Vår rolle var «kunden» og sparringspartneren. Vi svarte på spørsmålene agentene stilte, godkjente eller avviste forslag, testet i nettleseren og tok beslutningene.
+- **Planlegging:** Cristoffer fullførte PRD-en og tok UX og design, mens Ihor tok arkitekturen og brøt kravene ned i epics og stories.
+- **Implementering:** Vi tok annenhver epic og sa tydelig fra om hvem som tok hva. Ihor tok Epic 1 (app-skjelett, språk, konto og innlogging) og senere Epic 4 og 5 (treningskort, sammendrag, chat og historikk). Cristoffer tok Epic 2 og 3 (prosjekter, opplasting, emner, quiz og repetisjon av feil) og Epic 6 og 7 (mobilopplasting, arkivering, sletting, innstillinger og tospråklighet). Fra 5. til 30. november ble det 192 commits fra Cristoffer og 83 fra Ihor.
+
+Mens den ene jobbet med sin del, jobbet den andre på en egen Git-gren. Vi prøvde å ikke merge samtidig: den ene merget først, og den andre gjorde en `git pull` for å oppdatere sin gren med det som var lagt ut. Når noe var uklart, fant vi ut av det i boka Bård har gitt ut på Pytagoras Forlag, som var en fin steg-for-steg-guide. Claude var også flink til å forklare hva neste steg var, og stilte oss alltid spørsmål i stedet for å bare gjøre noe.
+
+**Kommunikasjon.** Det meste gikk gjennom Discord, med en samtale omtrent én gang i uka på 2–4 timer. Vi var av og til i timene til Bård, men Ihor hadde ofte jobb, eller tidspunktet passet dårlig. Etter at vi delte arbeidet, så vi ikke så mye på hvor lang tid vi brukte, men sørget for at vi var ferdige med vår del til neste gang vi snakket sammen. Hadde én av oss en travel periode, sa vi fra, og den andre tok mer. Det jevnet seg ut, og vi synes arbeidsfordelingen ble balansert.
+
+Vi hadde begge et Claude-abonnement. Først tenkte vi å bruke bare ett, men det ville ikke gitt nok tokens til å jobbe effektivt, så Cristoffer tok også et abonnement. Da kunne vi fordele forbruket: når den ene hadde brukt opp sine tokens, sendte vi beskjed og et skjermbilde, og den andre fortsatte.
+
+**Bruk av KI i prosessen.** Nesten alt arbeid gikk gjennom Claude Code med BMAD-rammeverket (v6), der hver rolle er en egen arbeidsflyt: product brief, PRD, UX, arkitektur, epics og stories, og implementering (`bmad-build`). Vår rolle var «kunden»: vi svarte på spørsmålene agentene stilte, godkjente eller avviste forslag, testet i nettleseren og tok beslutningene. Begge førte i tillegg en logg for hver arbeidsøkt i `.logs/`, som vi leste når vi skulle fortsette på hverandres arbeid.
 
 ### 2.3 Teknologi og verktøy
 
@@ -137,7 +137,9 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 
 ### 3.2 Samarbeidsutfordringer
 
-- **Dobbeltarbeid:** I november bygget vi begge Story 1.5 (passordtilbakestilling) og 1.6 (Google-innlogging) samtidig, fordi vi ikke hadde avtalt hvem som tok hva etter Epic 1. Vi ble enige om å beholde Cristoffers versjon og merge Ihors historikk uten koden hans. Etterpå avtalte vi tydelig fordeling: Cristoffer tok Epic 6–7, Ihor Epic 4–5.
+- **Å være to:** Vi hadde gått i klasse sammen før, så vi visste at samarbeidet ville fungere. Cristoffer har tidligere opplevd tilfeldige grupper med folk som ikke engang er i Molde, der det tar lang tid å komme i gang, og der kontakten noen ganger forsvinner helt. At vi var to i stedet for fire, gjorde det enklere å fordele oppgavene uten at det ble for lite å gjøre per person.
+- **Språkkontroll:** Ihor er fra Ukraina og snakker godt norsk, men Cristoffer gikk gjennom de norske tekstene i Epic 1 ekstra for å være sikker på at de var riktige fra starten.
+- **Dobbeltarbeid og merge-kaos:** Én gang brukte Ihor lang tid på en liten del av en story. Cristoffer var ferdig med sitt, purret og bestemte til slutt å gjøre den ferdig selv, fordi det ville gå fort. Det viste seg at Ihor akkurat var ferdig og skulle merge samtidig. Vi hadde begge bygget passordtilbakestilling og Google-innlogging (Story 1.5 og 1.6), og det ble merge-konflikter vi måtte rydde opp i. Det var vår egen feil, fordi vi ikke avtalte det på forhånd. Etterpå var vi tydeligere på hvem som tok hva.
 - **Godkjenninger som hopet seg opp:** De endelige dokumentene (PRD, UX, arkitektur) var låst. Hver avvikende beslutning krevde godkjenning fra en av oss, og noen tekster krevde begge. Det ble mange åpne godkjenningspunkter. Vi løste det til slutt ved å samle dem, og ved at Cristoffer, som har norsk som morsmål, alene godkjenner norsk tekst.
 - **Å holde oss oppdatert:** Når begge jobbet raskt med agenter, kom det mange commits på kort tid. Regelen om å kjøre `git pull` først, og å lese den andres sesjonslogg, var det som gjorde det håndterbart.
 
@@ -160,6 +162,8 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 - strømmende chat-svar, bakgrunnsjobber med avbryt og fremdrift, og sikker kontosletting.
 
 Implementeringen tok under fire uker. Ting som vanligvis tar lang tid, gikk på minutter, for eksempel en databasemigrering med tilhørende tester, et komplett oversettelsesoppsett, eller å finne hvorfor en Supabase-port var blokkert.
+
+**Struktur og oversikt:** Vi har begge brukt KI til programmering før, men aldri med et rammeverk som BMAD. Vår erfaring var at når et prosjekt blir større, blir det fort vanskelig for Claude å huske alt, og den begynner å gjøre tilfeldige feil, slik det også ville vært for én person som skal huske og gjøre alt. Med BMAD var det en stor lettelse: dokumentasjonen var oversiktlig, hvert dokument ble godkjent eller ikke godkjent før vi gikk videre, og vi følte at vi hadde kontroll hele tiden. Det tok tid å lære, men nå sitter det.
 
 **Læring og forståelse:** Vi lærte mye om *hvordan programvare planlegges*, fordi BMAD tvang oss gjennom alle rollene: analytiker, produktsjef, UX-designer, arkitekt, utvikler og kvalitetssikrer. Vi forstår nå hvorfor en PRD skiller mellom *hva* og *hvordan*, hvorfor arkitekturbeslutninger trenger en «hva hindrer dette»-begrunnelse, og hvordan transaksjoner og bakgrunnsjobber henger sammen. Vi lærte også mye av å lese reviewernes funn.
 
