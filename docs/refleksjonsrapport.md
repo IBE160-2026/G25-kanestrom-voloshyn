@@ -151,11 +151,7 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 
 ### 4.1 Fordeler med KI-assistanse
 
-**Effektivitet og produktivitet:** Uten KI hadde vi ikke kommet i nærheten av dette omfanget på ett semester:
-- 30 krav og 32 stories, som ble til omtrent 29 000 linjer applikasjonskode og 47 000 linjer tester;
-- strømmende chat-svar, bakgrunnsjobber med avbryt og fremdrift, og sikker kontosletting.
-
-Implementeringen tok under fire uker. Ting som vanligvis tar lang tid, gikk på minutter, for eksempel en databasemigrering med tilhørende tester, et komplett oversettelsesoppsett, eller å finne hvorfor en Supabase-port var blokkert.
+**Effektivitet og produktivitet:** Jeg (Cristoffer) har holdt på med webutvikling en god stund, så JavaScript, HTML og CSS hadde vi fått til uten KI. Men strukturen og oversikten vi har nå, hadde jeg ikke fått til like bra på noen måte. Claude følger beste praksis som jeg ikke har så godt inne ennå. Omfanget ble 30 krav og 32 stories, med omtrent 29 000 linjer applikasjonskode og 47 000 linjer tester, og implementeringen tok under fire uker.
 
 **Struktur og oversikt:** Vi har begge brukt KI til programmering før, men aldri med et rammeverk som BMAD. Vår erfaring var at når et prosjekt blir større, blir det fort vanskelig for Claude å huske alt, og den begynner å gjøre tilfeldige feil, slik det også ville vært for én person som skal huske og gjøre alt. Med BMAD var det en stor lettelse: dokumentasjonen var oversiktlig, hvert dokument ble godkjent eller ikke godkjent før vi gikk videre, og vi følte at vi hadde kontroll hele tiden. Det tok tid å lære, men nå sitter det.
 
@@ -172,20 +168,19 @@ Implementeringen tok under fire uker. Ting som vanligvis tar lang tid, gikk på 
 - **Første forslag var ofte feil:** KI skrev sjelden helt riktig kode første gang. Gjennomsnittlig ga hver story rundt 20 funn i gjennomgangen, og noen av dem var alvorlige.
 - **Selvsikre påstander:** KI kunne si at noe var «testet» eller «matcher designet» uten at det stemte helt. Vi lærte å be om bevis: testutskrift, en konkret linje eller et skjermbilde.
 
-**Omfanget vokste:**
-- Bård anbefalte å begrense V1 til PDF og tekst, uten innlogging, med lokal lagring. Vi gjorde det motsatte. KI gjorde det så lett å legge til «bare én ting til» (Google-innlogging, mobilopplasting, temaer, aksentfarger, et slipp-overlegg) at omfanget nesten doblet seg.
-- Mye av det er godt laget, men det tok tid fra kjerneflyten og ga mange flere tester og godkjenninger.
-- Bårds spørsmål om hvilke KI-forslag vi godtok uten å spørre hva de kostet å bygge og teste, treffer godt. Overtakelsen av Google-kontoer (FR-19) er det tydeligste eksemplet.
+**Omfanget vokste:** Bård anbefalte å begrense V1 til PDF og tekst, uten innlogging. Vi gjorde det motsatte og la til Google-innlogging, opplasting fra mobil, tospråklighet, temaer og mer. Det ga flere tester og godkjenninger, og Bårds spørsmål om hvilke KI-forslag vi godtok uten å spørre hva de kostet å bygge og teste, treffer godt. Overtakelsen av Google-kontoer (FR-19) er det tydeligste eksemplet. Likevel mener vi det var verdt det (se 4.3).
 
-**Avhengighet og forståelse:** Vi kan forklare arkitekturen og hovedflytene, men det er deler av koden vi aldri har lest linje for linje, for eksempel detaljene i strømming av chat-svar og jobbkjøreren. Hvis noe i dypet feiler, må vi trolig spørre KI igjen. Det er en reell avhengighet.
+**Avhengighet og forståelse:** Jeg forstår ganske mye av koden og hvordan den settes i drift, fordi jeg drifter egne servere og nettsider og jobber mye med nettverk og Docker. Jeg kunne rettet en del av appen uten Claude, men det hadde vært ineffektivt og tidkrevende å lete etter og feilsøke feil på egen hånd. Det er også deler av koden vi aldri har lest linje for linje, som strømmingen av chat-svar og jobbkjøreren.
 
 **Kreativitet og problemløsning:** På det tekniske tok KI ofte valget før vi rakk å tenke selv. Et forslag med tre alternativer og en anbefaling er lett å bare godta. På produktsiden var det motsatt: hva appen skulle gjøre, hva som var viktigst, og hvordan tekstene skulle låte, var våre valg.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-Uten KI hadde vi realistisk laget kjerneflyten Bård anbefalte, kanskje med quiz og feilgjennomgang, uten innlogging, uten tospråklighet og med langt færre tester. Vi hadde trolig *forstått* hver linje bedre, og vi hadde lært mer om selve programmeringen. Til gjengjeld ville resultatet vært mindre, mindre robust og dårligere testet. Planleggingsdokumentene (PRD, UX, arkitektur) hadde vi neppe skrevet i det hele tatt.
+Uten KI kunne vi laget appen, fordi vi har erfaring med programmering og webutvikling, men det hadde tatt mye mer tid. Det hadde vært et mye mer komplisert prosjekt å få alt til å henge sammen: koden, dokumentasjonen og ikke minst samarbeidet.
 
-Med KI ble resultatet bedre som produkt. Læringen flyttet seg fra «hvordan skriver jeg dette» til «hvordan beskriver, kontrollerer og styrer jeg det».
+Vi kunne klart oss med bare PDF og unngått mange ting, men vi har lært mye av hvordan ting henger sammen og må gjøres på forskjellige måter. At vi faktisk klarte å lage disse tingene, er god som gull, fordi det betyr at vi kan designe og bygge noe slikt med KI på en effektiv og organisert måte. Et eksempel er tospråkligheten. Den kunne vi droppet, men den hjelper folk som ikke kan norsk, blant annet ukrainere som bor i Norge og fortsatt sliter med språket. Resultatet føles som et produkt man kunne solgt videre. Jeg hadde selv brukt det på skolen, og noen som har sett appen, har spurt om å få prøve en tidlig versjon.
+
+Lærte vi mer eller mindre programmering? Vi hadde lært mer programmering uten KI, men mye av HTML og CSS er repetitivt arbeid, og der gjør KI jobben effektivt og sømløst. Det viktigste KI hjalp med, var å holde programmet i tråd med dokumentasjonen og planen hele tiden. Når et menneske står bak, er det fort å gå off-track eller glemme noe.
 
 ### 4.4 Samlet vurdering
 
