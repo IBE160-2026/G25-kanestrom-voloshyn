@@ -199,72 +199,37 @@ Den viktigste lærdommen er at **KI må kvalitetssikres av noe annet enn seg sel
 
 ### 5.1 Ansvar og eierskap
 
-Vi er ansvarlige for koden, selv om KI har skrevet det meste. Vi valgte å ta den i bruk, godkjente specene og merget den. Derfor la vi inn regler som gjør ansvaret praktisk:
-- ingen merge før tester og gjennomgang;
-- låste dokumenter som bare endres med uttrykkelig godkjenning fra en av oss;
-- en sjekk av nøkler og hemmeligheter, som aldri ligger i repoet.
-
-Når det gjelder opphavsrett, er det uklart hvem som eier KI-generert kode. I et studieprosjekt er det mindre viktig, men vi passet på å ikke legge lærebøker, lysbilder eller kursfiler i repoet, bare selvlaget testmateriale. Av samme grunn la vi ikke inn rapportmalen fra Canvas.
+Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss. Vi la heller ikke lærebøker, lysbilder eller annet kursmateriell i repoet, bare selvlaget testmateriale.
 
 ### 5.2 Transparens
 
-Vi mener KI-bruk bør være helt åpen, og i dette prosjektet er den dokumentert i repoet:
-- **Commits:** hver commit laget med KI har en «Co-Authored-By: Claude»-linje.
-- **Sesjonslogger:** de viser oppgave, plan og resultat for hver økt.
-- **Beslutningslogger:** de viser hvem som bestemte hva.
-- **Specene:** de viser hvert review-funn og hva som skjedde med det.
-
-Også denne rapporten ble skrevet som utkast av KI fra disse kildene, og så redigert av oss. Å ikke være åpen om KI-bruk ville gjort det umulig for sensor å vurdere hva vi faktisk har lært, og ville vært uærlig overfor medstudenter.
+Man bør være åpen om KI-bruk. Enten lyver du og bruker Claude, eller så er du ærlig og bruker Claude og er åpen om det. For kunden bør man si: vi har brukt Claude, men vi har kvalitetssikret og sørget for at det fungerer som det skal. I prosjektet er KI-bruken dokumentert i repoet: commits laget med KI er merket «Co-Authored-By: Claude», og loggene og specene viser hva som ble gjort og bestemt. Også denne rapporten bygger på våre egne svar, mens KI hjalp oss med å sette dem sammen og rette språket.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-Risikoen er at man blir en god *bestiller* av kode uten å bli en god *leser* av kode. Ferdigheter vi risikerer å ikke utvikle godt nok:
-- feilsøking fra bunnen av;
-- å skrive algoritmer selv;
-- å kjenne biblioteker i detalj.
-
-Ferdigheter vi utviklet bedre enn vi ellers ville:
-- kravspesifikasjon og arkitektur;
-- å lese og vurdere kode og testdekning;
-- å stille presise spørsmål.
-
-Balansen vi mener er riktig, er å la KI skrive, men selv kunne forklare hver beslutning, og å lese nøkkeldelene av koden.
+Risikoen er at man ikke får programmering like godt i fingrene. Samtidig må også erfarne programmerere søke på nettet etter hvordan ting skrives, og ingen husker alle metodene. Der kan KI hjelpe veldig. Så lenge studenter bruker KI til å lære, og ikke bare til å få svaret, er det bra. Får du bare svaret, lærer du ingenting. Du må kunne det du skriver og jobber med.
 
 ### 5.4 Arbeidsmarkedet
 
-Rene «skriv kode etter spesifikasjon»-oppgaver blir trolig færre. Disse rollene blir viktigere:
-- de som kan definere problemet (produkt og krav);
-- de som kan sette rammene (arkitektur og sikkerhet);
-- de som kan kvalitetssikre (testing og review).
-
-Det BMAD kaller agentroller, er i praksis de samme rollene som et utviklingsteam har, og det er nettopp der vi tror mennesker fortsatt trengs. For oss betyr det at vi bør bli gode på det KI er dårlig på: å vurdere, prioritere og si nei.
+KI er et veldig godt verktøy som kan effektivisere mye. Men noen bruker KI i jobbintervjuer og søker på jobber de egentlig ikke kan noe om, slik at svarene blir sømløse og perfekte. Det gjør at det nesten ikke går an å ha digitale intervjuer lenger. Når de så får jobben og ikke kan det de holder på med, er det en risiko, fordi KI bare kan gjøre så mye. Alle kan lage en nettside med KI, men kan du sørge for at sikkerheten er som den skal, eller at en bankterminal ikke blir hacket? En erfaren person som vet hva hen bruker KI til, og en uten erfaring vil få to helt forskjellige resultater med det samme verktøyet.
 
 ### 5.5 Datasikkerhet
 
-**Våre egne data til KI-verktøyet:**
-- Vi delte hele kodebasen med KI-verktøyet, men ingen hemmeligheter. Nøkler ligger bare i `.env`, som er utenfor Git.
-- Agenten hadde regler mot å sende personopplysninger til eksterne tjenester.
-- Vi ga den aldri passord eller betalingsinformasjon.
+Vi var forsiktige med å gi KI nøkler. API-nøkler og passord skal aldri ligge i GitHub-repoet, bare hos oss eller på serveren appen kjører på. Nøklene ligger i `.env`-filer som ikke er i Git, og vi ba KI om å ikke lese disse filene. Når en nøkkel måtte legges inn, kunne KI skrive den inn i fila med skallkommandoer uten å lese innholdet. Skulle vi flyttet nøkler til en server, ville vi brukt en sikker forbindelse som SSH/SCP.
 
-**Brukernes data i appen:**
-- Studentens materiale sendes til en ekstern KI-tjeneste (OpenRouter). Derfor viser appen et personvernvarsel før første opplasting og bruker bare leverandører som ikke lagrer dataene (AD-3).
-- Studenten kan slette prosjekter og hele kontoen sin, inkludert filer (FR-24, FR-28).
-
-**Sikkerhetshull som ble funnet og rettet underveis:**
+For brukernes data sender appen materialet til en ekstern KI-tjeneste, så den viser et personvernvarsel før første opplasting og bruker bare leverandører som ikke lagrer dataene. Studenten kan slette prosjekter og hele kontoen sin, med filer. Sikkerhetshullene vi fant og rettet underveis:
 
 | Hull | Hvordan det ble funnet | Rettet med |
 | --- | --- | --- |
 | Ingen sikkerhetsheadere eller CSP | Egen sikkerhetsgjennomgang 30.11 | Headere og CSP på alle svar, med test |
-| En Google-konto koblet for hånd med *annen* e-post kunne utløse overtakelse og «bekrefte» e-posten | Uavhengig arkitektur-reviewer | Vakten kjører i innloggingssjekken før overtakelsen |
-| «Send bekreftelseslenken på nytt» kunne brukes til å sende mange e-poster til en annen persons innboks | Egen gjennomgang av åpne punkter | Maks én per minutt og fem per døgn |
-| Ubegrenset antall e-poster for passordtilbakestilling til hvilken som helst adresse | Kodegjennomgang (Story 1.5) | Ventetid på 60 sekunder per adresse |
-| Å avbryte en passordtilbakestilling halvveis etterlot en full innlogging | Kodegjennomgang (Story 1.5) | Rettet i samme story, med en test for tilfellet |
+| En Google-konto koblet for hånd med *annen* e-post kunne utløse overtakelse | Uavhengig arkitektur-reviewer | Sjekken kjører før overtakelsen |
+| «Send bekreftelseslenken på nytt» kunne brukes til å spamme en annens innboks | Gjennomgang av åpne punkter | Maks én per minutt og fem per døgn |
+| Ubegrensede e-poster for tilbakestilling til hvilken som helst adresse | Kodegjennomgang (Story 1.5) | 60 sekunder mellom hver per adresse |
+| Avbrutt tilbakestilling etterlot en full innlogging | Kodegjennomgang (Story 1.5) | Rettet i samme story, med test |
 | Utlogging kunne la den lokale økten ligge igjen | Kodegjennomgang (Story 1.4) | Rettet i samme story |
-| Filer ble liggende i lagringen hvis slettingen feilet etter «Slett for godt» eller kontosletting | Kodegjennomgang (Story 7.2 og 7.4) | Timevis opprydding av mapper uten prosjekt |
+| Filer ble liggende etter mislykket sletting | Kodegjennomgang (Story 7.2 og 7.4) | Timevis opprydding |
 
-To ting står igjen: Python-avhengighetene er ikke skannet for kjente sårbarheter. Og den som sletter kontoen og registrerer seg på nytt med samme e-post, får nye daglige grenser. Det siste er lagt inn som et V2-punkt.
-
-Vi lærte at sikkerhet med KI handler like mye om hva man *gir* modellen, som om koden den skriver. Og at KI bare sikrer det man ber den om.
+Igjen står at Python-avhengighetene ikke er skannet, og at den som sletter kontoen og registrerer seg på nytt, får nye daglige grenser (lagt inn som V2-punkt).
 
 ---
 
