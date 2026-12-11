@@ -237,31 +237,17 @@ Igjen står at Python-avhengighetene ikke er skannet, og at den som sletter kont
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-KI-koden er stort sett ryddig, konsekvent og godt kommentert, ofte mer enn vi ville skrevet selv. Utfordringen er *mengden*. Det kom mye kode raskt, og det er mer å vedlikeholde enn et lite team ellers ville laget. Kommentarer og dokumentasjon kan også bli utdaterte. Reviewerne fant flere steder der en kommentar eller et dokument sa noe annet enn koden. Feilsøking er lettere når hver endring har en spec og en logg som forklarer *hvorfor*.
+Vi tror kode skrevet av KI sammen med et menneske er enklere å vedlikeholde enn kode skrevet av ett menneske alene. Overtar du kode fra én person, kan det være veldig vanskelig å forstå hvordan den er tenkt, og du må nesten lære den på nytt. KI skriver koden med tanke på at flere skal lese og forstå den, og den bygger på det mange andre har brukt i sin kode, så den kjenner beste praksis. Med BMAD er i tillegg alt som skal være på plass, skrevet ned med begrunnelse. Det er fort gjort for én person å glemme hvordan noe var, men her står det i dokumentasjonen.
+
+Ulempen er mengden: det kom mye kode raskt, og reviewerne fant flere steder der en kommentar eller et dokument sa noe annet enn koden. Derfor er det viktig at hver endring har en spec og en logg som forklarer *hvorfor*.
 
 ### 6.2 Standarder og beste praksis
 
-KI fulgte stort sett god praksis, men ikke alltid:
-- En ny hovedversjon av Supabase CLI kom midt i prosjektet med en endring som kunne gått ut over databasen. Versjonen måtte låses som en regel i arkitekturen, ellers ville den blitt oppgradert.
-- En databasecommit skjedde etter at svaret til brukeren var sendt.
-- Testene var for snevre, som beskrevet i 3.1.
-
-Arkitekturdokumentet ble vårt viktigste verktøy her. Når en regel stod skrevet, for eksempel «aldri et KI-kall i en åpen skrivetransaksjon», fulgte KI den. Når den ikke stod skrevet, valgte KI forskjellig fra gang til gang. Å validere forslagene mot skrevne regler og tester var avgjørende.
+Claude fulgte god praksis, og vi så lite som var utdatert. Det som hjalp mest, var at reglene stod skrevet i arkitekturdokumentet, for eksempel «aldri et KI-kall i en åpen databasetransaksjon». Når en regel stod skrevet, fulgte KI den. Når den ikke gjorde det, kunne KI velge forskjellig fra gang til gang, og da var testene og reviewerne det som fanget det.
 
 ### 6.3 Fremtidig utvikling
 
-Vi tror programvareutvikling går mot at mennesker skriver krav, regler og tester, og at agenter skriver mesteparten av koden og gjennomgår hverandre. Ferdighetene som blir viktigere, er:
-- presis skriving;
-- systemforståelse;
-- kvalitetssikring;
-- dømmekraft om omfang.
-
-Våre anbefalinger:
-- planlegg før du koder;
-- skriv beslutningene ned;
-- la uavhengige agenter se over arbeidet;
-- test mot ekte systemer;
-- les nøkkeldelene selv.
+Vi tror rammeverk som BMAD blir nøkkelen i programvareutvikling de neste fem årene. Det viktigste blir å kunne lese og forstå kode, ikke nødvendigvis å skrive den selv, slik at du kan forklare KI-en hva som bør endres og hvordan. Om fem år er det ikke programmeringsspråket som betyr mest, men hvilket språk du snakker, og hvor godt. KI-en er mest trent på engelsk. Prompter du på norsk, må den bruke flere tokens på å tolke og oversette. Derfor tror vi det viktigste «programmeringsspråket» faktisk er engelsk: jo mer presist du klarer å uttrykke deg, jo tydeligere blir det for KI-en, og jo mer nøyaktig blir resultatet.
 
 ---
 
