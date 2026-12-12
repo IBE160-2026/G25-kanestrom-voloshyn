@@ -20,3 +20,23 @@ Svare på om appen må være et installerbart program, finne kravene til refleks
 - Sjekk at README.md beskriver kjøring og API-nøkler (OpenRouter, Supabase, Google), som Bård krever.
 
 **Tillegg 2026-12-11:** Bård har bekreftet at fristen er 15. desember. Refleksjonsrapporten leveres som .md i WISEflow, og repoet tagges automatisk samme dag. Rapporten skal være skrevet med egne ord. Bård lager egne API-nøkler og følger README.
+
+## 2026-12-12 kl. 01:40 — crikan01
+
+### Oppgave
+Skrive refleksjonsrapporten om med egne ord, slik Bård krever. Claude intervjuet Cristoffer del for del, og svarene (ofte diktert) ble satt inn med hans formuleringer, bare med språket rettet.
+
+### Plan
+- Spørsmål per del (2.2, 3, 4, 5, 6, 7). Svarene settes inn som «vi/oss» for gruppen, «jeg» der det bare gjelder Cristoffer, og Ihor omtales i tredje person.
+- KI-tekst som ikke er hans egen, kortes ned for å holde rapporten innenfor 3000–5000 ord.
+
+### Resultat
+- Grenen `docs/refleksjonsrapport-egne-ord`, ikke merget: db998f2, 8f8a17a, 9763fc8, 3ef5166, d3f4f17, 12c7baa, ad8d1e7, a1695e7, 34eada8.
+- Skrevet om med Cristoffers ord: 2.2, 3.1–3.3, 4.1–4.3 (deler av 4.2), 5, 6, 7.1–7.3 og Cristoffers del av 7.4. Student-ID-en hans er lagt inn.
+- 2.4 og 4.4 er kortet ned. 2.1, 2.3 og 4.2 «Kvalitet og pålitelighet» og «Kreativitet» er godkjent av Cristoffer som de står.
+- Rapporten er på rundt 5 110 ord, med UTKAST-boksen og Ihors plassholder medregnet.
+
+### Åpne punkter
+- Be Ihor om student-ID/e-post og hans personlige refleksjon (7.4).
+- Før innlevering: fyll inn dato, fjern UTKAST-boksen, og kutt til ≤ 5000 ord etter at Ihors tekst er inne.
+- Merge `docs/refleksjonsrapport-egne-ord` til main og push før 15.12, og lever rapporten som .md i WISEflow.
