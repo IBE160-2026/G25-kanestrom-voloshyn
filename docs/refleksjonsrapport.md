@@ -7,7 +7,7 @@
 **Gruppenavn:** G25 kanestrom-voloshyn («Sherlock and Watson»)
 
 **Gruppemedlemmer:**
-- Cristoffer Mathias Kanestrøm – [Student-ID/e-post]
+- Cristoffer Mathias Kanestrøm – 250947
 - Ihor Voloshyn – [Student-ID/e-post]
 
 **Dato:** [DD.MM.ÅÅÅÅ]
@@ -235,7 +235,11 @@ Havner du på Høgskolen i Molde, vil jeg anbefale faget Programmering med KI. J
 **Cristoffer Mathias Kanestrøm:**
 Jeg har tidligere vært i tilfeldige grupper med folk som ikke engang er i Molde, der det tok lang tid å komme i gang, og der kontakten noen ganger forsvant helt fordi det ble for mye styr å få det på plass. Derfor betydde det mye at jeg kjente Ihor fra før og visste at han var en grei og oppegående person å samarbeide med.
 
-[Resten skrives av Cristoffer: egen læring og utvikling, hva som var mest overraskende, og hva du tar med deg videre.]
+Jeg synes faget har vært artig og interessant. Det har vært en del avlyste og flyttede timer. For meg har det gått greit, men jeg har hørt at mange andre har slitt med å sjonglere timene med jobb. Det har vært dager der jeg har reist en time til skolen og så funnet ut at det ikke var noen fysisk time, eller at timen var flyttet til dagen etter. Det er litt kjipt, men da tar jeg det ofte online, og det fungerer greit.
+
+Prosjektet og KI-delen har vært lærerik, og faget har vært verdt tiden. Vi har faktisk fullført et program som er så godt som ferdig. Som med alle programmer kan det alltid utvikles og bli bedre, men det kan leveres i den tilstanden det er i nå. Jeg har lært å koble på API-er, å holde sensitive ting utenfor Git og å sørge for at sikkerheten er på plass. Jeg har også lært forskjellige skills i Claude og mange små nøkkelkunnskaper som gjør livet enklere og gir et best mulig resultat. Generell bruk av KI og beste praksis er gull å ha med videre.
+
+Det har ikke vært så mye behov for at jeg skriver kode selv. Men å få ting på plass, ha oversikten, teste og godkjenne er også en del av apputvikling. Det har vært god som gull.
 
 **Ihor Voloshyn:**
 [Skrives av Ihor selv: egen læring og utvikling, hva som var mest overraskende, og hva du tar med deg videre.]
