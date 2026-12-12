@@ -71,43 +71,9 @@ Vi hadde begge et Claude-abonnement. Først tenkte vi å bruke bare ett, men det
 
 ### 2.4 Utviklingsfaser
 
-**Fase 1: Planlegging (september–5. november)**
+**Fase 1: Planlegging (september–5. november).** Vi gikk gjennom product brief, PRD, UX (DESIGN.md og EXPERIENCE.md med HTML-skisser), arkitektur (29 beslutninger, AD-1 til AD-29) og til slutt 7 epics og 32 stories. Bårds tilbakemelding på briefen ga oss tre ting å løse: en testmodus så sensor slipper vår nøkkel (FR-30), testbare suksesskriterier og avklart filhåndtering. Han advarte også mot for mange funksjoner, og etter tilbakemeldingen på PRD-en delte vi kravene i kjernekrav («Core») og utvidelser («Extension») med en fast rekkefølge for hva som skulle kuttes først. Hver fase var en samtale med en BMAD-agent: den spurte, foreslo og skrev, og vi rettet. Usikre forslag ble merket `[ASSUMPTION]` til vi godkjente eller skrev dem om, og hver beslutning ble logget i en `.memlog.md`.
 
-*Hva vi gjorde:*
-1. **Product brief:** Brainstorming og product brief.
-2. **Etter Bårds tilbakemelding:** han ga «godt utgangspunkt med justeringer» og pekte på tre ting. Det trengtes en testmodus så sensor slipper vår nøkkel, testbare suksesskriterier og avklart filhåndtering. Han advarte også mot at seks funksjoner var for mye.
-3. **PRD:** her ble svarene på dette:
-   - en egen testmodus (FR-30);
-   - kildehenvisning på alt KI-generert;
-   - faste grenser for filtyper og størrelse;
-   - innlogging.
-
-   Etter Bårds tilbakemelding på PRD-en innførte vi en rangering i kjernekrav («Core») og utvidelser («Extension»), med en rekkefølge for hva som skulle kuttes først.
-4. **UX:** to dokumenter, ett for utseende (DESIGN.md) og ett for oppførsel og tekster (EXPERIENCE.md), samt HTML-skisser.
-5. **Arkitektur:** en «spine» med 29 arkitekturbeslutninger (AD-1 til AD-29), for eksempel:
-   - alle KI-kall går gjennom én gateway;
-   - bare én tjeneste skriver feil;
-   - aldri et KI-kall inne i en åpen databasetransaksjon.
-6. **Stories:** til slutt 7 epics og 32 stories, og en sprintplan.
-
-*Hvordan vi brukte KI:* Hver fase var en samtale med en BMAD-agent. Agenten spurte, foreslo og skrev dokumentet, og vi rettet. Hver beslutning ble logget i en `.memlog.md` per dokument. Promptene og svarene ligger i sesjonsloggene. Et typisk mønster var at agenten foreslo et svar merket `[ASSUMPTION]`, og at vi enten godkjente det eller skrev det om. Et eksempel er spørsmålet om studentene trengte et personvernvarsel, siden materialet sendes til en ekstern KI-tjeneste. Det stod som et åpent spørsmål til vi bestemte at det skulle vises før første opplasting (FR-6). Vi brukte også KI til å sjekke dokumentene mot hverandre, med en egen konsistenssjekk mellom PRD, UX og arkitektur.
-
-**Fase 2: Utvikling (5.–30. november)**
-
-*Hva vi gjorde:* Stories ble bygget én og én, ofte to parallelt (én hver), med denne syklusen:
-1. **Spec:** agenten undersøkte koden og skrev en kort spec med akseptkriterier og en tabell over kanttilfeller. Åpne spørsmål ble lagt fram for oss.
-2. **Godkjenning:** vi godkjente specen (et «checkpoint»).
-3. **Bygging:** en implementeringsagent bygget etter specen, med tester.
-4. **Gjennomgang:** tre uavhengige reviewer-agenter gikk gjennom endringene. *Blind Hunter* leter etter feil uten å kjenne specen, *Edge Case Hunter* leter etter kanttilfeller, og *Verification Gap* ser etter oppførsel som ikke er testet.
-5. **Retting:** hovedagenten sorterte funnene. Ekte feil ble rettet, feil i selve specen sendte arbeidet tilbake til planleggingen, og resten ble avvist med begrunnelse.
-6. **Manuell sjekk og merge:** vi testet i nettleseren og merget.
-
-Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte rundt 750 funn. Omtrent 355 ble rettet, rundt 300 avvist med begrunnelse og 24 utsatt til `deferred-work.md`. Åtte ganger viste funnene at noe i kravene var uklart, og da måtte vi bestemme.
-
-*Hvordan vi brukte KI:*
-- **Nattkjøring:** Story 7.3 og 7.4 ble bygget i en nattkjøring uten tilsyn. Agenten fikk lov til å gå videre på egen hånd, men merket alle beslutninger og nye tekster «venter på Cristoffers godkjenning» til neste morgen.
-- **Spørsmål via mobilen:** når vi var borte, sendte agenten spørsmål via ntfy til mobilen, og vi svarte derfra.
-- **Siste dag:** KI hjalp oss også å rydde. Sesjonsloggene hadde rundt 25 åpne punkter, og agenten sorterte dem i beslutninger, dokumentoppdateringer, arkitekturendringer og kode, med en anbefaling for hver.
+**Fase 2: Utvikling (5.–30. november).** Hver story fulgte samme syklus: agenten skrev en kort spec med akseptkriterier, vi godkjente den, en implementeringsagent bygget med tester, og tre uavhengige reviewer-agenter gikk gjennom endringene (feil, kanttilfeller og utestet oppførsel). Ekte feil ble rettet, resten avvist med begrunnelse, og til slutt testet vi i nettleseren og merget. Til sammen ble det 38 specs og rundt 750 funn, der omtrent 355 ble rettet. Story 7.3 og 7.4 ble bygget i en nattkjøring der agenten merket alle beslutninger «venter på Cristoffers godkjenning», og når vi var borte, sendte agenten spørsmål til mobilen via ntfy.
 
 ---
 
@@ -184,14 +150,7 @@ Lærte vi mer eller mindre programmering? Vi hadde lært mer programmering uten 
 
 ### 4.4 Samlet vurdering
 
-KI var en tydelig netto positiv faktor for sluttresultatet, men bare fordi vi hadde en struktur som fanget feilene:
-- planlegging før koding;
-- en spec og godkjenning før hver story;
-- uavhengige reviewere;
-- tester mot ekte database;
-- logger og låste dokumenter.
-
-Den viktigste lærdommen er at **KI må kvalitetssikres av noe annet enn seg selv i samme samtale**. Når samme agent skrev og godkjente, slapp feil gjennom. Når uavhengige agenter og vi selv sjekket, ble kvaliteten god.
+KI var klart positivt for sluttresultatet, men bare fordi vi hadde en struktur som fanget feilene: planlegging før koding, godkjent spec før hver story, uavhengige reviewere, tester mot ekte database og logger. Når samme agent både skrev og godkjente, slapp feil gjennom.
 
 ---
 
@@ -255,37 +214,21 @@ Vi tror rammeverk som BMAD blir nøkkelen i programvareutvikling de neste fem å
 
 ### 7.1 Viktigste lærdommer
 
-1. **Planlegging lønner seg mer med KI, ikke mindre.** PRD, UX og arkitektur gjorde at agentene bygget det samme produktet uke etter uke, selv når vi jobbet parallelt.
-2. **KI må sjekkes av noe annet enn seg selv.** Uavhengige reviewere og tester mot ekte database fant hundrevis av feil som så riktige ut.
-3. **Sikkerhet må bestilles.** Ingen av storyene eller reviewene fanget de manglende sikkerhetsheaderne. Det gjorde først en egen sikkerhetsgjennomgang helt på slutten. Den burde vært et eget steg fra starten.
-4. **Skriv ned det du bestemmer.** Logger og beslutningslogger var hukommelsen som overlevde lange samtaler og gjorde samarbeidet mulig.
-5. **Omfang er den største risikoen.** Det er lett å legge til funksjoner med KI, men hver funksjon koster tester, godkjenninger og vedlikehold.
-6. **Testmodus fra dag én.** Bårds råd om en mock-modus for KI-kallene gjorde at både sensor og testene våre kan kjøre alt gratis og forutsigbart.
+1. **Kunnskap om KI går fort ut på dato.** Mye av det jeg trodde jeg visste om KI fra før, var nytt eller allerede utdatert. Informasjon som er tre måneder gammel kan være foreldet, så det gjelder å følge med på hva som er nytt og hvordan KI brukes på sitt fulle potensial.
+2. **Bruk KI der den tar smarte valg.** I stedet for å bruke KI til dumme valg der den gjør mange feil, bør du legge opp arbeidet slik at den kan ta de smarteste valgene og gjøre minst mulig feil. Rammeverk som BMAD hjelper med akkurat det.
+3. **Mer kontekst er ikke alltid bedre.** Før var det om å gjøre å gi KI-en mest mulig kontekst. Nå har det vist seg at jo mer kontekst de nyere modellene får, jo vanskeligere blir det for dem å huske alt, og jo dårligere presterer de.
+4. **Git og GitHub.** Jeg kjente til Git, men hadde aldri brukt Git eller GitHub i et prosjekt før. Det var veldig oversiktlig å hele tiden se hva som skjedde, hvem som hadde publisert, hvem som var medforfatter og hvem som hadde gjort hva. Med egne grener kunne vi jobbe på samme prosjekt uten å forstyrre eller ødelegge for hverandre.
+5. **Verktøyene rundt KI-en.** Jeg lærte å bruke utvidelsene i Visual Studio Code og Claude i terminalen, og mange småtriks som kanskje er selvfølgelige for noen, men ikke for andre. Et eksempel er å sette opp statuslinjen i Claude, slik at terminalen viser tokenforbruk og hvor full konteksten er. Da slipper du at arbeidet plutselig stopper fordi du har gått tom for tokens. Det lønner seg også å spare på tokens: går et stort prosjekt tom, prøver KI-en å korte ned og ta snarveier.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-- **Tekniske valg:** Vi ville fulgt Bårds råd og begrenset V1 mer: kjerneflyten først, utvidelsene etterpå. Vi ville også sjekket utviklingsmiljøet tidligere (porter og versjoner) og satt opp en kjøring fra en ren klone tidlig.
-- **Bruk av KI:** Vi ville bedt KI vurdere kostnaden ved hvert forslag før vi godtok det, og satt grenser for hvor detaljert en løsning får være i V1. Vi ville også lest nøkkeldelene av koden underveis, ikke bare reviewernes oppsummeringer.
-- **Samarbeid og organisering:** Vi ville fordelt alle epics tydelig fra starten for å unngå dobbeltarbeid, og hatt en fast rutine for godkjenninger i stedet for å la dem hope seg opp.
+- **Samarbeid:** Hvis jeg skulle hatt et prosjekt utenom skolen, ville jeg kanskje valgt folk jeg kjenner enda bedre og vet at jeg jobber godt sammen med. Men jeg kjenner Ihor ganske godt, så samarbeidet fungerte bra.
+- **Bruk av KI:** Nå som vi har gjort dette én gang, kan vi være enda mer effektive og raske i de ulike planleggingsfasene. Utenfor skolen ville jeg brukt KI på samme måte og med samme rammeverk når jeg lager nye apper, fordi det fungerte så bra.
+- **Tekniske valg:** Vi synes de fleste tekniske valgene var gode. Den største svakheten er at KI-en bare er så smart som studiematerialet du gir den. Den finner emner og svarer godt innenfor materialet, men så fort du vil snakke om noe som er litt utenfor, men fortsatt relevant, kan den ikke det, fordi den ikke henter ny informasjon fra nettet. Modellen vi brukte har kunnskap fram til 2023. Det er mer enn godt nok for det meste, men nyheter fra de siste dagene vet den ikke om med mindre du laster dem opp selv. Jeg har skrevet ned mange ideer til en versjon 2, blant annet en knapp som lar KI-en hente informasjon fra nettet med kildekritikk (PRD §7.2). Med tid til en V2 kunne appen blitt enda bedre.
 
 ### 7.3 Anbefalinger
 
-- **Råd om effektiv bruk av KI:**
-  - Bruk et rammeverk som BMAD, som tvinger fram planlegging.
-  - La agenten spørre deg i stedet for å gjette.
-  - Godkjenn en spec før koding.
-  - Be om bevis (tester, linjer) i stedet for å stole på «ferdig».
-- **Fallgruver å unngå:**
-  - omfang som vokser fordi det er lett;
-  - tester som er grønne fordi de tester for lite;
-  - å miste oversikten når to jobber parallelt med agenter;
-  - hemmeligheter i repoet.
-- **Beste praksis vi oppdaget:**
-  - sesjonslogg etter hver økt;
-  - låste dokumenter med eksplisitt godkjenning;
-  - uavhengige reviewer-agenter;
-  - mock-modus for alle KI-kall;
-  - `feature/`-grener som merges først etter test og gjennomgang.
+Havner du på Høgskolen i Molde, vil jeg anbefale faget Programmering med KI. Jeg vil også anbefale andre å bruke det samme rammeverket som oss, fordi vi fikk så god erfaring og arbeidsflyt med det. Kunnskapen vi fikk er verdifull å ta med videre. Ellers vil vi trekke fram det som fungerte for oss: skriv en sesjonslogg etter hver økt, la egne reviewer-agenter sjekke koden, ha en mock-modus for alle KI-kall, og hold `.env` og nøkler utenfor repoet.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
