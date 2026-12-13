@@ -58,3 +58,21 @@ Rette språket i Cristoffers egne endringer i rapporten, synke commiten hans til
 
 ### Åpne punkter
 - Ihors student-ID og 7.4 mangler fortsatt (se issues.md). Meldingen til ham er gitt til Cristoffer.
+
+## 2026-12-14 kl. 12:00 — crikan01
+
+### Oppgave
+Sjekke rapporten mot malen fra Canvas og rette det som manglet.
+
+### Plan
+- Sammenligne seksjon for seksjon med malen, og spørre etter Cristoffers ord der innhold mangler.
+
+### Resultat
+- Lagt inn: Ordantall-linja, en henvisning til promptene i `.logs/` (2.4), to språkrettinger (df08b79) og copyright i 5.1 (1073047, Cristoffer godkjente et eksempel med «copyright» i stedet for «åndsverk»).
+- Grenen `docs/refleksjonsrapport-mal` er merget til main (c021a11) og pushet.
+- Rapporten er på rundt 5 210 ord uten Ihors 7.4.
+
+### Åpne punkter
+- Svar fra malen som ikke er besvart: 5.2 (følger av å ikke være åpen), 5.4 (roller og karriere) og 6.1 (debugging av KI-kode).
+- Skjermbilder i vedlegget, eller fjern plassholderlinja.
+- Kutt til ≤ 5000 ord og fyll inn ordantall og dato.
