@@ -164,7 +164,9 @@ KI var klart positivt for sluttresultatet, men bare fordi vi hadde en struktur s
 
 ### 5.1 Ansvar og eierskap
 
-Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss. Vi la heller ikke lærebøker, lysbilder eller annet kursmateriell i repoet, bare selvlaget testmateriale.
+Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss.
+
+Når det gjelder copyright, mener vi at koden er vår. Det var vi som bestemte hva appen skulle gjøre, tok valgene underveis og godkjente hver endring. Claude var verktøyet, litt som en kalkulator eller en kompilator, og så vidt vi vet sier vilkårene til Anthropic at det brukeren får generert, tilhører brukeren. Samtidig er det et åpent spørsmål. KI-en har lært av enorme mengder kode som andre har skrevet, og vi kan ikke vite sikkert om en bit kode ligner for mye på noe som er lisensiert. I et kommersielt produkt ville vi derfor sjekket lisensene på avhengighetene og vært ekstra nøye med kode som ser «for ferdig» ut. For studiematerialet var regelen enkel: vi la aldri lærebøker, lysbilder eller annet kursmateriell i repoet, siden det er beskyttet av copyright, bare selvlaget testmateriale.
 
 ### 5.2 Transparens
 
