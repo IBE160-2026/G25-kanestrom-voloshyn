@@ -1,13 +1,12 @@
 # Refleksjonsrapport – Programmering med KI
 
-> **UTKAST.** Skrevet av Claude Code på grunnlag av gruppens sesjonslogger (`.logs/`), beslutningslogger (`.memlog.md`), Git-historikken, specene med kodegjennomgangene og Bårds tilbakemeldinger. Gruppen må lese gjennom, rette og skrive om det som ikke stemmer med egen opplevelse, og skrive de personlige refleksjonene i 7.4 selv. Fjern denne boksen før innlevering.
-
 ## 1. Gruppeinformasjon
 
 **Gruppenavn:** G25 kanestrom-voloshyn («Sherlock and Watson»)
 
 **Gruppemedlemmer:**
-- Cristoffer Mathias Kanestrøm – [Student-ID/e-post]
+
+- Cristoffer Mathias Kanestrøm – 250947
 - Ihor Voloshyn – [Student-ID/e-post]
 
 **Dato:** [DD.MM.ÅÅÅÅ]
@@ -21,6 +20,7 @@
 ### 2.1 Oversikt over prosjektet
 
 Vi har laget **AI Study Buddy**, en webapp der studenter laster opp sitt eget studiemateriale (PDF, lysbilder, Word, tekst og bilder av håndskrevne notater) og får det gjort om til noe de kan øve på:
+
 - quizer med umiddelbar tilbakemelding og kildehenvisning;
 - treningskort (flashcards);
 - sammendrag av en fil eller et emne;
@@ -31,6 +31,7 @@ Det som skiller appen fra konkurrenter som NotebookLM og Quizlet, er **Mistake R
 Hovedmålet var en sammenhengende arbeidsflyt: *last opp én gang, øv på mange måter, gå gjennom det du svarte feil på.* Alt knyttes til et prosjekt som studenten kan lukke og komme tilbake til.
 
 Den ferdige V1 dekker 30 funksjonelle krav (FR-1 til FR-30) fordelt på 7 epics og 32 user stories. Ved siden av kjernefunksjonene har den:
+
 - innlogging med e-post eller Google;
 - opplasting av bilder fra mobilen via en QR-kode;
 - arkivering og sletting av prosjekter;
@@ -41,22 +42,22 @@ Appen kjører lokalt i en Docker-container, i tråd med Bårds avklaring om at p
 
 ### 2.2 Arbeidsmetodikk
 
-**Oppgavefordeling.** Vi fordelte arbeidet etter faser og deretter etter epics:
-- **Planlegging:** Cristoffer laget product brief (16. september), PRD (6.–14. oktober) og UX-dokumentene (13.–14. oktober). Ihor laget arkitekturen («architecture spine», 27. oktober–2. november) og brøt kravene ned i epics og stories (5. november).
-- **Implementering:** Ihor tok grunnmuren i Epic 1 (app-skjelett, språkbytte, konto, innlogging) og senere Epic 4 og 5 (treningskort, sammendrag, chat og historikk). Cristoffer tok Epic 2 og 3 (prosjekter, opplasting, emner, quiz og Mistake Review) og Epic 6 og 7 (mobilopplasting, arkivering, sletting, innstillinger og tospråklighet).
-- **Omfang:** fra 5. november til 30. november ble det 192 commits fra Cristoffer og 83 fra Ihor.
+**Hvordan vi startet.** I begynnelsen var vi veldig usikre på hvordan BMAD-rammeverket fungerte og hvordan vi skulle jobbe med det. Vi hadde heller ikke vært så mye borti GitHub før, så det var ganske mye nytt. Derfor bestemte vi oss for å gjøre det sammen. Vi satt på en Discord-samtale, og prosjektet lå i en mappe på min (Cristoffers) PC, med Claude Code åpen i VS Code. Det var mest praktisk, fordi vi der kunne følge med på tokenforbruket og hadde enkel tilgang til Git gjennom utvidelsen i VS Code. Ihor brukte ofte ChatGPT til å formulere prompter på sin side, og ga dem til meg, og jeg limte dem inn i Claude. Ellers skrev vi direkte til Claude.
 
-**Samarbeidsverktøy.**
-- **Git og GitHub:** hver story ble bygget på en egen `feature/`-gren og merget til `main` først etter tester og gjennomgang.
-- **Teams:** brukt til avklaringer.
-- **Sesjonslogger:** begge førte logg per økt i `.logs/<bruker>/` med oppgave, plan, resultat og åpne punkter, og en felles liste over åpne punkter (`issues.md`). Loggene ble viktigere enn vi trodde. De var det vi leste først når vi skulle fortsette på hverandres arbeid, og de er grunnlaget for denne rapporten.
+Før vi startet med selve prosjektet, satte vi oss ned og fant ut hva vi skulle lage. Vi tegnet layouten omtrent slik vi ville ha den i Paint, og argumenterte for og imot forskjellige løsninger, til vi hadde samme visjon for hvordan appen skulle være. Først da begynte vi å svare på spørsmålene Claude stilte for de forskjellige dokumentene i BMAD.
 
-**Bruk av KI i prosessen.** Nesten alt arbeid gikk gjennom Claude Code med BMAD-rammeverket (v6). Hver BMAD-rolle ble kjørt som en egen «agent»-arbeidsflyt:
-- product brief (`bmad-product-brief`), PRD (`bmad-prd`), UX (`bmad-ux`) og arkitektur (`bmad-architecture`);
-- epics og stories (`bmad-create-epics-and-stories`);
-- implementering (`bmad-build`).
+**Hvordan vi fordelte arbeidet.** Vi begynte med product brief og gikk videre til PRD-en sammen. Men det var vanskelig å finne tid der vi begge kunne jobbe samtidig, så vi fant ofte én dag i uka der vi satt på Discord og fullførte én og én oppgave. Vi ble ikke helt ferdige med PRD-en på den måten, og fant ut at det gikk for tregt. Derfor delte vi arbeidsflyten mellom oss:
 
-Vår rolle var «kunden» og sparringspartneren. Vi svarte på spørsmålene agentene stilte, godkjente eller avviste forslag, testet i nettleseren og tok beslutningene.
+- **Planlegging:** Jeg fullførte PRD-en og tok UX og design, mens Ihor tok arkitekturen og brøt kravene ned i epics og stories.
+- **Implementering:** Vi fordelte epicene mellom oss og sa tydelig fra om hvem som tok hva. Ihor tok Epic 1 (app-skjelett, språk, konto og innlogging) og senere Epic 4 og 5 (treningskort, sammendrag, chat og historikk). Jeg gikk gjennom språket i Epic 1, og tok så Epic 2 og 3 (prosjekter, opplasting, emner, quiz og repetisjon av feil) og Epic 6 og 7 (mobilopplasting, arkivering, sletting, innstillinger og tospråklighet). Fra 5. til 30. november ble det 192 commits fra meg og 83 fra Ihor. At jeg har flere commits, betyr ikke at jeg gjorde mye mer arbeid enn Ihor. Jeg hadde heller en vane med å lage flere og mindre commits.
+
+Mens den ene jobbet med sin del, jobbet den andre på en egen Git-gren. Vi prøvde å ikke merge samtidig: den ene merget først, og den andre gjorde en `git pull` for å oppdatere sin gren med det som var lagt ut på `main`. Når noe var uklart, fant vi ut av det i boka Bård har gitt ut på Pytagoras Forlag, som var en fin steg-for-steg-guide. Claude var også flink til å forklare hva neste steg var, og stilte oss alltid spørsmål der vi ikke hadde vært tydelige nok eller ikke hadde svart.
+
+**Kommunikasjon.** Det meste gikk gjennom Discord, med en samtale omtrent én gang i uka på 2–4 timer. Vi var av og til i timene til Bård, men Ihor hadde ofte jobb, eller tidspunktet passet dårlig. Etter at vi delte arbeidet, så fokuserte vi ikke på hvor lang tid vi brukte, men sørget for at vi var ferdige med vår del til neste gang vi snakket sammen. Hadde én av oss en travel periode, sa vi i fra, og den andre tok mer og vice versa. Det jevnet seg ut, og vi synes arbeidsfordelingen ble balansert.
+
+Vi hadde begge et Claude-abonnement. Først tenkte vi å bruke bare ett, men det ville ikke ha gitt oss nok tokens til å jobbe effektivt, så jeg tok også et abonnement. Da kunne vi fordele forbruket: når den ene hadde brukt opp sine tokens, sendte vi beskjed og et skjermbilde, og den andre kunne fortsette på den samme epicen eller storyen.
+
+**Bruk av KI i prosessen.** Nesten alt arbeid gikk gjennom Claude Code med BMAD-rammeverket (v6), der hver rolle er en egen arbeidsflyt: product brief, PRD, UX, arkitektur, epics og stories, og implementering (`bmad-build`). Vår rolle var «kunden»: vi svarte på spørsmålene agentene stilte, godkjente eller avviste forslag, testet i nettleseren og tok beslutningene. Begge førte i tillegg en logg for hver arbeidsøkt i `.logs/`, som vi leste når vi skulle fortsette på hverandres arbeid.
 
 ### 2.3 Teknologi og verktøy
 
@@ -71,43 +72,9 @@ Vår rolle var «kunden» og sparringspartneren. Vi svarte på spørsmålene age
 
 ### 2.4 Utviklingsfaser
 
-**Fase 1: Planlegging (september–5. november)**
+**Fase 1: Planlegging (september–5. november).** Vi gikk gjennom product brief, PRD, UX (DESIGN.md og EXPERIENCE.md med HTML-skisser), arkitektur (29 beslutninger, AD-1 til AD-29) og til slutt 7 epics og 32 stories. Bårds tilbakemelding på briefen ga oss tre ting å løse: en testmodus så sensor slipper vår nøkkel (FR-30), testbare suksesskriterier og avklart filhåndtering. Han advarte også mot for mange funksjoner, og etter tilbakemeldingen på PRD-en delte vi kravene i kjernekrav («Core») og utvidelser («Extension») med en fast rekkefølge for hva som skulle kuttes først. Hver fase var en samtale med en BMAD-agent: den spurte, foreslo og skrev, og vi rettet. Usikre forslag ble merket `[ASSUMPTION]` til vi godkjente eller skrev dem om, og hver beslutning ble logget i en `.memlog.md`.
 
-*Hva vi gjorde:*
-1. **Product brief:** Brainstorming og product brief.
-2. **Etter Bårds tilbakemelding:** han ga «godt utgangspunkt med justeringer» og pekte på tre ting. Det trengtes en testmodus så sensor slipper vår nøkkel, testbare suksesskriterier og avklart filhåndtering. Han advarte også mot at seks funksjoner var for mye.
-3. **PRD:** her ble svarene på dette:
-   - en egen testmodus (FR-30);
-   - kildehenvisning på alt KI-generert;
-   - faste grenser for filtyper og størrelse;
-   - innlogging.
-
-   Etter Bårds tilbakemelding på PRD-en innførte vi en rangering i kjernekrav («Core») og utvidelser («Extension»), med en rekkefølge for hva som skulle kuttes først.
-4. **UX:** to dokumenter, ett for utseende (DESIGN.md) og ett for oppførsel og tekster (EXPERIENCE.md), samt HTML-skisser.
-5. **Arkitektur:** en «spine» med 29 arkitekturbeslutninger (AD-1 til AD-29), for eksempel:
-   - alle KI-kall går gjennom én gateway;
-   - bare én tjeneste skriver feil;
-   - aldri et KI-kall inne i en åpen databasetransaksjon.
-6. **Stories:** til slutt 7 epics og 32 stories, og en sprintplan.
-
-*Hvordan vi brukte KI:* Hver fase var en samtale med en BMAD-agent. Agenten spurte, foreslo og skrev dokumentet, og vi rettet. Hver beslutning ble logget i en `.memlog.md` per dokument. Promptene og svarene ligger i sesjonsloggene. Et typisk mønster var at agenten foreslo et svar merket `[ASSUMPTION]`, og at vi enten godkjente det eller skrev det om. Et eksempel er spørsmålet om studentene trengte et personvernvarsel, siden materialet sendes til en ekstern KI-tjeneste. Det stod som et åpent spørsmål til vi bestemte at det skulle vises før første opplasting (FR-6). Vi brukte også KI til å sjekke dokumentene mot hverandre, med en egen konsistenssjekk mellom PRD, UX og arkitektur.
-
-**Fase 2: Utvikling (5.–30. november)**
-
-*Hva vi gjorde:* Stories ble bygget én og én, ofte to parallelt (én hver), med denne syklusen:
-1. **Spec:** agenten undersøkte koden og skrev en kort spec med akseptkriterier og en tabell over kanttilfeller. Åpne spørsmål ble lagt fram for oss.
-2. **Godkjenning:** vi godkjente specen (et «checkpoint»).
-3. **Bygging:** en implementeringsagent bygget etter specen, med tester.
-4. **Gjennomgang:** tre uavhengige reviewer-agenter gikk gjennom endringene. *Blind Hunter* leter etter feil uten å kjenne specen, *Edge Case Hunter* leter etter kanttilfeller, og *Verification Gap* ser etter oppførsel som ikke er testet.
-5. **Retting:** hovedagenten sorterte funnene. Ekte feil ble rettet, feil i selve specen sendte arbeidet tilbake til planleggingen, og resten ble avvist med begrunnelse.
-6. **Manuell sjekk og merge:** vi testet i nettleseren og merget.
-
-Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte rundt 750 funn. Omtrent 355 ble rettet, rundt 300 avvist med begrunnelse og 24 utsatt til `deferred-work.md`. Åtte ganger viste funnene at noe i kravene var uklart, og da måtte vi bestemme.
-
-*Hvordan vi brukte KI:*
-- **Nattkjøring:** Story 7.3 og 7.4 ble bygget i en nattkjøring uten tilsyn. Agenten fikk lov til å gå videre på egen hånd, men merket alle beslutninger og nye tekster «pending Cristoffer's approval» til neste morgen.
-- **Spørsmål via mobilen:** når vi var borte, sendte agenten spørsmål via ntfy til mobilen, og vi svarte derfra.
-- **Siste dag:** KI hjalp oss også å rydde. Sesjonsloggene hadde rundt 25 åpne punkter, og agenten sorterte dem i beslutninger, dokumentoppdateringer, arkitekturendringer og kode, med en anbefaling for hver.
+**Fase 2: Utvikling (5.–30. november).** Hver story fulgte samme syklus: agenten skrev en kort spec med akseptkriterier, vi godkjente den, en implementeringsagent bygget med tester, og tre uavhengige reviewer-agenter gikk gjennom endringene (feil, kanttilfeller og utestet oppførsel). Ekte feil ble rettet, resten avvist med begrunnelse, og til slutt testet vi i nettleseren og merget. Til sammen ble det 38 specs og rundt 750 funn, der omtrent 355 ble rettet. Story 7.3 og 7.4 ble bygget i en nattkjøring der agenten merket alle beslutninger «venter på Cristoffers godkjenning», og når vi var borte, sendte agenten spørsmål til mobilen via ntfy eller via `/remote-control`-kommandoen i Claude Code.
 
 ---
 
@@ -115,39 +82,38 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 
 ### 3.1 Tekniske utfordringer
 
-**Utfordring 1: Google-innlogging og kontoer som noen andre har registrert**
-- *Problem:* Noen kan registrere en konto med en annen persons e-postadresse uten å bekrefte den. Når den virkelige eieren senere logger inn med Google, deler de to kontoen, og den første kjenner fortsatt passordet.
-- *Løsning:* En «overtakelse» (AD-19). Hvis en ubekreftet konto får en Google-identitet, settes et tilfeldig passord, alle økter avsluttes, og studenten får et varsel. Underveis fant vi ut at Supabase ikke har et admin-kall for å fjerne en Google-kobling. Koden måtte derfor bruke studentens eget token, og arkitekturen ble endret.
-- *KI sin rolle:* KI foreslo løsningen og fant selv flere hull i kodegjennomgangene, blant annet at en kobling for hånd med en *annen* e-post kunne utløse overtakelsen. Samtidig var det KI som foreslo denne detaljrike løsningen i utgangspunktet. Bård spurte i tilbakemeldingen på PRD-en om vi hadde vurdert hva den koster å bygge og teste. Svaret er ærlig talt: ikke godt nok på forhånd (se 4.2).
+**Utfordring 1: Repetisjon av feil når en fil blir fjernet**
 
-**Utfordring 2: Utviklingsmiljøet på Windows**
-- *Problem:* Supabase lokalt stoppet flere ganger uten tydelig feil. Windows hadde reservert et portområde (54288–54387) som Supabase-databasen bruker (54322). I tillegg endret Supabase CLI 3.0 (2. november) `db push` slik at den traff den lokale databasen, og Vitest feilet fra Git Bash på grunn av en liten «c:» i stien.
-- *Løsning:* Å starte Windows-tjenesten `winnat` på nytt som administrator, låse Supabase CLI til versjon 2.122.0 (skrevet inn i arkitekturen) og kjøre frontend-tester fra PowerShell.
-- *KI sin rolle:* KI fant årsaken raskt ved å lese portreservasjonene og feilmeldingene, men kunne ikke rette det selv, fordi det krevde administratorrettigheter. At versjonen måtte låses og skrives inn i arkitekturen, ble en regel fordi en ny hovedversjon kom midt i prosjektet.
+- *Problem:* Hvis du svarer feil i en quiz, havner spørsmålet automatisk i repetisjon av feil. Men studenten har full mulighet til å slette hva som helst i prosjektet sitt og fylle på med nye dokumenter. Hva skal skje med feilene når filen spørsmålet kom fra, blir fjernet? Skal de fjernes, eller fortsette å ligge der? Det hadde vi ikke tenkt på da vi planla.
+- *Løsning:* Vi måtte finne løsninger underveis. Feilene blir liggende som standard og øves med det lagrede spørsmålet og forklaringen, men studenten kan velge å ta dem ut av repetisjonen når filen fjernes (FR-20). Historikken beholdes uansett. For å få det til måtte vi oppdatere PRD-en og designet. Det ble litt frem og tilbake, men vi fikk det til.
+- *KI sin rolle:* Claude bygget løsningen når vi hadde bestemt oss, men det var vi som måtte se problemet og velge hva appen skulle gjøre.
 
-**Utfordring 3: Ustabile tester og «grønne» tester som ikke testet nok**
-- *Problem:* Noen frontend-tester fikk tidsavbrudd når hele suiten kjørte parallelt, men ikke alene. Et annet og mer alvorlig problem var at reviewerne flere ganger viste at testene ikke fanget det de skulle. I Story 7.5 ville for eksempel testen for hardkodet tekst ikke oppdage tekst ved siden av en variabel (`<p>Hei {navn}</p>`).
-- *Løsning:* Testene ble strammet inn og fikk egne «selvtester» som viser at de faktisk fanger feilen. Tidsavbruddene er kjent og står som åpent punkt.
-- *KI sin rolle:* Både problem og løsning. KI skrev testene som var for snevre, og KI-reviewerne fant det.
+**Utfordring 2: E-postkonto og Google-konto for samme person**
 
-**Utfordring 4: Sikkerhetshull som ingen hadde spurt etter**
-- *Problem:* Helt til slutt gjorde vi en egen sikkerhetsgjennomgang. Vi brukte sjekklistene i biblioteket *Anthropic Cybersecurity Skills* (OWASP API Top 10, sikkerhetsheadere, prompt injection og hemmelighetsskanning) mot koden og den lokale appen. Den fant at appen manglet alle vanlige sikkerhetsheadere: ingen Content-Security-Policy, ingen beskyttelse mot at siden rammes inn av en annen side (clickjacking), ingen `nosniff` og ingen `Referrer-Policy`. Ingen av de 32 storyene eller de rundt 750 review-funnene hadde fanget dette.
-- *Løsning:* Alle svar fra serveren får nå disse headerne. CSP-en tillater bare det appen faktisk bruker. Vi la til en test og sjekket i nettleseren at innlogging, registrering og prosjektsidene virker uten feil. Resten av gjennomgangen var ren: tilgang til andres data er blokkert og testet, ingen nøkler i Git-historikken, 0 sårbarheter i `npm audit`, og ingen steder der KI-svar kan kjøre som kode. Rapporten ligger i `docs/sikkerhetsgjennomgang.md`.
-- *KI sin rolle:* KI bygget det vi ba om, og reviewerne sjekket det vi hadde beskrevet. Det ingen hadde beskrevet, ble heller ikke sjekket. Sikkerhet må være et eget krav, ikke noe man forventer at KI tar med av seg selv.
+- *Problem:* Hvis noen først lager en vanlig konto med e-post og passord, og senere vil logge inn med Google-kontoen sin: skal Google-innloggingen ta over den gamle kontoen, eller skal det bli to separate kontoer? Og hvis noen har registrert en annen persons e-postadresse uten å bekrefte den?
+- *Løsning:* En konto per e-postadresse. Er e-posten bekreftet, kobles Google til den samme kontoen. Er den ikke bekreftet, tar Google-innloggingen over kontoen: det gamle passordet slutter å virke og alle økter avsluttes (FR-19, AD-19).
+- *KI sin rolle:* Det tok litt tid før Claude forsto løsningen vi ville fram til. Reviewerne fant senere flere hull, blant annet at en Google-kobling med en *annen* e-post kunne utløse overtakelsen. Bård spurte i tilbakemeldingen på PRD-en om vi hadde vurdert hva denne detaljerte løsningen kostet å bygge og teste. Ærlig talt: ikke godt nok på forhånd (se 4.2).
+
+**Utfordring 3: Sikkerhetshull (Ekstra)**
+
+- *Problem:* Helt til slutt gjorde vi en egen sikkerhetsgjennomgang med sjekklistene i biblioteket *Anthropic Cybersecurity Skills* (OWASP API Top 10, sikkerhetsheadere, prompt injection og hemmelighetsskanning). Den fant at appen manglet alle vanlige sikkerhetsheadere, blant annet Content-Security-Policy og beskyttelse mot clickjacking. Ingen av de 32 storyene eller de rundt 750 review-funnene hadde fanget dette.
+- *Løsning:* Alle svar fra serveren får nå disse headerne, med en test, og vi sjekket i nettleseren at appen virker som før. Resten av gjennomgangen var ren. Rapporten ligger i `docs/sikkerhetsgjennomgang.md`.
+- *KI sin rolle:* KI bygget det vi ba om, og reviewerne sjekket det vi hadde beskrevet. Det ingen hadde beskrevet, ble heller ikke sjekket.
 
 ### 3.2 Samarbeidsutfordringer
 
-- **Dobbeltarbeid:** I november bygget vi begge Story 1.5 (passordtilbakestilling) og 1.6 (Google-innlogging) samtidig, fordi vi ikke hadde avtalt hvem som tok hva etter Epic 1. Vi ble enige om å beholde Cristoffers versjon og merge Ihors historikk uten koden hans. Etterpå avtalte vi tydelig fordeling: Cristoffer tok Epic 6–7, Ihor Epic 4–5.
-- **Godkjenninger som hopet seg opp:** De endelige dokumentene (PRD, UX, arkitektur) var låst. Hver avvikende beslutning krevde godkjenning fra en av oss, og noen tekster krevde begge. Det ble mange åpne godkjenningspunkter. Vi løste det til slutt ved å samle dem, og ved at Cristoffer, som har norsk som morsmål, alene godkjenner norsk tekst.
+- **Å være to:** Vi hadde gått i klasse sammen før, så vi visste at samarbeidet ville fungere. At vi var to i stedet for fire, gjorde det enklere å fordele oppgavene uten at det ble for lite å gjøre per person. Informasjonsflyten, og det å få alle til å møte opp samtidig, ble også enklere jo færre vi var.
+- **Språkkontroll:** Ihor er fra Ukraina og snakker veldig godt norsk, men jeg gikk gjennom de norske tekstene i Epic 1 ekstra for å justere dem og sørge for at det ikke ble følgefeil senere.
+- **Dobbeltarbeid og merge-kaos:** Én gang brukte Ihor lang tid på en liten del av en story. Jeg var ferdig med mitt, purret og bestemte til slutt å gjøre den ferdig selv, fordi det ville gå fort. Det viste seg at Ihor akkurat var ferdig og skulle merge samtidig. Vi hadde begge bygget passordtilbakestilling og Google-innlogging (Story 1.5 og 1.6), og det ble merge-konflikter vi måtte rydde opp i. Det var min feil, fordi jeg tok over noe som egentlig var Ihors uten å avtale det. Etterpå var vi tydeligere på hvem som tok hva.
+- **Godkjenninger som hopet seg opp:** De endelige dokumentene (PRD, UX, arkitektur) var låst. Hver avvikende beslutning krevde godkjenning fra en av oss, og noen tekster krevde begge. Det ble mange åpne godkjenningspunkter. Vi løste det til slutt ved å samle dem, og ved at jeg, som har norsk som morsmål, alene godkjenner norsk tekst.
 - **Å holde oss oppdatert:** Når begge jobbet raskt med agenter, kom det mange commits på kort tid. Regelen om å kjøre `git pull` først, og å lese den andres sesjonslogg, var det som gjorde det håndterbart.
 
 ### 3.3 KI-spesifikke utfordringer
 
-- **Feil som så riktige ut:** KI skrev ofte kode som gikk gjennom testene, men hadde en logisk feil som bare reviewerne fant. Ett eksempel: et prosjekt slettet for godt midt i et chat-svar ville gitt meldingen «gjenopprett prosjektet», selv om det ikke lenger kunne gjenopprettes.
-- **Små, rare feil i verktøybruken:** Agenten fikk et usynlig kontrolltegn (backspace) inn i et regulært uttrykk via et skript, og en annen gang byttet et skript om på linjer i en test. Begge ble oppdaget fordi agenten sjekket resultatet, men det viser at KI-ens egne redigeringsverktøy også kan feile.
-- **Kontekst og hukommelse:** Lange økter førte til at samtalen ble oppsummert, og detaljer kunne forsvinne. Sesjonsloggene, beslutningsloggene og AGENTS.md (prosjektets regler for agenter) var vår «hukommelse» utenfor samtalen.
-- **Sikkerhetssperrer:** Claude Codes automatiske sperre stoppet flere ganger handlinger vi ikke hadde godkjent uttrykkelig, for eksempel endringer i et låst dokument. Det var irriterende i øyeblikket, men riktig hver gang.
-- **Kostnad og grenser:** Parallelle reviewere og nattkjøringer bruker mye tokens, og én kjøring ble avbrutt av en «rate limit» og fortsatte neste dag.
+- **Lite som irriterte, mye som måtte sjekkes:** Med rammeverket gikk det ganske smooth, og vi husker ikke at Claude gjorde noe som irriterte oss direkte. Så lenge vi forklarte godt og spesifikt hva vi ville ha, fikk den det til akkurat, eller nesten akkurat, slik vi ville. Likevel fant reviewer-agentene mange feil som så riktige ut og gikk gjennom testene. For eksempel ville et prosjekt som ble slettet for godt midt i et chat-svar, gitt meldingen «gjenopprett prosjektet», selv om det ikke lenger kunne gjenopprettes.
+- **Kontekst og hukommelse:** Lange økter førte til at samtalen ble oppsummert, og detaljer kunne forsvinne. Loggene og AGENTS.md (prosjektets regler for agentene) var hukommelsen vår utenfor samtalen.
+- **Miljøet rundt:** Windows reserverte portene Supabase trenger, og en ny hovedversjon av Supabase CLI kom midt i prosjektet. Claude fant årsakene raskt, men vi måtte rette dem selv med administratorrettigheter og låse versjonen.
+- **Tokengrensen:** Tokengrensen i Claude Code var et reelt problem. Derfor lot vi oftere Claude kjøre om natten, siden tokenforbruket var nullstilt igjen om morgenen, og vi kunne jobbe mye mer effektivt.
 
 ---
 
@@ -155,15 +121,14 @@ Til sammen ble det skrevet 38 specs med gjennomgangslogg, og reviewerne leverte 
 
 ### 4.1 Fordeler med KI-assistanse
 
-**Effektivitet og produktivitet:** Uten KI hadde vi ikke kommet i nærheten av dette omfanget på ett semester:
-- 30 krav og 32 stories, som ble til omtrent 29 000 linjer applikasjonskode og 47 000 linjer tester;
-- strømmende chat-svar, bakgrunnsjobber med avbryt og fremdrift, og sikker kontosletting.
+**Effektivitet og produktivitet:** Jeg (Cristoffer) har holdt på med webutvikling en god stund, så JavaScript, HTML og CSS hadde vi fått til uten KI. Men strukturen og oversikten vi har nå, hadde jeg ikke fått til like bra på noen måte. Claude følger beste praksis som jeg ikke har så godt inne ennå. Omfanget ble 30 krav og 32 stories, med omtrent 29 000 linjer applikasjonskode og 47 000 linjer tester, og implementeringen tok under fire uker.
 
-Implementeringen tok under fire uker. Ting som vanligvis tar lang tid, gikk på minutter, for eksempel en databasemigrering med tilhørende tester, et komplett oversettelsesoppsett, eller å finne hvorfor en Supabase-port var blokkert.
+**Struktur og oversikt:** Vi har begge brukt KI til programmering før, men aldri med et rammeverk som BMAD. Vår erfaring var at når et prosjekt blir større, blir det fort vanskelig for Claude å huske alt, og den begynner å gjøre tilfeldige feil, slik det også ville vært for én person som skal huske og gjøre alt. Med BMAD var det en stor lettelse: dokumentasjonen var oversiktlig, hvert dokument ble godkjent eller ikke godkjent før vi gikk videre, og vi følte at vi hadde kontroll hele tiden. Det tok tid å lære, men nå sitter det.
 
 **Læring og forståelse:** Vi lærte mye om *hvordan programvare planlegges*, fordi BMAD tvang oss gjennom alle rollene: analytiker, produktsjef, UX-designer, arkitekt, utvikler og kvalitetssikrer. Vi forstår nå hvorfor en PRD skiller mellom *hva* og *hvordan*, hvorfor arkitekturbeslutninger trenger en «hva hindrer dette»-begrunnelse, og hvordan transaksjoner og bakgrunnsjobber henger sammen. Vi lærte også mye av å lese reviewernes funn.
 
 **Kvalitet på koden:** Den største kvalitetsgevinsten kom fra de uavhengige reviewer-agentene. Rundt 355 rettede funn er feil som ellers kunne ha nådd sensor:
+
 - en commit som skjedde *etter* at svaret var sendt, slik at en feilet lagring likevel ga «OK»;
 - en utlogging som ikke slettet den lokale økten;
 - en passordtilbakestilling som etterlot en full innlogging hvis studenten avbrøt halvveis.
@@ -171,34 +136,27 @@ Implementeringen tok under fire uker. Ting som vanligvis tar lang tid, gikk på 
 ### 4.2 Begrensninger og ulemper
 
 **Kvalitet og pålitelighet:**
+
 - **Første forslag var ofte feil:** KI skrev sjelden helt riktig kode første gang. Gjennomsnittlig ga hver story rundt 20 funn i gjennomgangen, og noen av dem var alvorlige.
 - **Selvsikre påstander:** KI kunne si at noe var «testet» eller «matcher designet» uten at det stemte helt. Vi lærte å be om bevis: testutskrift, en konkret linje eller et skjermbilde.
 
-**Omfanget vokste:**
-- Bård anbefalte å begrense V1 til PDF og tekst, uten innlogging, med lokal lagring. Vi gjorde det motsatte. KI gjorde det så lett å legge til «bare én ting til» (Google-innlogging, mobilopplasting, temaer, aksentfarger, et slipp-overlegg) at omfanget nesten doblet seg.
-- Mye av det er godt laget, men det tok tid fra kjerneflyten og ga mange flere tester og godkjenninger.
-- Bårds spørsmål om hvilke KI-forslag vi godtok uten å spørre hva de kostet å bygge og teste, treffer godt. Overtakelsen av Google-kontoer (FR-19) er det tydeligste eksemplet.
+**Omfanget vokste:** Bård anbefalte å begrense V1 til PDF og tekst, uten innlogging. Vi gjorde det motsatte og la til Google-innlogging, opplasting fra mobil, tospråklighet, temaer og mer. Det ga flere tester og godkjenninger, og Bårds spørsmål om hvilke KI-forslag vi godtok uten å spørre hva de kostet å bygge og teste, treffer godt. Overtakelsen av Google-kontoer (FR-19) er det tydeligste eksemplet. Likevel mener vi det var verdt det (se 4.3).
 
-**Avhengighet og forståelse:** Vi kan forklare arkitekturen og hovedflytene, men det er deler av koden vi aldri har lest linje for linje, for eksempel detaljene i strømming av chat-svar og jobbkjøreren. Hvis noe i dypet feiler, må vi trolig spørre KI igjen. Det er en reell avhengighet.
+**Avhengighet og forståelse:** Jeg forstår ganske mye av koden og hvordan den settes i drift, fordi jeg drifter egne servere og nettsider og jobber mye med nettverk og samt med Docker tidligere. Jeg kunne rettet en del av appen uten Claude, men det hadde vært ineffektivt og tidkrevende å lete etter og feilsøke feil på egen hånd. Det er også deler av koden vi aldri har lest linje for linje, som strømmingen av chat-svar og jobbkjøreren.
 
 **Kreativitet og problemløsning:** På det tekniske tok KI ofte valget før vi rakk å tenke selv. Et forslag med tre alternativer og en anbefaling er lett å bare godta. På produktsiden var det motsatt: hva appen skulle gjøre, hva som var viktigst, og hvordan tekstene skulle låte, var våre valg.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-Uten KI hadde vi realistisk laget kjerneflyten Bård anbefalte, kanskje med quiz og feilgjennomgang, uten innlogging, uten tospråklighet og med langt færre tester. Vi hadde trolig *forstått* hver linje bedre, og vi hadde lært mer om selve programmeringen. Til gjengjeld ville resultatet vært mindre, mindre robust og dårligere testet. Planleggingsdokumentene (PRD, UX, arkitektur) hadde vi neppe skrevet i det hele tatt.
+Uten KI kunne vi laget appen, fordi vi har erfaring med programmering og webutvikling, men det hadde tatt mye mer tid. Det hadde vært et mye mer komplisert prosjekt å få alt til å henge sammen: koden, dokumentasjonen og ikke minst samarbeidet.
 
-Med KI ble resultatet bedre som produkt. Læringen flyttet seg fra «hvordan skriver jeg dette» til «hvordan beskriver, kontrollerer og styrer jeg det».
+Vi kunne klart oss med bare PDF og unngått mange ting, men vi har lært mye av hvordan ting henger sammen og må gjøres på forskjellige måter. At vi faktisk klarte å lage disse tingene, er god som gull, fordi det betyr at vi kan designe og bygge noe slikt med KI på en effektiv og organisert måte. Et eksempel er tospråkligheten. Den kunne vi droppet, men den hjelper folk som ikke kan norsk, blant annet ukrainere som bor i Norge og fortsatt sliter med språket. Resultatet føles som et produkt man kunne solgt videre. Jeg hadde selv brukt det på skolen, og noen som har sett appen, har spurt om å få prøve en tidlig versjon.
+
+Lærte vi mer eller mindre programmering? Vi hadde lært mer programmering uten KI, men mye av HTML og CSS er repetitivt arbeid, og der gjør KI jobben effektivt og sømløst. Det viktigste KI hjalp med, var å holde programmet i tråd med dokumentasjonen og planen hele tiden. Når et menneske står bak, er det fort å gå off-track eller glemme noe.
 
 ### 4.4 Samlet vurdering
 
-KI var en tydelig netto positiv faktor for sluttresultatet, men bare fordi vi hadde en struktur som fanget feilene:
-- planlegging før koding;
-- en spec og godkjenning før hver story;
-- uavhengige reviewere;
-- tester mot ekte database;
-- logger og låste dokumenter.
-
-Den viktigste lærdommen er at **KI må kvalitetssikres av noe annet enn seg selv i samme samtale**. Når samme agent skrev og godkjente, slapp feil gjennom. Når uavhengige agenter og vi selv sjekket, ble kvaliteten god.
+KI var klart positivt for sluttresultatet, men bare fordi vi hadde en struktur som fanget feilene: planlegging før koding, godkjent spec før hver story, uavhengige reviewere, tester mot ekte database og logger. Når samme agent både skrev og godkjente, slapp KI-en av og til feil gjennom.
 
 ---
 
@@ -206,72 +164,37 @@ Den viktigste lærdommen er at **KI må kvalitetssikres av noe annet enn seg sel
 
 ### 5.1 Ansvar og eierskap
 
-Vi er ansvarlige for koden, selv om KI har skrevet det meste. Vi valgte å ta den i bruk, godkjente specene og merget den. Derfor la vi inn regler som gjør ansvaret praktisk:
-- ingen merge før tester og gjennomgang;
-- låste dokumenter som bare endres med uttrykkelig godkjenning fra en av oss;
-- en sjekk av nøkler og hemmeligheter, som aldri ligger i repoet.
-
-Når det gjelder opphavsrett, er det uklart hvem som eier KI-generert kode. I et studieprosjekt er det mindre viktig, men vi passet på å ikke legge lærebøker, lysbilder eller kursfiler i repoet, bare selvlaget testmateriale. Av samme grunn la vi ikke inn rapportmalen fra Canvas.
+Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss. Vi la heller ikke lærebøker, lysbilder eller annet kursmateriell i repoet, bare selvlaget testmateriale.
 
 ### 5.2 Transparens
 
-Vi mener KI-bruk bør være helt åpen, og i dette prosjektet er den dokumentert i repoet:
-- **Commits:** hver commit laget med KI har en «Co-Authored-By: Claude»-linje.
-- **Sesjonslogger:** de viser oppgave, plan og resultat for hver økt.
-- **Beslutningslogger:** de viser hvem som bestemte hva.
-- **Specene:** de viser hvert review-funn og hva som skjedde med det.
-
-Også denne rapporten ble skrevet som utkast av KI fra disse kildene, og så redigert av oss. Å ikke være åpen om KI-bruk ville gjort det umulig for sensor å vurdere hva vi faktisk har lært, og ville vært uærlig overfor medstudenter.
+Man bør være åpen om KI-bruk. Enten man bruker KI eller ikke, bør man være ærlig om det. Jeg vil si at det har noe å si for kunden om man har brukt Claude. Å kvalitetssikre og sørge for at alt fungerer som det skal, er uansett en viktig praksis. I prosjektet er KI-bruken dokumentert i repoet: commits laget med KI er merket «Co-Authored-By: Claude», og loggene og specene viser hva som ble gjort og bestemt.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-Risikoen er at man blir en god *bestiller* av kode uten å bli en god *leser* av kode. Ferdigheter vi risikerer å ikke utvikle godt nok:
-- feilsøking fra bunnen av;
-- å skrive algoritmer selv;
-- å kjenne biblioteker i detalj.
-
-Ferdigheter vi utviklet bedre enn vi ellers ville:
-- kravspesifikasjon og arkitektur;
-- å lese og vurdere kode og testdekning;
-- å stille presise spørsmål.
-
-Balansen vi mener er riktig, er å la KI skrive, men selv kunne forklare hver beslutning, og å lese nøkkeldelene av koden.
+Risikoen er at man ikke får programmering like godt i fingrene. Samtidig må også erfarne programmerere søke på nettet etter hvordan ting skrives, og ingen husker alle metodene. Der kan KI hjelpe veldig. Så lenge studenter bruker KI til å lære, og ikke bare til å få svaret, er det bra. Ser studenten bare etter svaret og ikke på alt rundt, lærer man ingenting.
 
 ### 5.4 Arbeidsmarkedet
 
-Rene «skriv kode etter spesifikasjon»-oppgaver blir trolig færre. Disse rollene blir viktigere:
-- de som kan definere problemet (produkt og krav);
-- de som kan sette rammene (arkitektur og sikkerhet);
-- de som kan kvalitetssikre (testing og review).
-
-Det BMAD kaller agentroller, er i praksis de samme rollene som et utviklingsteam har, og det er nettopp der vi tror mennesker fortsatt trengs. For oss betyr det at vi bør bli gode på det KI er dårlig på: å vurdere, prioritere og si nei.
+KI er et veldig godt verktøy som kan effektivisere mye. Men noen bruker KI i jobbintervjuer og søker på jobber de egentlig ikke kan noe om, slik at svarene blir sømløse og perfekte. Det gjør at det nesten ikke går an å ha digitale intervjuer lenger. Når de så får jobben og ikke kan det de holder på med, er det en risiko, fordi KI bare kan gjøre så mye. Alle kan lage en nettside med KI, men kan du sørge for at sikkerheten er som den skal, eller at en bankterminal ikke blir hacket? En erfaren person som vet hva hen bruker KI til, og en uten erfaring vil få to helt forskjellige resultater med det samme verktøyet.
 
 ### 5.5 Datasikkerhet
 
-**Våre egne data til KI-verktøyet:**
-- Vi delte hele kodebasen med KI-verktøyet, men ingen hemmeligheter. Nøkler ligger bare i `.env`, som er utenfor Git.
-- Agenten hadde regler mot å sende personopplysninger til eksterne tjenester.
-- Vi ga den aldri passord eller betalingsinformasjon.
+Vi var forsiktige med å gi KI nøkler. API-nøkler og passord skal aldri ligge i GitHub-repoet, bare hos oss eller på serveren appen kjører på. Nøklene ligger i `.env`-filer som ikke er i Git, og vi ba KI om å ikke lese disse filene. Når en nøkkel måtte legges inn, kunne KI skrive den inn i fila med skall-kommandoer uten å lese innholdet. Skulle vi flyttet nøkler til en server, ville vi brukt en sikker forbindelse som SSH/SCP.
 
-**Brukernes data i appen:**
-- Studentens materiale sendes til en ekstern KI-tjeneste (OpenRouter). Derfor viser appen et personvernvarsel før første opplasting og bruker bare leverandører som ikke lagrer dataene (AD-3).
-- Studenten kan slette prosjekter og hele kontoen sin, inkludert filer (FR-24, FR-28).
+For brukernes data sender appen materialet til en ekstern KI-tjeneste, så den viser et personvernvarsel før første opplasting og bruker bare leverandører som ikke lagrer dataene. Studenten kan slette prosjekter og hele kontoen sin, med filer. Sikkerhetshullene vi fant og rettet underveis:
 
-**Sikkerhetshull som ble funnet og rettet underveis:**
+| Hull                                                                          | Hvordan det ble funnet             | Rettet med                            |
+|-------------------------------------------------------------------------------|------------------------------------|---------------------------------------|
+| Ingen sikkerhetsheadere eller CSP                                             | Egen sikkerhetsgjennomgang 30.11   | Headere og CSP på alle svar, med test |
+| En Google-konto koblet for hånd med *annen* e-post kunne utløse overtakelse   | Uavhengig arkitektur-reviewer      | Sjekken kjører før overtakelsen       |
+| «Send bekreftelseslenken på nytt» kunne brukes til å spamme en annens innboks | Gjennomgang av åpne punkter        | Maks én per minutt og fem per døgn    |
+| Ubegrensede e-poster for tilbakestilling til hvilken som helst adresse        | Kodegjennomgang (Story 1.5)        | 60 sekunder mellom hver per adresse   |
+| Avbrutt tilbakestilling etterlot en full innlogging                           | Kodegjennomgang (Story 1.5)        | Rettet i samme story, med test        |
+| Utlogging kunne la den lokale økten ligge igjen                               | Kodegjennomgang (Story 1.4)        | Rettet i samme story                  |
+| Filer ble liggende etter mislykket sletting                                   | Kodegjennomgang (Story 7.2 og 7.4) | Timevis opprydding                    |
 
-| Hull | Hvordan det ble funnet | Rettet med |
-| --- | --- | --- |
-| Ingen sikkerhetsheadere eller CSP | Egen sikkerhetsgjennomgang 30.11 | Headere og CSP på alle svar, med test |
-| En Google-konto koblet for hånd med *annen* e-post kunne utløse overtakelse og «bekrefte» e-posten | Uavhengig arkitektur-reviewer | Vakten kjører i innloggingssjekken før overtakelsen |
-| «Send bekreftelseslenken på nytt» kunne brukes til å sende mange e-poster til en annen persons innboks | Egen gjennomgang av åpne punkter | Maks én per minutt og fem per døgn |
-| Ubegrenset antall e-poster for passordtilbakestilling til hvilken som helst adresse | Kodegjennomgang (Story 1.5) | Ventetid på 60 sekunder per adresse |
-| Å avbryte en passordtilbakestilling halvveis etterlot en full innlogging | Kodegjennomgang (Story 1.5) | Rettet i samme story, med en test for tilfellet |
-| Utlogging kunne la den lokale økten ligge igjen | Kodegjennomgang (Story 1.4) | Rettet i samme story |
-| Filer ble liggende i lagringen hvis slettingen feilet etter «Slett for godt» eller kontosletting | Kodegjennomgang (Story 7.2 og 7.4) | Timevis opprydding av mapper uten prosjekt |
-
-To ting står igjen: Python-avhengighetene er ikke skannet for kjente sårbarheter. Og den som sletter kontoen og registrerer seg på nytt med samme e-post, får nye daglige grenser. Det siste er lagt inn som et V2-punkt.
-
-Vi lærte at sikkerhet med KI handler like mye om hva man *gir* modellen, som om koden den skriver. Og at KI bare sikrer det man ber den om.
+Igjen står at Python-avhengighetene ikke er skannet, og at den som sletter kontoen og registrerer seg på nytt, får nye daglige grenser (lagt inn som V2-punkt).
 
 ---
 
@@ -279,31 +202,17 @@ Vi lærte at sikkerhet med KI handler like mye om hva man *gir* modellen, som om
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-KI-koden er stort sett ryddig, konsekvent og godt kommentert, ofte mer enn vi ville skrevet selv. Utfordringen er *mengden*. Det kom mye kode raskt, og det er mer å vedlikeholde enn et lite team ellers ville laget. Kommentarer og dokumentasjon kan også bli utdaterte. Reviewerne fant flere steder der en kommentar eller et dokument sa noe annet enn koden. Feilsøking er lettere når hver endring har en spec og en logg som forklarer *hvorfor*.
+Vi tror kode skrevet av KI sammen med et menneske er enklere å vedlikeholde enn kode skrevet av ett menneske alene. Overtar du kode fra én person, kan det være veldig vanskelig å forstå hvordan den er tenkt, og du må nesten lære den på nytt. KI skriver koden med tanke på at flere skal lese og forstå den, og den bygger på det mange andre har brukt i sin kode, så den kjenner beste praksis. Med BMAD er i tillegg alt som skal være på plass, skrevet ned med begrunnelse. Det er fort gjort for én person å glemme hvordan noe var, men her står det i dokumentasjonen.
+
+Ulempen er mengden: det kom mye kode raskt, og reviewerne fant flere steder der en kommentar eller et dokument sa noe annet enn koden. Derfor er det viktig at hver endring har en spec og en logg som forklarer *hvorfor*.
 
 ### 6.2 Standarder og beste praksis
 
-KI fulgte stort sett god praksis, men ikke alltid:
-- En ny hovedversjon av Supabase CLI kom midt i prosjektet med en endring som kunne gått ut over databasen. Versjonen måtte låses som en regel i arkitekturen, ellers ville den blitt oppgradert.
-- En databasecommit skjedde etter at svaret til brukeren var sendt.
-- Testene var for snevre, som beskrevet i 3.1.
-
-Arkitekturdokumentet ble vårt viktigste verktøy her. Når en regel stod skrevet, for eksempel «aldri et KI-kall i en åpen skrivetransaksjon», fulgte KI den. Når den ikke stod skrevet, valgte KI forskjellig fra gang til gang. Å validere forslagene mot skrevne regler og tester var avgjørende.
+Claude fulgte god praksis, og vi så lite som var utdatert. Det som hjalp mest, var at reglene stod skrevet i arkitekturdokumentet, for eksempel «aldri et KI-kall i en åpen databasetransaksjon». Når en regel stod skrevet, fulgte KI den. Når den ikke gjorde det, kunne KI velge forskjellig fra gang til gang, og da var testene og reviewerne det som fanget det.
 
 ### 6.3 Fremtidig utvikling
 
-Vi tror programvareutvikling går mot at mennesker skriver krav, regler og tester, og at agenter skriver mesteparten av koden og gjennomgår hverandre. Ferdighetene som blir viktigere, er:
-- presis skriving;
-- systemforståelse;
-- kvalitetssikring;
-- dømmekraft om omfang.
-
-Våre anbefalinger:
-- planlegg før du koder;
-- skriv beslutningene ned;
-- la uavhengige agenter se over arbeidet;
-- test mot ekte systemer;
-- les nøkkeldelene selv.
+Vi tror rammeverk som BMAD blir nøkkelen i programvareutvikling de neste fem årene. Det viktigste blir å kunne lese og forstå kode, ikke nødvendigvis å skrive den selv, men slik at du kan forklare KI-en hva som bør endres og hvordan. Om fem år er det ikke programmeringsspråket som betyr mest, men hvilket språk du snakker. KI-en er mest trent på engelsk, så prompter du på norsk, må den bruke flere tokens på å tolke og oversette. Derfor tror vi det viktigste «programmeringsspråket» faktisk er engelsk: jo mer presist du klarer å uttrykke deg, jo tydeligere blir det for KI-en, og jo mer nøyaktig blir resultatet.
 
 ---
 
@@ -311,45 +220,34 @@ Våre anbefalinger:
 
 ### 7.1 Viktigste lærdommer
 
-1. **Planlegging lønner seg mer med KI, ikke mindre.** PRD, UX og arkitektur gjorde at agentene bygget det samme produktet uke etter uke, selv når vi jobbet parallelt.
-2. **KI må sjekkes av noe annet enn seg selv.** Uavhengige reviewere og tester mot ekte database fant hundrevis av feil som så riktige ut.
-3. **Sikkerhet må bestilles.** Ingen av storyene eller reviewene fanget de manglende sikkerhetsheaderne. Det gjorde først en egen sikkerhetsgjennomgang helt på slutten. Den burde vært et eget steg fra starten.
-4. **Skriv ned det du bestemmer.** Logger og beslutningslogger var hukommelsen som overlevde lange samtaler og gjorde samarbeidet mulig.
-5. **Omfang er den største risikoen.** Det er lett å legge til funksjoner med KI, men hver funksjon koster tester, godkjenninger og vedlikehold.
-6. **Testmodus fra dag én.** Bårds råd om en mock-modus for KI-kallene gjorde at både sensor og testene våre kan kjøre alt gratis og forutsigbart.
+1. **Kunnskap om KI går fort ut på dato.** Mye av det jeg trodde jeg visste om KI fra før, var nytt eller allerede utdatert. Informasjon som er tre måneder gammel kan være foreldet, så det gjelder å følge med på hva som er nytt og hvordan KI brukes på sitt fulle potensial.
+2. **Bruk KI der den tar smarte valg.** I stedet for å bruke KI til dumme valg der den gjør mange feil, bør du legge opp arbeidet slik at den kan ta de smarteste valgene og gjøre minst mulig feil. Rammeverk som BMAD hjelper med akkurat det.
+3. **Mer kontekst er ikke alltid bedre.** Før var det om å gjøre å gi KI-en mest mulig kontekst. Nå har det vist seg at jo mer kontekst de nyere modellene får, jo vanskeligere blir det for dem å huske alt, og jo dårligere presterer de.
+4. **Git og GitHub.** Jeg kjente til Git, men hadde aldri brukt Git/GitHub i et prosjekt før. Det var veldig oversiktlig å hele tiden se hva som skjedde, hvem som hadde publisert, hvem som var medforfatter og hvem som hadde gjort hva. Med egne grener kunne vi jobbe på samme prosjekt uten å forstyrre eller ødelegge for hverandre.
+5. **Verktøyene rundt KI-en.** Jeg lærte å bruke utvidelsene i Visual Studio Code og Claude i terminalen, og mange småtriks som kanskje er selvfølgelige for noen, men ikke for andre. Et eksempel er å sette opp statuslinjen i Claude, slik at terminalen viser tokenforbruk og hvor full konteksten er. Da slipper du at arbeidet plutselig stopper fordi du har gått tom for tokens. Det lønner seg også å spare på tokens: går et stort prosjekt tom, prøver KI-en å korte ned og ta snarveier.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-- **Tekniske valg:** Vi ville fulgt Bårds råd og begrenset V1 mer: kjerneflyten først, utvidelsene etterpå. Vi ville også sjekket utviklingsmiljøet tidligere (porter og versjoner) og satt opp en kjøring fra en ren klone tidlig.
-- **Bruk av KI:** Vi ville bedt KI vurdere kostnaden ved hvert forslag før vi godtok det, og satt grenser for hvor detaljert en løsning får være i V1. Vi ville også lest nøkkeldelene av koden underveis, ikke bare reviewernes oppsummeringer.
-- **Samarbeid og organisering:** Vi ville fordelt alle epics tydelig fra starten for å unngå dobbeltarbeid, og hatt en fast rutine for godkjenninger i stedet for å la dem hope seg opp.
+- **Samarbeid:** Hvis jeg skulle hatt et prosjekt utenom skolen, ville jeg kanskje valgt folk jeg kjenner enda bedre og vet at jeg jobber godt sammen med. Men jeg kjenner Ihor ganske godt, så samarbeidet fungerte veldig bra.
+- **Bruk av KI:** Nå som vi har gjort dette én gang, kan vi være enda mer effektive og raske i de ulike planleggingsfasene. Utenfor skolen ville jeg brukt KI på samme måte og med samme rammeverk når jeg lager nye apper, fordi det fungerte så bra.
+- **Tekniske valg:** Vi synes de fleste tekniske valgene var gode. Den største svakheten er at KI-en bare er så smart som studiematerialet du gir den. Den finner emner og svarer godt innenfor materialet, men så fort du vil snakke om noe som er litt utenfor, men fortsatt relevant, kan den ikke det, fordi den ikke henter ny informasjon fra nettet. Modellen vi brukte (GPT-4o mini) har kunnskap fram til 2023. Det er mer enn godt nok for det meste, men nyheter fra de siste dagene vet den ikke om med mindre du laster dem opp selv. Jeg har skrevet ned mange ideer til en versjon 2, blant annet en knapp som lar KI-en hente informasjon fra nettet med kildekritikk (PRD §7.2). Med tid til en V2 kunne appen blitt enda bedre.
 
 ### 7.3 Anbefalinger
 
-- **Råd om effektiv bruk av KI:**
-  - Bruk et rammeverk som BMAD, som tvinger fram planlegging.
-  - La agenten spørre deg i stedet for å gjette.
-  - Godkjenn en spec før koding.
-  - Be om bevis (tester, linjer) i stedet for å stole på «ferdig».
-- **Fallgruver å unngå:**
-  - omfang som vokser fordi det er lett;
-  - tester som er grønne fordi de tester for lite;
-  - å miste oversikten når to jobber parallelt med agenter;
-  - hemmeligheter i repoet.
-- **Beste praksis vi oppdaget:**
-  - sesjonslogg etter hver økt;
-  - låste dokumenter med eksplisitt godkjenning;
-  - uavhengige reviewer-agenter;
-  - mock-modus for alle KI-kall;
-  - `feature/`-grener som merges først etter test og gjennomgang.
+Havner du på Høgskolen i Molde, vil jeg anbefale faget Programmering med KI. Jeg vil også anbefale andre å bruke det samme rammeverket som oss, fordi vi fikk så god erfaring og arbeidsflyt med det. Kunnskapen vi fikk er verdifull å ta med videre. Ellers vil vi trekke fram det som fungerte for oss: skriv en sesjonslogg etter hver økt, la egne reviewer-agenter sjekke koden, ha en mock-modus for alle KI-kall, og hold `.env` og nøkler utenfor repoet.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
-**Cristoffer Mathias Kanestrøm:**
-[Skrives av Cristoffer selv: egen læring og utvikling, hva som var mest overraskende, og hva du tar med deg videre.]
+**Cristoffer Mathias Kanestrøm:**  
+Jeg har tidligere vært i tilfeldige grupper med folk som studerer på nett ved høyskolen. Der tok det alltid lang tid å komme i gang, og kontakten noen ganger forsvant helt fordi det ble for mye styr å få det på plass. Derfor betydde det mye at jeg kjente Ihor fra før og visste at han var en grei og oppegående person å samarbeide med.
+
+Jeg synes faget har vært artig og interessant. Det har vært en del avlyste og flyttede timer. For meg har det gått greit, men jeg har hørt at mange andre har slitt med å sjonglere timene med jobb. Det har vært dager der jeg har reist en time til skolen også funnet ut at det ikke var noen fysisk time, eller at timen var flyttet til dagen etter. Det er litt kjipt, men da tar jeg det ofte online, og det fungerer greit.
+
+Prosjektet og KI-delen har vært lærerik, og faget har vært verdt tiden. Vi har faktisk fullført et program som er så godt som ferdig. Som med alle programmer kan det alltid utvikles og bli bedre, men det kan leveres i den tilstanden det er i nå. Jeg har lært å koble på API-er, å holde sensitive ting utenfor Git og å sørge for at sikkerheten er på plass. Jeg har også lært forskjellige skills i Claude og mange små nøkkelkunnskaper som gjør livet enklere og gir et best mulig resultat. Generell bruk av KI og beste praksis er gull å ha med videre.
+
+Det har ikke vært så mye behov for at jeg skriver kode selv. Men å få ting på plass, ha oversikten, teste og godkjenne er også en del av apputvikling. Det har vært god som gull.
 
 **Ihor Voloshyn:**
-[Skrives av Ihor selv: egen læring og utvikling, hva som var mest overraskende, og hva du tar med deg videre.]
 
 ---
 
@@ -364,5 +262,3 @@ Våre anbefalinger:
 - [Skjermbilder av applikasjonen]
 
 ---
-
-**Ordantall:** [fylles inn når teksten er ferdig]
