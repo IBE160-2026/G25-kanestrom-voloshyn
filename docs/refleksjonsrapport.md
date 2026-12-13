@@ -72,7 +72,7 @@ Vi hadde begge et Claude-abonnement. Først tenkte vi å bruke bare ett, men det
 
 ### 2.4 Utviklingsfaser
 
-**Fase 1: Planlegging (september–5. november).** Vi gikk gjennom product brief, PRD, UX (DESIGN.md og EXPERIENCE.md med HTML-skisser), arkitektur (29 beslutninger, AD-1 til AD-29) og til slutt 7 epics og 32 stories. Bårds tilbakemelding på briefen ga oss tre ting å løse: en testmodus så sensor slipper vår nøkkel (FR-30), testbare suksesskriterier og avklart filhåndtering. Han advarte også mot for mange funksjoner, og etter tilbakemeldingen på PRD-en delte vi kravene i kjernekrav («Core») og utvidelser («Extension») med en fast rekkefølge for hva som skulle kuttes først. Hver fase var en samtale med en BMAD-agent: den spurte, foreslo og skrev, og vi rettet. Usikre forslag ble merket `[ASSUMPTION]` til vi godkjente eller skrev dem om, og hver beslutning ble logget i en `.memlog.md`.
+**Fase 1: Planlegging (september–5. november).** Vi gikk gjennom product brief, PRD, UX (DESIGN.md og EXPERIENCE.md med HTML-skisser), arkitektur (29 beslutninger, AD-1 til AD-29) og til slutt 7 epics og 32 stories. Bårds tilbakemelding på briefen ga oss tre ting å løse: en testmodus så sensor slipper vår nøkkel (FR-30), testbare suksesskriterier og avklart filhåndtering. Han advarte også mot for mange funksjoner, og etter tilbakemeldingen på PRD-en delte vi kravene i kjernekrav («Core») og utvidelser («Extension») med en fast rekkefølge for hva som skulle kuttes først. Hver fase var en samtale med en BMAD-agent: den spurte, foreslo og skrev, og vi rettet. Usikre forslag ble merket `[ASSUMPTION]` til vi godkjente eller skrev dem om, og hver beslutning ble logget i en `.memlog.md`. Alle promptene og svarene fra hver økt ligger i sesjonsloggene i `.logs/` (se vedlegg).
 
 **Fase 2: Utvikling (5.–30. november).** Hver story fulgte samme syklus: agenten skrev en kort spec med akseptkriterier, vi godkjente den, en implementeringsagent bygget med tester, og tre uavhengige reviewer-agenter gikk gjennom endringene (feil, kanttilfeller og utestet oppførsel). Ekte feil ble rettet, resten avvist med begrunnelse, og til slutt testet vi i nettleseren og merget. Til sammen ble det 38 specs og rundt 750 funn, der omtrent 355 ble rettet. Story 7.3 og 7.4 ble bygget i en nattkjøring der agenten merket alle beslutninger «venter på Cristoffers godkjenning», og når vi var borte, sendte agenten spørsmål til mobilen via ntfy eller via `/remote-control`-kommandoen i Claude Code.
 
@@ -142,7 +142,7 @@ Vi hadde begge et Claude-abonnement. Først tenkte vi å bruke bare ett, men det
 
 **Omfanget vokste:** Bård anbefalte å begrense V1 til PDF og tekst, uten innlogging. Vi gjorde det motsatte og la til Google-innlogging, opplasting fra mobil, tospråklighet, temaer og mer. Det ga flere tester og godkjenninger, og Bårds spørsmål om hvilke KI-forslag vi godtok uten å spørre hva de kostet å bygge og teste, treffer godt. Overtakelsen av Google-kontoer (FR-19) er det tydeligste eksemplet. Likevel mener vi det var verdt det (se 4.3).
 
-**Avhengighet og forståelse:** Jeg forstår ganske mye av koden og hvordan den settes i drift, fordi jeg drifter egne servere og nettsider og jobber mye med nettverk og samt med Docker tidligere. Jeg kunne rettet en del av appen uten Claude, men det hadde vært ineffektivt og tidkrevende å lete etter og feilsøke feil på egen hånd. Det er også deler av koden vi aldri har lest linje for linje, som strømmingen av chat-svar og jobbkjøreren.
+**Avhengighet og forståelse:** Jeg forstår ganske mye av koden og hvordan den settes i drift, fordi jeg drifter egne servere og nettsider og jobber mye med nettverk, og har jobbet med Docker tidligere. Jeg kunne rettet en del av appen uten Claude, men det hadde vært ineffektivt og tidkrevende å lete etter og feilsøke feil på egen hånd. Det er også deler av koden vi aldri har lest linje for linje, som strømmingen av chat-svar og jobbkjøreren.
 
 **Kreativitet og problemløsning:** På det tekniske tok KI ofte valget før vi rakk å tenke selv. Et forslag med tre alternativer og en anbefaling er lett å bare godta. På produktsiden var det motsatt: hva appen skulle gjøre, hva som var viktigst, og hvordan tekstene skulle låte, var våre valg.
 
@@ -164,7 +164,9 @@ KI var klart positivt for sluttresultatet, men bare fordi vi hadde en struktur s
 
 ### 5.1 Ansvar og eierskap
 
-Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss. Vi la heller ikke lærebøker, lysbilder eller annet kursmateriell i repoet, bare selvlaget testmateriale.
+Den som er ansvarlig, er den som bruker verktøyet, altså oss. Anthropic har et visst ansvar for at Claude holder god kvalitet og fungerer, men det er absolutt vår jobb å sørge for at koden er riktig, og at det ikke finnes bakdører eller andre svakheter. Derfor merget vi ingenting før det var testet og gjennomgått, og de låste dokumentene kunne bare endres med godkjenning fra en av oss.
+
+Når det gjelder copyright, mener vi at koden er vår. Det var vi som bestemte hva appen skulle gjøre, tok valgene underveis og godkjente hver endring. Claude var verktøyet, litt som en kalkulator eller en kompilator, og så vidt vi vet sier vilkårene til Anthropic at det brukeren får generert, tilhører brukeren. Samtidig er det et åpent spørsmål. KI-en har lært av enorme mengder kode som andre har skrevet, og vi kan ikke vite sikkert om en bit kode ligner for mye på noe som er lisensiert. I et kommersielt produkt ville vi derfor sjekket lisensene på avhengighetene og vært ekstra nøye med kode som ser «for ferdig» ut. For studiematerialet var regelen enkel: vi la aldri lærebøker, lysbilder eller annet kursmateriell i repoet, siden det er beskyttet av copyright, bare selvlaget testmateriale.
 
 ### 5.2 Transparens
 
@@ -241,7 +243,7 @@ Havner du på Høgskolen i Molde, vil jeg anbefale faget Programmering med KI. J
 **Cristoffer Mathias Kanestrøm:**  
 Jeg har tidligere vært i tilfeldige grupper med folk som studerer på nett ved høyskolen. Der tok det alltid lang tid å komme i gang, og kontakten noen ganger forsvant helt fordi det ble for mye styr å få det på plass. Derfor betydde det mye at jeg kjente Ihor fra før og visste at han var en grei og oppegående person å samarbeide med.
 
-Jeg synes faget har vært artig og interessant. Det har vært en del avlyste og flyttede timer. For meg har det gått greit, men jeg har hørt at mange andre har slitt med å sjonglere timene med jobb. Det har vært dager der jeg har reist en time til skolen også funnet ut at det ikke var noen fysisk time, eller at timen var flyttet til dagen etter. Det er litt kjipt, men da tar jeg det ofte online, og det fungerer greit.
+Jeg synes faget har vært artig og interessant. Det har vært en del avlyste og flyttede timer. For meg har det gått greit, men jeg har hørt at mange andre har slitt med å sjonglere timene med jobb. Det har vært dager der jeg har reist en time til skolen og så funnet ut at det ikke var noen fysisk time, eller at timen var flyttet til dagen etter. Det er litt kjipt, men da tar jeg det ofte online, og det fungerer greit.
 
 Prosjektet og KI-delen har vært lærerik, og faget har vært verdt tiden. Vi har faktisk fullført et program som er så godt som ferdig. Som med alle programmer kan det alltid utvikles og bli bedre, men det kan leveres i den tilstanden det er i nå. Jeg har lært å koble på API-er, å holde sensitive ting utenfor Git og å sørge for at sikkerheten er på plass. Jeg har også lært forskjellige skills i Claude og mange små nøkkelkunnskaper som gjør livet enklere og gir et best mulig resultat. Generell bruk av KI og beste praksis er gull å ha med videre.
 
@@ -262,3 +264,5 @@ Det har ikke vært så mye behov for at jeg skriver kode selv. Men å få ting p
 - [Skjermbilder av applikasjonen]
 
 ---
+
+**Ordantall:** ca. [fylles inn når teksten er ferdig]
