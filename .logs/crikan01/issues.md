@@ -77,4 +77,4 @@
 - [x] 2026-12-11 [prd-mot-resultat](965-2026-12-11-12-00-00-prd-mot-resultat.md) — Merge `docs/prd-matches-build` til `main` før 15.12. (løst 2026-12-11: merget og pushet)
 - [ ] 2026-12-12 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Be Ihor om student-ID/e-post og hans personlige refleksjon (7.4) i refleksjonsrapporten.
 - [ ] 2026-12-12 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Før innlevering: fyll inn dato, fjern UTKAST-boksen, og kutt rapporten til ≤ 5000 ord etter at Ihors tekst er inne.
-- [ ] 2026-12-12 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Merge `docs/refleksjonsrapport-egne-ord` til main og push før 15.12; lever rapporten som .md i WISEflow.
+- [ ] 2026-12-12 [refleksjonsrapport](967-2026-11-30-19-00-00-refleksjonsrapport.md) — Merge `docs/refleksjonsrapport-egne-ord` til main og push før 15.12; lever rapporten som .md i WISEflow. (delvis løst 2026-12-14: merget og pushet, 74f22c7; merge på nytt når Ihors 7.4 er inne, deretter WISEflow)

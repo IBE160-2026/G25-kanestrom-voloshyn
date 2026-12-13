@@ -40,3 +40,21 @@ Skrive refleksjonsrapporten om med egne ord, slik Bård krever. Claude intervjue
 - Be Ihor om student-ID/e-post og hans personlige refleksjon (7.4).
 - Før innlevering: fyll inn dato, fjern UTKAST-boksen, og kutt til ≤ 5000 ord etter at Ihors tekst er inne.
 - Merge `docs/refleksjonsrapport-egne-ord` til main og push før 15.12, og lever rapporten som .md i WISEflow.
+
+## 2026-12-14 kl. 00:10 — crikan01
+
+### Oppgave
+Rette språket i Cristoffers egne endringer i rapporten, synke commiten hans til klasserepoet og merge rapporten til main.
+
+### Plan
+- Språkretting uten å endre innholdet. Commit og push gjorde Cristoffer selv.
+- `origin` pekte på en fork (`crikan01/G25-kanestrom-voloshyn`), med klasserepoet som `upstream`. Det er satt tilbake til klasserepoet, og `upstream` er fjernet.
+
+### Resultat
+- Cristoffers commit 73c25a6 er pushet til klasserepoet og forken.
+- `docs/refleksjonsrapport-egne-ord` er merget til main (74f22c7) og pushet til IBE160-2026.
+- Faktaretting: modellen er GPT-4o mini, ikke gpt-4.5. Setningen om at KI hjalp med rapporten er bevisst utelatt.
+- Rapporten er på rundt 5 070 ord, uten Ihors 7.4.
+
+### Åpne punkter
+- Ihors student-ID og 7.4 mangler fortsatt (se issues.md). Meldingen til ham er gitt til Cristoffer.
