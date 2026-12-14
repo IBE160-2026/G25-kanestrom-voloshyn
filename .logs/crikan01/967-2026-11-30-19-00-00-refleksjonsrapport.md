@@ -59,7 +59,7 @@ Rette språket i Cristoffers egne endringer i rapporten, synke commiten hans til
 ### Åpne punkter
 - Ihors student-ID og 7.4 mangler fortsatt (se issues.md). Meldingen til ham er gitt til Cristoffer.
 
-## 2026-12-14 kl. 12:00 — crikan01
+## 2026-12-14 kl. 00:43 — crikan01
 
 ### Oppgave
 Sjekke rapporten mot malen fra Canvas og rette det som manglet.
@@ -76,3 +76,22 @@ Sjekke rapporten mot malen fra Canvas og rette det som manglet.
 - Svar fra malen som ikke er besvart: 5.2 (følger av å ikke være åpen), 5.4 (roller og karriere) og 6.1 (debugging av KI-kode).
 - Skjermbilder i vedlegget, eller fjern plassholderlinja.
 - Kutt til ≤ 5000 ord og fyll inn ordantall og dato.
+
+## 2026-12-14 kl. 18:39 — crikan01
+
+### Oppgave
+Gjøre rapporten ferdig etter Ihors del (fa59a65), svare på resten av malens spørsmål, og finne ut om mock-testen som sensor skal kjøre, er gjort.
+
+### Plan
+- Rette og korte ned rapporten uten å røre innholdet i 7.4.
+- Kjøre README-oppskriften fra en ren klone av main, med eget project_id så den lokale databasen ikke blir berørt.
+
+### Resultat
+- Rapporten (2cbe8ac, grenen `docs/refleksjonsrapport-ferdig`, ikke merget): svar lagt inn i 5.2, 5.4, 5.5, 6.1 og 7.3, formulert av Claude og ikke av gruppen. Dobbelt navn og plassholderen for skjermbilder er fjernet (valgfritt i malen). Påstanden om at alle prompter ligger i loggene var feil og er rettet. Sikkerhetstabellen er blitt en kort liste.
+- Ingen spor i Ihors logger av en test av den ferdige versjonen.
+- Mock-test fra ren klone (fa59a65): alle README-steg virket. Testet via API-et: konto, opplasting av PDF, PPTX, DOCX, MD og bilde, quiz, repetisjon til alle feil var ryddet, treningskort, sammendrag, chat, historikk, arkivering og sletting av konto. pytest 1068/1068, Vitest 1084/1084.
+- Ikke testet: live-modus med egen nøkkel, Google-innlogging og klikking i nettleseren.
+
+### Åpne punkter
+- Les gjennom de nye svarene i 5.2, 5.4, 5.5, 6.1 og 7.3, og skriv dem om med egne ord.
+- Live-modus fra en ren klone med egen nøkkel gjenstår.
