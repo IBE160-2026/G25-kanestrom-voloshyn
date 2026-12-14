@@ -7,9 +7,9 @@
 **Gruppemedlemmer:**
 
 - Cristoffer Mathias Kanestrøm – 250947
-- Ihor Voloshyn – [Student-ID/e-post]
+- Ihor Voloshyn – 250344
 
-**Dato:** [DD.MM.ÅÅÅÅ]
+**Dato:** 14.12.2026
 
 **Repository:** https://github.com/IBE160-2026/G25-kanestrom-voloshyn
 
@@ -250,6 +250,16 @@ Prosjektet og KI-delen har vært lærerik, og faget har vært verdt tiden. Vi ha
 Det har ikke vært så mye behov for at jeg skriver kode selv. Men å få ting på plass, ha oversikten, teste og godkjenne er også en del av apputvikling. Det har vært god som gull.
 
 **Ihor Voloshyn:**
+**Ihor Voloshyn:**  
+Før dette prosjektet hadde jeg aldri jobbet med et ordentlig programmeringsprosjekt i denne størrelsen. Jeg hadde laget noen mindre tjenester og oppgaver tidligere, men aldri vært med på å utvikle en hel applikasjon fra planlegging til ferdig produkt. Derfor var dette en ny erfaring for meg.
+
+Det som overrasket meg mest, var at jeg ikke opplevde prosjektet som så vanskelig eller overveldende som jeg kanskje hadde forventet. Jeg kombinerte faget med andre fag og jobb samtidig, men følte likevel at det gikk greit. Vi brukte mange forskjellige verktøy, tjenester og arbeidsmetoder, blant annet BMAD, Git, GitHub, branches, Supabase, Docker og forskjellige KI-verktøy. Selv om mye av dette var nytt for meg, følte jeg ikke at mengden ble for stor. I stedet fikk jeg mye erfaring med hvordan forskjellige deler av et større prosjekt henger sammen.
+
+Jeg føler også at jeg ikke bare har utviklet programmerings- og logikkferdigheter, men også ferdigheter innen prosjektarbeid og samarbeid. Å jobbe sammen med Cristoffer ga meg en bedre forståelse av hvordan det faktisk kan være å jobbe i et team: hvordan beslutninger tas, hvor viktig kommunikasjon er, hvordan man fordeler ansvar, og hvordan små misforståelser mellom personer også kan påvirke selve prosjektet.
+
+Etter dette prosjektet ser jeg også annerledes på programmering. Før kunne det virke som noe veldig komplisert, der man måtte kunne alt om hvert språk, rammeverk og teknologi før man kunne lage noe ordentlig. Nå føler jeg at det viktigste er å forstå hvordan systemene fungerer, kunne tenke logisk og være god til problemløsning. Verktøy som Claude Code kan gjøre mye av det repetitive arbeidet, mens vi kan bruke mer tid på vurderinger, kvalitet og kritisk tenkning.
+
+Etter prosjektet og faget Programmering med KI føler jeg meg derfor mye tryggere på hva jeg kan gjøre videre. Jeg har fått mer selvtillit både når det gjelder programmering og det å delta i større utviklingsprosjekter.
 
 ---
 
@@ -265,4 +275,4 @@ Det har ikke vært så mye behov for at jeg skriver kode selv. Men å få ting p
 
 ---
 
-**Ordantall:** ca. [fylles inn når teksten er ferdig]
+**Ordantall:** ca. 5 525 ord
