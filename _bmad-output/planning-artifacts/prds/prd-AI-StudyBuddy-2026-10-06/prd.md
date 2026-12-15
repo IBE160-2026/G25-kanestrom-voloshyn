@@ -2,7 +2,7 @@
 title: "PRD: AI Study Buddy"
 status: final
 created: 2026-10-06
-updated: 2026-12-11
+updated: 2026-12-15
 sources:
   - ../../briefs/brief-AI-StudyBuddy-2026-09-16/brief.md
   - ../../ux-designs/ux-AI-StudyBuddy-2026-10-13/EXPERIENCE.md
@@ -223,7 +223,7 @@ A returning student who opens a Project finds it exactly as they left it. Realiz
 
 **Consequences (testable):**
 - Every Study Material that has not been removed is present, with its Topics.
-- Every Study Content item and chat is present and reachable through History (FR-25).
+- Every Study Content item, and every chat with at least one message, is present and reachable through History (FR-25).
 - An Unfinished Quiz can be resumed where it was left (FR-25).
 
 #### FR-9: Mistake indicator
@@ -421,7 +421,8 @@ A student can see every Study Content item and chat in a Project in one list, ne
 - Results generated from a Study Material that was later removed stay viewable; running such an item again is unavailable, and the student is told why (FR-20).
 - A Summary or chat reopens in full.
 - A Quiz left before the last question is saved as an Unfinished Quiz and resumes from the next unanswered question.
-- A Flashcard set left part-way is saved as ended and is not resumable; it can be run again.
+- A Flashcard set left part-way can be continued until it ends: 30 minutes after its last mark, or when the student opens another set (architecture AD-27). An ended set is not resumable; it can be run again.
+- A chat with no messages yet is not listed.
 - In an Archived Project, or one in Deleted projects, History is read-only: nothing can be resumed, continued, or run again until the Project is restored.
 
 #### FR-26: Generation lifecycle

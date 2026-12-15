@@ -2,7 +2,7 @@
 title: "Product Brief: AI Study Buddy"
 status: final
 created: 2026-09-16
-updated: 2026-10-06
+updated: 2026-12-15
 ---
 
 # Product Brief: AI Study Buddy
@@ -51,6 +51,8 @@ Two conditions apply throughout: generated content must stay relevant to the sou
 **In Version 1:** Quiz, Flashcards, Summarize, Ask AI, Mistake Review, and Saved Projects, as described above, delivered as a desktop web app.
 
 **Explicitly out of Version 1:** detailed progress analytics, spaced repetition, advanced adaptive learning, cross-document knowledge linking, advanced study recommendations, and full exam planning. These are plausible future directions, not MVP requirements.
+
+*Note (2026-12-15):* This brief records the starting intent. The PRD's 2026-10-14 update widened Version 1. It added a phone upload page with photos of handwritten notes, one History list per Project, archiving and deleting Projects, Settings and account deletion, and an English and Norwegian interface. The exclusions above still hold. The PRD's §7.1 defines Version 1.
 
 ## Vision
 
