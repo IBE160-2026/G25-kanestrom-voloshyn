@@ -164,7 +164,7 @@ Appen er utviklet med Claude Code og BMAD-metoden (v6). Gruppen tok rollen som k
 1. Hver story startet med en spec som en av oss godkjente før koding.
 2. Koden ble skrevet med tester: pytest mot ekte lokal Supabase (backend) og Vitest (frontend). Alle KI-kall testes i mock-modus.
 3. Tre uavhengige reviewer-agenter gikk gjennom hver endring (feil, kanttilfeller og utestet oppførsel). Hvert funn er logget med vurdering og utfall i specen: rundt 750 funn i 38 specs, hvorav omtrent 355 ble rettet.
-4. Vi testet manuelt i nettleseren før hver story ble merget fra en `feature/`-gren til `main`.
+4. Vi testet manuelt i nettleseren underveis. Stories ble merget fra en `feature/`-gren til `main` først når testene var grønne og kodegjennomgangen var behandlet.
 5. Hver commit laget med KI er merket `Co-Authored-By: Claude`.
 
 

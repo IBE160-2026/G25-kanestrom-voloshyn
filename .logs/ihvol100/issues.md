@@ -52,3 +52,5 @@
 - [ ] 2026-11-26 [story-5-1-history](986-2026-11-26-17-45-47-story-5-1-history.md) — Manuell sjekk av History i appen (lenke, filter, Vis flere, gjenåpning av hver type, arkivert Project).
 - [ ] 2026-11-26 [story-5-2-do-it-again](985-2026-11-26-18-33-01-story-5-2-do-it-again.md) — Manuell sjekk av «Gjør det igjen» i appen (quiz og sett, fjernet fil, arkivert Project, fremdrift med `LLM_MOCK_DELAY_MS=1500`).
 - [x] 2026-11-26 [story-5-2-do-it-again](985-2026-11-26-18-33-01-story-5-2-do-it-again.md) — Epic 5-retrospektiv (valgfri) når 5.2 er merget. (løst 2026-11-30: droppet etter Cristoffers beslutning; epic-5 satt til done)
+- [ ] 2026-12-15 [brief-prd-readme-sync](984-2026-12-15-12-22-35-brief-prd-readme-sync.md) — Orienter Cristoffer om PRD-endringen (FR-25/FR-8) og merknaden i briefen, som Ihor godkjente alene.
+- [ ] 2026-12-15 [brief-prd-readme-sync](984-2026-12-15-12-22-35-brief-prd-readme-sync.md) — Rett to mangler mot PRD: History uten Ready-fil (FR-8) og temavalg som mistes ved avbryt (FR-26).
